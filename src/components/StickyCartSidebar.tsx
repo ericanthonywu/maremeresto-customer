@@ -99,7 +99,7 @@ export const StickyCartSidebar: React.FC = () => {
                   <span>Ongkir ({quote.distance_km} km)</span>
                   {isOutOfRange ? (
                     <span className="font-bold text-red-600">Di luar jangkauan</span>
-                  ) : quote.courier_unavailable ? (
+                  ) : quote.biteship_enabled && quote.courier_unavailable ? (
                     <span className="font-bold text-amber-700">Ongkir COD</span>
                   ) : (
                     <span className="font-bold text-stone-900">
@@ -107,7 +107,7 @@ export const StickyCartSidebar: React.FC = () => {
                     </span>
                   )}
                 </div>
-                {!isOutOfRange && quote.courier_unavailable && (
+                {!isOutOfRange && quote.biteship_enabled && quote.courier_unavailable && (
                   <p className="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 leading-snug">
                     Ongkir tetap ditanggung customer & dibayar langsung (COD).
                   </p>

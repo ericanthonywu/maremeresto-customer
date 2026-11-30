@@ -164,6 +164,7 @@ export interface BranchDeliveryQuote {
   distance_km: number
   distance_meters: number
   delivery_fee: number
+  biteship_enabled?: boolean
   courier_options?: CourierOption[]
   courier_unavailable?: boolean
   courier_error?: string
@@ -182,6 +183,7 @@ export interface DeliveryQuote {
   quotes: BranchDeliveryQuote[]
   nearest_branch_id?: string
   within_solo?: boolean
+  biteship_enabled?: boolean
 }
 
 export interface GeocodeResult {

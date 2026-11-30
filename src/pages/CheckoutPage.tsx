@@ -106,11 +106,13 @@ export const CheckoutPage: React.FC = () => {
 
   const isOutOfRange = Boolean(isDelivery && quote && !quote.within_radius)
   const isOutsideSolo = Boolean(isDelivery && quote && quote.within_solo === false)
+  const biteshipEnabled = Boolean(quote?.biteship_enabled)
   const courierOptions = useMemo(() => {
+    if (!biteshipEnabled) return []
     const list = [...(quote?.courier_options ?? [])]
     list.sort((a, b) => a.price - b.price)
     return list
-  }, [quote])
+  }, [biteshipEnabled, quote])
   const activeCourier = useMemo(() => {
     if (courierOptions.length === 0) return null
     if (selectedCourier) {
@@ -119,7 +121,8 @@ export const CheckoutPage: React.FC = () => {
     return courierOptions.find((c) => c.is_cheapest) ?? courierOptions[0]
   }, [courierOptions, selectedCourier])
   const isCourierCOD = Boolean(
-    isDelivery &&
+    biteshipEnabled &&
+      isDelivery &&
       quote &&
       quote.within_radius &&
       (quote.courier_unavailable || (quote.courier_options !== undefined && quote.courier_options.length === 0))
@@ -312,8 +315,8 @@ export const CheckoutPage: React.FC = () => {
           delivery_lon: isDelivery && location ? location.lon : null,
           promo_code: appliedPromo,
           scheduled_at: orderType === 'scheduled' ? scheduledTimestamp(scheduledTime) : null,
-          courier_company: isDelivery && !isCourierCOD ? activeCourier?.courier_company : undefined,
-          courier_type: isDelivery ? (isCourierCOD ? 'cod' : 'instant') : undefined,
+          courier_company: biteshipEnabled && isDelivery && !isCourierCOD ? activeCourier?.courier_company : undefined,
+          courier_type: biteshipEnabled && isDelivery ? (isCourierCOD ? 'cod' : 'instant') : undefined,
           items: items.map((item) => ({
             menu_item_id: stockMap[item.id]?.targetMenuItemId || item.menu_item_id,
             quantity: item.quantity,
@@ -710,7 +713,7 @@ export const CheckoutPage: React.FC = () => {
                           <span className="font-bold text-emerald-700">Bebas Ongkir</span>
                         ) : branchOutOfRange ? (
                           <span className="font-bold text-red-600 text-[10px]">Di luar jangkauan</span>
-                        ) : info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0) ? (
+                        ) : info?.biteship_enabled && (info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0)) ? (
                           <span className="font-bold text-amber-700 text-[10px]">Ongkir COD</span>
                         ) : (
                           <span className="font-bold text-stone-800">
@@ -731,7 +734,7 @@ export const CheckoutPage: React.FC = () => {
             </div>
 
             {/* ---- Instant courier selection (GoSend / Grab) ---- */}
-            {isDelivery && quote && quote.within_radius && (
+            {biteshipEnabled && isDelivery && quote && quote.within_radius && (
               <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
