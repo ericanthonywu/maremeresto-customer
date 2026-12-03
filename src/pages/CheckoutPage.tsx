@@ -303,6 +303,7 @@ export const CheckoutPage: React.FC = () => {
         // 2. Create the order. The server re-prices everything from the
         //    database, so these figures are confirmed rather than trusted.
         setSubmitStage('Membuat pesanan...')
+        const utm = getStoredUTM()
         const createdOrder = await customerApi.createOrder({
           branch_id: activeBranch.id,
           order_type: orderType,
@@ -317,11 +318,20 @@ export const CheckoutPage: React.FC = () => {
           scheduled_at: orderType === 'scheduled' ? scheduledTimestamp(scheduledTime) : null,
           courier_company: biteshipEnabled && isDelivery && !isCourierCOD ? activeCourier?.courier_company : undefined,
           courier_type: biteshipEnabled && isDelivery ? (isCourierCOD ? 'cod' : 'instant') : undefined,
+          utm_source: utm.utm_source,
+          utm_medium: utm.utm_medium,
+          utm_campaign: utm.utm_campaign,
           items: items.map((item) => ({
             menu_item_id: stockMap[item.id]?.targetMenuItemId || item.menu_item_id,
             quantity: item.quantity,
             notes: item.notes ?? '',
           })),
+        })
+        trackEvent('purchase', {
+          transaction_id: createdOrder.order_number,
+          value: createdOrder.grand_total,
+          currency: 'IDR',
+          utm_source: utm.utm_source || 'direct',
         })
 
         // Persist order id in local storage so customer can always track even as guest
