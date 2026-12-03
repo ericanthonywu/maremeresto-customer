@@ -6,6 +6,7 @@ import { useLocation } from '../context/LocationContext'
 import { customerApi, errorMessage, formatRupiah, normalizePhone, USER_KEY } from '../api/client'
 import { LocationModal } from '../components/LocationModal'
 import { useBranchStock } from '../hooks/useBranchStock'
+import { getStoredUTM, trackEvent } from '../lib/analytics'
 import type { Branch, BranchDeliveryQuote } from '../types'
 
 type OrderType = 'delivery' | 'pickup' | 'scheduled'

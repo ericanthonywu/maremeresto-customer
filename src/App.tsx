@@ -1,6 +1,7 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { initGA4, trackPageView } from './lib/analytics'
 import { LocationProvider } from './context/LocationContext'
 import { BranchProvider } from './context/BranchContext'
 import { CartProvider } from './context/CartContext'
@@ -37,6 +38,15 @@ const queryClient = new QueryClient({
   },
 })
 
+const RouteTracker: React.FC = () => {
+  const location = useLocation()
+  useEffect(() => {
+    initGA4()
+    trackPageView(location.pathname, location.search)
+  }, [location.pathname, location.search])
+  return null
+}
+
 export const App: React.FC = () => {
   useEffect(() => {
     // Dismiss the HTML-level PWA loading screen once React has mounted
@@ -55,6 +65,7 @@ export const App: React.FC = () => {
             <CartProvider>
               <WebSocketProvider>
                 <BrowserRouter>
+                  <RouteTracker />
                   <div className="min-h-screen bg-brand-50/40 text-stone-800 font-sans flex flex-col selection:bg-brand-500 selection:text-white transition-colors duration-300">
                     <AppHeader />
 

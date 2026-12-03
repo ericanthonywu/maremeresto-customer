@@ -230,6 +230,9 @@ export interface CreateOrderPayload {
   scheduled_at: string | null
   courier_company?: 'gojek' | 'grab'
   courier_type?: 'instant' | 'cod'
+  utm_source?: string
+  utm_medium?: string
+  utm_campaign?: string
   items: Array<{ menu_item_id: string; quantity: number; notes: string }>
 }
 
