@@ -24,7 +24,7 @@ const PROGRESS: Partial<Record<Order['status'], number>> = {
 }
 
 const HEADLINE: Partial<Record<Order['status'], string>> = {
-  pending: 'Menunggu konfirmasi outlet',
+  pending: 'Menunggu pembayaran',
   accepted: 'Belum diantar',
   preparing: 'Belum diantar',
   ready: 'Belum diantar',
@@ -39,7 +39,7 @@ function headlineFor(status: Order['status'], orderType: Order['order_type'], bi
   if (orderType === 'pickup') {
     switch (status) {
       case 'pending':
-        return 'Menunggu konfirmasi outlet'
+        return 'Menunggu pembayaran'
       case 'accepted':
       case 'preparing':
       case 'ready':

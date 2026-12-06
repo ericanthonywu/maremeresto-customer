@@ -143,15 +143,13 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
               <div className={`rounded-2xl p-3 border flex items-center justify-between text-xs ${theme.panel}`}>
                 <span className="text-stone-600 flex items-center gap-1.5 font-medium">
                   <i className="fa-solid fa-motorcycle text-stone-500" aria-hidden="true"></i>
-                  {quote.biteship_enabled ? `Biaya Kirim (${quote.distance_km} km)` : 'Jarak Pengantaran'}
+                  {`Ongkir (${quote.distance_km} km)`}
                 </span>
-                {!quote.biteship_enabled ? (
-                  <span className="font-extrabold text-stone-900">{quote.distance_km} km</span>
-                ) : quote.courier_unavailable ? (
+                {!quote.biteship_enabled || quote.courier_unavailable || quote.delivery_fee === 0 ? (
                   <span className="font-bold text-amber-700">Ongkir COD</span>
                 ) : (
                   <span className="font-extrabold text-stone-900">
-                    {quote.delivery_fee === 0 ? 'Gratis Kirim' : formatRupiah(quote.delivery_fee)}
+                    {formatRupiah(quote.delivery_fee)}
                   </span>
                 )}
               </div>

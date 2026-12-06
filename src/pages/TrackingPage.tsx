@@ -4,12 +4,11 @@ import { buildWhatsAppUrl, customerApi, errorMessage, formatRupiah, isLoggedIn }
 import { trackPurchaseOnce } from '../lib/analytics'
 import { useWebSocket, type OrderUpdate } from '../context/WebSocketContext'
 import { useCustomerAuth } from '../context/CustomerAuthContext'
-import type { Order } from '../types'
+import { useCart } from '../context/CartContext'
+import type { MenuItem, Order } from '../types'
 import { RouteProgressBanner } from '../components/RouteProgressBanner'
 import { OrderFeedbackCard } from '../components/OrderFeedbackCard'
 import { OrderTrackingSkeleton, RecentOrdersSkeleton } from '../components/Skeleton'
-
-const CANCEL_WINDOW_MS = 5 * 60 * 1000
 
 /** Statuses where nothing further will change, so polling can stop. */
 const TERMINAL_STATUSES: Array<Order['status']> = ['completed', 'cancelled', 'rejected', 'refunded', 'delivered']
@@ -85,16 +84,17 @@ export const TrackingPage: React.FC = () => {
   const navigate = useNavigate()
   const { subscribeToOrder } = useWebSocket()
   const { openAuthModal } = useCustomerAuth()
+  const { clearCart, addToCart, showToast } = useCart()
 
   const [order, setOrder] = useState<Order | null>(null)
   const [recentOrders, setRecentOrders] = useState<Order[] | null>(null)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [isCancelling, setIsCancelling] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [actionError, setActionError] = useState<string | null>(null)
   const [navigatingOrderId, setNavigatingOrderId] = useState<string | null>(null)
   const [payingOrderId, setPayingOrderId] = useState<string | null>(null)
+  const [repeatingOrderId, setRepeatingOrderId] = useState<string | null>(null)
   const [orderSearchQuery, setOrderSearchQuery] = useState('')
 
   // Rating reminder modal state
@@ -254,32 +254,46 @@ export const TrackingPage: React.FC = () => {
     }
   }
 
-  // Cancel order handler
-  const handleCancelOrder = async () => {
-    if (!order) return
-    if (!window.confirm('Batalkan pesanan ini? Tindakan ini tidak dapat dibatalkan.')) return
-
-    setIsCancelling(true)
-    try {
-      const updated = await customerApi.cancelOrder(order.id)
-      setOrder(updated)
-      setNotice('Pesanan berhasil dibatalkan.')
-    } catch (err) {
-      setNotice(errorMessage(err, 'Gagal membatalkan pesanan.'))
-    } finally {
-      setIsCancelling(false)
+  const handleRepeatOrder = async (targetOrder: Order) => {
+    const branchKey = targetOrder.branch?.slug || targetOrder.branch_id
+    if (!branchKey || !targetOrder.items || targetOrder.items.length === 0) {
+      navigate(`/menu${targetOrder.branch?.slug ? `?branch=${targetOrder.branch.slug}` : ''}`)
+      return
     }
-  }
 
-  const handleCancelOrderById = async (id: string) => {
-    if (!window.confirm('Batalkan pesanan ini? Tindakan ini tidak dapat dibatalkan.')) return
+    setRepeatingOrderId(targetOrder.id)
     setActionError(null)
     try {
-      await customerApi.cancelOrder(id)
-      setNotice('Pesanan berhasil dibatalkan.')
-      await loadRecent()
+      const menu = await customerApi.getMenuByBranch(branchKey)
+      const byId = new Map<string, MenuItem>()
+      for (const m of menu) {
+        if (m.is_available) byId.set(m.id, m)
+      }
+
+      const matched = targetOrder.items
+        .map((it) => ({ item: it, menuItem: it.menu_item_id ? byId.get(it.menu_item_id) : undefined }))
+        .filter((entry): entry is { item: NonNullable<Order['items']>[number]; menuItem: MenuItem } => Boolean(entry.menuItem))
+
+      if (matched.length === 0) {
+        showToast('Menu dari pesanan ini sedang tidak tersedia')
+        navigate(`/menu${targetOrder.branch?.slug ? `?branch=${targetOrder.branch.slug}` : ''}`)
+        return
+      }
+
+      clearCart()
+      for (const { item, menuItem } of matched) {
+        addToCart(menuItem, item.notes || '', item.quantity)
+      }
+      if (matched.length < targetOrder.items.length) {
+        showToast('Sebagian menu sedang habis, item yang tersedia dimasukkan ke keranjang')
+      } else {
+        showToast('Pesanan sebelumnya dimasukkan ke keranjang')
+      }
+      navigate('/cart')
     } catch (err) {
-      setActionError(errorMessage(err, 'Gagal membatalkan pesanan.'))
+      setActionError(errorMessage(err, 'Gagal memuat menu untuk pesan lagi.'))
+    } finally {
+      setRepeatingOrderId(null)
     }
   }
 
@@ -296,16 +310,6 @@ export const TrackingPage: React.FC = () => {
       navigate('/menu')
     }
   }
-
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    if (order?.status !== 'pending') return
-    const interval = window.setInterval(() => setNow(Date.now()), 5000)
-    return () => window.clearInterval(interval)
-  }, [order?.status])
-
-  const canSelfCancel =
-    order?.status === 'pending' && now - new Date(order.created_at).getTime() < CANCEL_WINDOW_MS
 
   // Fallback GA4 purchase event for customers who land directly on /tracking/:id
   // after payment settles (deduplicated per order id; ignores historical orders >24h old).
@@ -550,16 +554,6 @@ export const TrackingPage: React.FC = () => {
                       </>
                     )}
                   </button>
-                  {canSelfCancel && (
-                    <button
-                      type="button"
-                      onClick={handleCancelOrder}
-                      disabled={isCancelling}
-                      className="w-full sm:w-auto px-4 py-3 bg-white hover:bg-red-50 text-stone-600 hover:text-red-700 text-xs font-semibold rounded-xl border border-stone-200 transition-colors"
-                    >
-                      {isCancelling ? 'Membatalkan...' : 'Batalkan'}
-                    </button>
-                  )}
                 </div>
               </div>
             )}
@@ -569,7 +563,6 @@ export const TrackingPage: React.FC = () => {
               orderType={order.order_type}
               biteshipStatus={order.biteship_status}
               originName={order.branch?.name}
-              destination={order.delivery_address}
               distanceKm={order.delivery_distance_km}
               createdAt={order.created_at}
             />
@@ -714,23 +707,7 @@ export const TrackingPage: React.FC = () => {
               />
             )}
 
-            {canSelfCancel && order.status !== 'pending' && (
-              <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm flex items-center justify-between gap-4">
-                <div>
-                  <h4 className="font-bold text-xs text-stone-900">Pembatalan mandiri</h4>
-                  <p className="text-[11px] text-stone-500">
-                    Tersedia selama 5 menit pertama, sebelum barista mulai meracik.
-                  </p>
-                </div>
-                <button
-                  onClick={handleCancelOrder}
-                  disabled={isCancelling}
-                  className="px-4 py-2 bg-stone-100 hover:bg-red-50 hover:text-red-700 disabled:opacity-50 text-stone-700 font-bold rounded-xl text-xs border border-stone-200 transition-colors shrink-0"
-                >
-                  {isCancelling ? 'Membatalkan...' : 'Batalkan'}
-                </button>
-              </div>
-            )}
+
 
             {/* Itemised receipt */}
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3 text-xs">
@@ -809,21 +786,10 @@ export const TrackingPage: React.FC = () => {
                   </span>
                 </div>
               )}
-              {order.order_type === 'pickup' ? (
+              {order.order_type === 'pickup' && (
                 <div className="flex justify-between gap-4">
                   <span className="shrink-0">Ambil di</span>
                   <span className="font-medium text-stone-800 text-right">{order.branch?.address ?? '-'}</span>
-                </div>
-              ) : (
-                <div className="flex justify-between gap-4">
-                  <span className="shrink-0">Alamat</span>
-                  <span className="font-medium text-stone-800 text-right">{order.delivery_address || '-'}</span>
-                </div>
-              )}
-              {order.delivery_notes && (
-                <div className="flex justify-between gap-4">
-                  <span className="shrink-0">Catatan</span>
-                  <span className="text-stone-700 text-right italic">{order.delivery_notes}</span>
                 </div>
               )}
               <div className="flex justify-between gap-4">
@@ -834,13 +800,26 @@ export const TrackingPage: React.FC = () => {
 
             {/* Footer actions for single order view */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-              <Link
-                to="/menu"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-all"
-              >
-                <i className="fa-solid fa-utensils text-xs" aria-hidden="true" />
-                <span>Pesan Menu Baru</span>
-              </Link>
+              <div className="w-full sm:w-auto flex flex-col sm:flex-row items-center gap-2">
+                {order.items && order.items.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => void handleRepeatOrder(order)}
+                    disabled={repeatingOrderId === order.id}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+                  >
+                    <i className={`fa-solid ${repeatingOrderId === order.id ? 'fa-circle-notch fa-spin' : 'fa-rotate-right'} text-xs`} aria-hidden="true" />
+                    <span>{repeatingOrderId === order.id ? 'Menyiapkan...' : 'Pesan Lagi'}</span>
+                  </button>
+                )}
+                <Link
+                  to="/menu"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 rounded-2xl text-xs font-bold transition-all"
+                >
+                  <i className="fa-solid fa-utensils text-xs" aria-hidden="true" />
+                  <span>Pesan Menu Baru</span>
+                </Link>
+              </div>
               <Link
                 to="/tracking"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-2xl text-xs font-bold transition-colors"
@@ -1094,16 +1073,9 @@ export const TrackingPage: React.FC = () => {
                         {isPending ? (
                           <>
                             <div className="flex items-center gap-2">
-                              <button
-                                type="button"
-                                onClick={() => void handleCancelOrderById(o.id)}
-                                className="px-3 py-1.5 bg-stone-100 hover:bg-red-50 hover:text-red-700 text-stone-600 rounded-xl text-xs font-semibold transition-colors"
-                              >
-                                Batalkan
-                              </button>
                               <Link
                                 to={`/tracking/${o.id}`}
-                                className="px-3 py-1.5 text-stone-500 hover:text-stone-800 text-xs font-semibold"
+                                className="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-semibold transition-colors"
                               >
                                 Detail
                               </Link>
@@ -1176,13 +1148,15 @@ export const TrackingPage: React.FC = () => {
                                   <span>Beri Rating ⭐</span>
                                 </Link>
                               )}
-                              <Link
-                                to={`/menu${o.branch?.slug ? `?branch=${o.branch.slug}` : ''}`}
-                                className="px-3 py-1.5 bg-stone-100 hover:bg-brand-50 hover:text-brand-700 text-stone-700 rounded-xl text-xs font-semibold flex items-center gap-1 transition-colors"
+                              <button
+                                type="button"
+                                onClick={() => void handleRepeatOrder(o)}
+                                disabled={repeatingOrderId === o.id}
+                                className="px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 disabled:opacity-50 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors"
                               >
-                                <i className="fa-solid fa-rotate-right text-[10px]" />
-                                <span>Pesan Lagi</span>
-                              </Link>
+                                <i className={`fa-solid ${repeatingOrderId === o.id ? 'fa-circle-notch fa-spin' : 'fa-rotate-right'} text-[10px]`} />
+                                <span>{repeatingOrderId === o.id ? 'Memuat...' : 'Pesan Lagi'}</span>
+                              </button>
                             </div>
                             <Link
                               to={`/tracking/${o.id}`}

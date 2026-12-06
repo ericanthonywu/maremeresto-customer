@@ -508,7 +508,7 @@ export const CheckoutPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-serif font-bold text-sm text-stone-900">Lokasi Pengambilan Pesanan 🏪</h3>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                    Bebas Ongkir
+                    Ambil di Outlet
                   </span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-start gap-3">
@@ -742,16 +742,14 @@ export const CheckoutPage: React.FC = () => {
                           {info ? `${info.distance_km} km` : orderType === 'pickup' ? 'Ambil' : '—'}
                         </span>
                         {orderType === 'pickup' ? (
-                          <span className="font-bold text-emerald-700">Bebas Ongkir</span>
+                          <span className="font-bold text-emerald-700">Ambil di Outlet</span>
                         ) : branchOutOfRange ? (
                           <span className="font-bold text-red-600 text-[10px]">Di luar jangkauan</span>
-                        ) : !info?.biteship_enabled ? (
-                          <span className="font-bold text-emerald-700 text-[10px]">Dalam jangkauan</span>
-                        ) : info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0) ? (
+                        ) : !info?.biteship_enabled || info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0) || info?.delivery_fee === 0 ? (
                           <span className="font-bold text-amber-700 text-[10px]">Ongkir COD</span>
                         ) : (
                           <span className="font-bold text-stone-800">
-                            {info ? (info.delivery_fee === 0 ? 'Gratis' : formatRupiah(info.delivery_fee)) : '—'}
+                            {info ? formatRupiah(info.delivery_fee) : '—'}
                           </span>
                         )}
                       </div>
@@ -995,29 +993,29 @@ export const CheckoutPage: React.FC = () => {
                   <span className="font-bold text-stone-900">{formatRupiah(subtotal)}</span>
                 </div>
 
-                {biteshipEnabled && (isDelivery ? (
+                {isDelivery ? (
                   <div className="flex justify-between gap-2">
                     <span>
-                      {isCourierCOD
+                      {!biteshipEnabled || isCourierCOD || deliveryFee === 0
                         ? 'Ongkir (Bayar langsung / COD)'
                         : `Ongkir ${activeCourier ? `(${activeCourier.courier_name})` : quote ? `(${quote.distance_km} km)` : ''}`}
                     </span>
                     {isOutOfRange ? (
                       <span className="font-bold text-red-600">Di luar jangkauan</span>
-                    ) : isCourierCOD ? (
+                    ) : !biteshipEnabled || isCourierCOD || (quote && deliveryFee === 0) ? (
                       <span className="font-bold text-amber-700 text-right">Ditanggung Customer (COD)</span>
                     ) : (
                       <span className="font-bold text-stone-900">
-                        {quote ? (deliveryFee === 0 ? 'Gratis Kirim' : formatRupiah(deliveryFee)) : 'Belum dihitung'}
+                        {quote ? formatRupiah(deliveryFee) : 'Belum dihitung'}
                       </span>
                     )}
                   </div>
                 ) : (
                   <div className="flex justify-between">
-                    <span>Biaya Pengiriman (Ambil di Cabang)</span>
-                    <span className="font-bold text-emerald-600">Gratis</span>
+                    <span>Pengiriman (Ambil di Cabang)</span>
+                    <span className="font-bold text-emerald-600">Rp0</span>
                   </div>
-                ))}
+                )}
 
                 <div className="flex justify-between">
                   <span>Biaya Layanan Aplikasi</span>
@@ -1037,11 +1035,11 @@ export const CheckoutPage: React.FC = () => {
                 <span className="text-brand-700 text-lg font-mono">{formatRupiah(grandTotal)}</span>
               </div>
 
-              {isCourierCOD && !isOutOfRange && (
+              {isDelivery && (!biteshipEnabled || isCourierCOD) && !isOutOfRange && (
                 <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900 flex items-start gap-2">
                   <i className="fa-solid fa-circle-info mt-0.5 shrink-0 text-amber-600" aria-hidden="true"></i>
                   <span>
-                    <strong>Catatan Ongkir (COD):</strong> Layanan cek ongkir sedang gangguan, namun pesanan tetap dapat diproses. Total tagihan di atas belum termasuk ongkir — ongkos kirim tetap ditanggung customer dan dibayarkan langsung ke kurir saat pengantaran (COD).
+                    <strong>Catatan Ongkir (COD):</strong> Total tagihan di atas belum termasuk ongkos kirim. Ongkir ditanggung customer dan dibayarkan langsung ke kurir saat pengantaran (COD).
                   </span>
                 </div>
               )}
