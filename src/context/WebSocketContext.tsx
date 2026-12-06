@@ -244,13 +244,13 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           <div className="max-w-2xl mx-auto w-full flex items-center justify-between gap-3">
             <span className="flex items-center gap-2">
               <i className="fa-solid fa-triangle-exclamation"></i>
-              Koneksi real-time terputus. Menyambungkan ulang...
+              Refresh untuk mendapatkan update terbaru pesanan & driver.
             </span>
             <button
               onClick={() => window.location.reload()}
               className="px-3 py-1 bg-stone-950 text-white font-bold rounded-lg hover:bg-stone-800 active:scale-95 transition-all text-xs shrink-0"
             >
-              Muat ulang
+              Refresh
             </button>
           </div>
         </div>
