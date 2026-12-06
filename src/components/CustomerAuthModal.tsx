@@ -200,7 +200,7 @@ export const CustomerAuthModal: React.FC = () => {
                 {lookupStatus === 'found' && (
                   <p className="text-[10px] text-emerald-600 flex items-center gap-1.5 font-medium">
                     <i className="fa-solid fa-circle-check"></i>
-                    <span>Nomor terdaftar — nama otomatis terisi.</span>
+                    <span>Selamat datang kembali! Nama bisa diubah jika perlu.</span>
                   </p>
                 )}
                 {lookupStatus === 'not_found' && (
@@ -210,7 +210,7 @@ export const CustomerAuthModal: React.FC = () => {
                 )}
                 {lookupStatus === 'idle' && (
                   <p className="text-[10px] text-stone-400">
-                    Kolom nama aktif setelah nomor WhatsApp valid dan diperiksa.
+                    Masukkan nomor WhatsApp dulu untuk mengisi nama.
                   </p>
                 )}
               </div>
