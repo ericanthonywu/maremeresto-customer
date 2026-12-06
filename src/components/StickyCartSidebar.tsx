@@ -95,18 +95,20 @@ export const StickyCartSidebar: React.FC = () => {
 
             {quote ? (
               <>
-                <div className="flex justify-between text-stone-600">
-                  <span>Ongkir ({quote.distance_km} km)</span>
-                  {isOutOfRange ? (
-                    <span className="font-bold text-red-600">Di luar jangkauan</span>
-                  ) : quote.biteship_enabled && quote.courier_unavailable ? (
-                    <span className="font-bold text-amber-700">Ongkir COD</span>
-                  ) : (
-                    <span className="font-bold text-stone-900">
-                      {quote.delivery_fee === 0 ? 'Gratis' : formatRupiah(quote.delivery_fee)}
-                    </span>
-                  )}
-                </div>
+                {quote.biteship_enabled && (
+                  <div className="flex justify-between text-stone-600">
+                    <span>Ongkir ({quote.distance_km} km)</span>
+                    {isOutOfRange ? (
+                      <span className="font-bold text-red-600">Di luar jangkauan</span>
+                    ) : quote.courier_unavailable ? (
+                      <span className="font-bold text-amber-700">Ongkir COD</span>
+                    ) : (
+                      <span className="font-bold text-stone-900">
+                        {quote.delivery_fee === 0 ? 'Gratis' : formatRupiah(quote.delivery_fee)}
+                      </span>
+                    )}
+                  </div>
+                )}
                 {!isOutOfRange && quote.biteship_enabled && quote.courier_unavailable && (
                   <p className="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 leading-snug">
                     Ongkir tetap ditanggung customer & dibayar langsung (COD).
@@ -123,7 +125,7 @@ export const StickyCartSidebar: React.FC = () => {
               </>
             ) : (
               <p className="text-[11px] text-stone-400 pt-1">
-                Ongkos kirim dihitung setelah Anda menentukan alamat di halaman kasir.
+                Atur alamat Anda di halaman kasir untuk menentukan cabang terdekat.
               </p>
             )}
 

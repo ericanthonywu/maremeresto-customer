@@ -130,7 +130,7 @@ export const CheckoutPage: React.FC = () => {
   )
 
   const deliveryFee =
-    isDelivery && quote && quote.within_radius && !isCourierCOD
+    biteshipEnabled && isDelivery && quote && quote.within_radius && !isCourierCOD
       ? activeCourier
         ? activeCourier.price
         : quote.delivery_fee
@@ -724,7 +724,9 @@ export const CheckoutPage: React.FC = () => {
                           <span className="font-bold text-emerald-700">Bebas Ongkir</span>
                         ) : branchOutOfRange ? (
                           <span className="font-bold text-red-600 text-[10px]">Di luar jangkauan</span>
-                        ) : info?.biteship_enabled && (info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0)) ? (
+                        ) : !info?.biteship_enabled ? (
+                          <span className="font-bold text-emerald-700 text-[10px]">Dalam jangkauan</span>
+                        ) : info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0) ? (
                           <span className="font-bold text-amber-700 text-[10px]">Ongkir COD</span>
                         ) : (
                           <span className="font-bold text-stone-800">
@@ -972,7 +974,7 @@ export const CheckoutPage: React.FC = () => {
                   <span className="font-bold text-stone-900">{formatRupiah(subtotal)}</span>
                 </div>
 
-                {isDelivery ? (
+                {biteshipEnabled && (isDelivery ? (
                   <div className="flex justify-between gap-2">
                     <span>
                       {isCourierCOD
@@ -994,7 +996,7 @@ export const CheckoutPage: React.FC = () => {
                     <span>Biaya Pengiriman (Ambil di Cabang)</span>
                     <span className="font-bold text-emerald-600">Gratis</span>
                   </div>
-                )}
+                ))}
 
                 <div className="flex justify-between">
                   <span>Biaya Layanan Aplikasi</span>

@@ -741,7 +741,7 @@ export const TrackingPage: React.FC = () => {
                   <span>Subtotal</span>
                   <span className="font-mono">{formatRupiah(order.subtotal)}</span>
                 </div>
-                {order.order_type !== 'pickup' && (
+                {order.order_type !== 'pickup' && (order.courier_type === 'cod' || order.delivery_fee > 0) && (
                   <div className="flex justify-between gap-2">
                     <span>
                       Ongkir
