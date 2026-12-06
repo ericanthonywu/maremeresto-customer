@@ -122,7 +122,7 @@ export const MenuItemCard: React.FC<MenuItemCardProps> = ({
           </button>
         ) : (
           <span className="px-2.5 py-1 bg-stone-100 text-stone-400 rounded-xl text-xs font-semibold">
-            {item.is_available ? 'Outlet tutup' : 'Habis'}
+            {item.is_available ? 'Cabang tutup' : 'Habis'}
           </span>
         )}
       </div>

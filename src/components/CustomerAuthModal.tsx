@@ -76,7 +76,7 @@ export const CustomerAuthModal: React.FC = () => {
     setError(null)
 
     if (!phone.trim()) {
-      setError('Silakan masukkan nomor WhatsApp Anda.')
+      setError('Silakan masukkan nomor WhatsApp Bapak/Ibu.')
       return
     }
 
@@ -103,7 +103,7 @@ export const CustomerAuthModal: React.FC = () => {
     try {
       await login(normalizedResult.normalized, name.trim())
     } catch {
-      setError('Gagal masuk. Periksa koneksi internet Anda dan coba lagi.')
+      setError('Gagal masuk. Periksa koneksi internet Bapak/Ibu dan coba lagi.')
       setStep('form')
     } finally {
       setSubmitting(false)
@@ -207,7 +207,7 @@ export const CustomerAuthModal: React.FC = () => {
                 )}
                 {lookupStatus === 'not_found' && (
                   <p className="text-[10px] text-stone-500">
-                    Nomor baru — silakan isi nama Bapak/Ibu.
+                    Nomor baru, silakan isi nama Bapak/Ibu.
                   </p>
                 )}
                 {lookupStatus === 'idle' && (

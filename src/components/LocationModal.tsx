@@ -264,7 +264,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
                   />
                   <span>
                     {detecting
-                      ? 'Mencari lokasi Anda otomatis... ⏳'
+                      ? 'Mencari lokasi Bapak/Ibu otomatis... ⏳'
                       : permission === 'granted'
                         ? 'Perbarui Lokasi Otomatis (GPS) 📍'
                         : 'Gunakan Lokasi Otomatis (GPS) 📍'}
@@ -278,7 +278,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
                       Pencarian Lokasi Otomatis Tidak Tersedia
                     </span>
                     <span className="text-amber-800 block leading-relaxed">
-                      Silakan ketik nama jalan, perumahan, atau area tempat tinggal Anda pada kolom pencarian di bawah ini.
+                      Silakan ketik nama jalan, perumahan, atau area tempat tinggal Bapak/Ibu pada kolom pencarian di bawah ini.
                     </span>
                   </div>
                 </div>

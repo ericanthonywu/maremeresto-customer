@@ -5,7 +5,7 @@ export const SkeletonBox: React.FC<{ className?: string }> = ({ className = '' }
 )
 
 export const BranchSkeletonGrid: React.FC = () => (
-  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Memuat outlet...">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Memuat cabang...">
     {[1, 2, 3, 4, 5, 6].map((i) => (
       <div key={i} className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-4">
         <div className="flex items-center justify-between">

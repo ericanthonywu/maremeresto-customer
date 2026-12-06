@@ -25,21 +25,21 @@ function biteshipStatusInfo(status?: string): { label: string; color: string } {
     case 'allocated':
       return { label: 'Driver ditemukan', color: 'bg-blue-100 text-blue-900 border-blue-300' }
     case 'picking_up':
-      return { label: 'Driver menuju outlet', color: 'bg-indigo-100 text-indigo-900 border-indigo-300' }
+      return { label: 'Driver menuju cabang', color: 'bg-indigo-100 text-indigo-900 border-indigo-300' }
     case 'picked':
       return { label: 'Pesanan diambil driver', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
     case 'in_transit':
       return { label: 'Pesanan dalam perjalanan', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
     case 'dropping_off':
-      return { label: 'Driver menuju lokasi Anda', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
+      return { label: 'Driver menuju lokasi Bapak/Ibu', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
     case 'delivered':
       return { label: 'Pesanan sudah tiba', color: 'bg-emerald-100 text-emerald-900 border-emerald-300' }
     case 'on_hold':
       return { label: 'Pengiriman ditahan sementara', color: 'bg-amber-100 text-amber-900 border-amber-300' }
     case 'return_in_transit':
-      return { label: 'Pesanan dikembalikan ke outlet', color: 'bg-orange-100 text-orange-900 border-orange-300' }
+      return { label: 'Pesanan dikembalikan ke cabang', color: 'bg-orange-100 text-orange-900 border-orange-300' }
     case 'returned':
-      return { label: 'Pesanan kembali ke outlet', color: 'bg-red-100 text-red-800 border-red-200' }
+      return { label: 'Pesanan kembali ke cabang', color: 'bg-red-100 text-red-800 border-red-200' }
     case 'disposed':
       return { label: 'Pengiriman dihentikan', color: 'bg-red-100 text-red-800 border-red-200' }
     case 'cancelled':
@@ -56,7 +56,7 @@ function biteshipFallbackMessage(status?: string, courierName?: string): string 
   switch ((status || '').toLowerCase().trim()) {
     case 'allocated':
     case 'picking_up':
-      return `Driver ${courier} sudah ditugaskan dan sedang menuju outlet.`
+      return `Driver ${courier} sudah ditugaskan dan sedang menuju cabang.`
     case 'picked':
     case 'in_transit':
     case 'dropping_off':
@@ -64,14 +64,14 @@ function biteshipFallbackMessage(status?: string, courierName?: string): string 
     case 'delivered':
       return 'Pesanan telah tiba di alamat tujuan.'
     case 'on_hold':
-      return 'Pengiriman sedang ditahan sementara oleh pihak kurir. Silakan hubungi admin outlet bila membutuhkan bantuan.'
+      return 'Pengiriman sedang ditahan sementara oleh pihak kurir. Silakan hubungi admin cabang bila membutuhkan bantuan.'
     case 'cancelled':
     case 'rejected':
     case 'courier_not_found':
     case 'return_in_transit':
     case 'returned':
     case 'disposed':
-      return 'Outlet sedang menjadwalkan ulang kurir pengiriman untuk pesanan Anda.'
+      return 'Cabang sedang menjadwalkan ulang kurir pengiriman untuk pesanan Bapak/Ibu.'
     default:
       return `Sedang mencarikan driver ${courier}. Nama dan nomor driver akan muncul otomatis di sini.`
   }
@@ -130,7 +130,7 @@ export const TrackingPage: React.FC = () => {
       } catch {}
     } catch (err) {
       setOrder(null)
-      setLoadError(errorMessage(err, 'Pesanan tidak ditemukan atau Anda tidak memiliki akses.'))
+      setLoadError(errorMessage(err, 'Pesanan tidak ditemukan atau Bapak/Ibu tidak memiliki akses.'))
     } finally {
       setLoading(false)
       setNavigatingOrderId(null)
@@ -508,7 +508,7 @@ export const TrackingPage: React.FC = () => {
                 </p>
               ) : !orderId ? (
                 <p className="text-xs text-stone-500 truncate">
-                  Pantau pesanan aktif, selesaikan pembayaran, dan cek riwayat pesanan Anda.
+                  Pantau pesanan aktif, selesaikan pembayaran, dan cek riwayat pesanan Bapak/Ibu.
                 </p>
               ) : null}
             </div>
@@ -555,7 +555,7 @@ export const TrackingPage: React.FC = () => {
                   <div className="min-w-0 flex-1">
                     <h3 className="font-bold text-sm text-amber-950">Menunggu Pembayaran ⏳</h3>
                     <p className="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
-                      Pesanan Anda belum dibayar. Mohon segera selesaikan pembayaran agar restoran dapat segera memproses dan menyiapkan pesanan Anda.
+                      Pesanan Bapak/Ibu belum dibayar. Mohon segera selesaikan pembayaran agar restoran dapat segera memproses dan menyiapkan pesanan Bapak/Ibu.
                     </p>
                   </div>
                 </div>
@@ -667,11 +667,11 @@ export const TrackingPage: React.FC = () => {
                   </p>
                 ) : order.courier_type === 'cod' ? (
                   <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl p-3">
-                    Ongkos kirim pesanan ini tetap ditanggung customer dan dibayarkan langsung ke kurir saat pengantaran (COD).
+                    Ongkos kirim pesanan ini tetap ditanggung pelanggan dan dibayarkan langsung ke kurir saat pengantaran (COD).
                   </p>
                 ) : (
                   <p className="text-xs text-stone-500 bg-stone-50 border border-stone-200 rounded-2xl p-3">
-                    Outlet akan memanggil driver {order.courier_name || 'kurir instan'} setelah pesanan selesai disiapkan.
+                    Cabang akan memanggil driver {order.courier_name || 'kurir instan'} setelah pesanan selesai disiapkan.
                   </p>
                 )}
 
@@ -728,7 +728,7 @@ export const TrackingPage: React.FC = () => {
                   <i className="fa-solid fa-circle-xmark" aria-hidden="true"></i>
                 </div>
                 <div className="text-xs">
-                  <h3 className="font-serif font-bold text-sm text-stone-900">Pesanan Ditolak Outlet</h3>
+                  <h3 className="font-serif font-bold text-sm text-stone-900">Pesanan Ditolak Cabang</h3>
                   <p className="mt-1 text-red-800 font-semibold">Alasan penolakan: {order.rejection_reason}</p>
                 </div>
               </div>
@@ -773,7 +773,7 @@ export const TrackingPage: React.FC = () => {
                       {order.delivery_distance_km > 0 && ` (${order.delivery_distance_km} km)`}
                     </span>
                     {order.courier_type === 'cod' ? (
-                      <span className="font-bold text-amber-700 text-right">Ditanggung Customer (COD)</span>
+                      <span className="font-bold text-amber-700 text-right">Ditanggung Pelanggan (COD)</span>
                     ) : (
                       <span className="font-mono">{formatRupiah(order.delivery_fee)}</span>
                     )}
@@ -803,7 +803,7 @@ export const TrackingPage: React.FC = () => {
                 {order.order_type === 'pickup' ? 'Pengambilan di Cabang' : 'Pengantaran'}
               </h4>
               <div className="flex justify-between gap-4">
-                <span className="shrink-0">Outlet</span>
+                <span className="shrink-0">Cabang</span>
                 <span className="font-bold text-stone-900 text-right">{order.branch?.name ?? '-'}</span>
               </div>
               {order.order_type === 'scheduled' && order.scheduled_at && (
@@ -917,7 +917,7 @@ export const TrackingPage: React.FC = () => {
                   <div>
                     <h4 className="text-xs font-bold text-stone-900">Punya pesanan di perangkat lain?</h4>
                     <p className="text-[11px] text-stone-500">
-                      Masuk dengan nomor WhatsApp untuk melihat seluruh riwayat transaksi Anda.
+                      Masuk dengan nomor WhatsApp untuk melihat seluruh riwayat transaksi Bapak/Ibu.
                     </p>
                   </div>
                 </div>
@@ -943,7 +943,7 @@ export const TrackingPage: React.FC = () => {
                       Ada {pendingOrders.length} pesanan belum dibayar! 💳
                     </span>
                     <span className="text-[11px] text-stone-700">
-                      Segera selesaikan pembayaran agar resto dapat menyiapkan hidangan Anda.
+                      Segera selesaikan pembayaran agar resto dapat menyiapkan hidangan Bapak/Ibu.
                     </span>
                   </div>
                 </div>
@@ -1028,7 +1028,7 @@ export const TrackingPage: React.FC = () => {
                   type="text"
                   value={orderSearchQuery}
                   onChange={(e) => setOrderSearchQuery(e.target.value)}
-                  placeholder="Cari nomor pesanan atau nama outlet..."
+                  placeholder="Cari nomor pesanan atau nama cabang..."
                   className="w-full pl-9 pr-4 py-2 bg-white border border-stone-200 rounded-2xl text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand-500 transition-all shadow-xs"
                 />
                 {orderSearchQuery && (
@@ -1085,7 +1085,7 @@ export const TrackingPage: React.FC = () => {
                           </span>
                           <span className="text-[10px] text-stone-400 font-medium">
                             {o.order_type === 'pickup'
-                              ? 'Ambil di outlet'
+                              ? 'Ambil di cabang'
                               : o.order_type === 'scheduled' && o.scheduled_at
                                 ? `Jadwal: ${formatOrderTimestamp(o.scheduled_at)}`
                                 : 'Pengantaran kurir'}
@@ -1231,7 +1231,7 @@ export const TrackingPage: React.FC = () => {
                 </h3>
                 <p className="text-xs text-stone-500 max-w-sm mx-auto">
                   {currentTab === 'pending'
-                    ? 'Semua pesanan Anda sudah dibayar atau diselesaikan.'
+                    ? 'Semua pesanan Bapak/Ibu sudah dibayar atau diselesaikan.'
                     : currentTab === 'active'
                       ? 'Pesanan yang sedang dimasak atau diantar akan muncul di sini.'
                       : 'Pilih makanan lezat dari menu Maremè sekarang.'}
@@ -1263,7 +1263,7 @@ export const TrackingPage: React.FC = () => {
                 Sebelum Kembali, Jangan Lupa Rating Ya! ⭐
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Bagaimana rasa makanan dan pelayanan Maremè hari ini? Berikan ulasan singkat 10 detik agar koki kami bisa terus menyajikan yang terbaik untukmu 😊
+                Bagaimana rasa makanan dan pelayanan Maremè hari ini? Berikan ulasan singkat 10 detik agar rasa hidangan dan layanan kami terus membaik 😊
               </p>
             </div>
             <div className="flex flex-col gap-2 pt-2">

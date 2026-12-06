@@ -4,7 +4,7 @@ const CULINARY_TIPS = [
   'Soto & hidangan Mareme diracik dengan bumbu rempah autentik khas Solo yang selalu disajikan hangat.',
   'Tips Solo: Nikmati hidangan hangat paling pas dengan perasan jeruk nipis dan tempe goreng renyah!',
   'Di Mareme Group, setiap porsi dimasak dengan bahan segar setiap hari agar kualitas rasa selalu terjaga.',
-  'Pesan online lebih praktis: ongkir dihitung otomatis dari cabang terdekat ke rumah Anda.',
+  'Pesan online lebih praktis: ongkir dihitung otomatis dari cabang terdekat ke rumah Bapak/Ibu.',
   'Bapak/Ibu bisa menulis catatan khusus untuk dapur pada setiap menu yang dipesan!',
 ]
 
@@ -23,7 +23,7 @@ interface InteractiveLoaderProps {
 }
 
 export const InteractiveLoader: React.FC<InteractiveLoaderProps> = ({
-  message = 'Menyiapkan hidangan hangat untukmu...',
+  message = 'Menyiapkan hidangan hangat untuk Bapak/Ibu...',
 }) => {
   const [stirCount, setStirCount] = useState(0)
   const [activeBubble, setActiveBubble] = useState<string | null>(null)
@@ -127,7 +127,7 @@ export const InteractiveLoader: React.FC<InteractiveLoaderProps> = ({
         <div className="flex items-center justify-between">
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md flex items-center gap-1">
             <i className="fa-regular fa-lightbulb text-amber-600" />
-            Tahukah Kamu?
+            Info Pesanan
           </span>
           <button
             type="button"

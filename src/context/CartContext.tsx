@@ -100,7 +100,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         let base = prev
         if (cartBranchId && cartBranchId !== menuItem.branch_id) {
           base = []
-          showToast('Keranjang dikosongkan karena Anda berpindah outlet')
+          showToast('Keranjang dikosongkan karena Bapak/Ibu berpindah cabang')
         }
 
         const existing = base.findIndex(

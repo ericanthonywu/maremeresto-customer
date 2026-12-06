@@ -170,17 +170,17 @@ async function fetchCurrentPosition(): Promise<GeolocationPosition> {
 /** Maps a GeolocationPositionError to something a customer can act on. */
 function geolocationMessage(err: GeolocationPositionError): string {
   if (!isSecureOrigin()) {
-    return 'Browser membatasi GPS pada koneksi HTTP (memerlukan HTTPS). Silakan ketik alamat pengantaran Anda secara manual.'
+    return 'Browser membatasi GPS pada koneksi HTTP (memerlukan HTTPS). Silakan ketik alamat pengantaran Bapak/Ibu secara manual.'
   }
   switch (err.code) {
     case err.PERMISSION_DENIED:
-      return 'Izin lokasi belum diberikan atau ditolak browser/sistem. Silakan ketik alamat pengantaran Anda secara manual pada kolom pencarian.'
-    case err.POSITION_UNAVAILABLE:
-      return 'Tidak dapat mendeteksi koordinat GPS perangkat. Silakan ketik nama jalan, gedung, atau area Anda secara manual pada kolom pencarian.'
-    case err.TIMEOUT:
-      return 'Waktu pencarian lokasi GPS habis. Silakan ketik alamat pengantaran Anda secara manual pada kolom pencarian.'
+      return 'Izin lokasi belum diberikan atau ditolak browser/sistem. Silakan ketik alamat pengantaran Bapak/Ibu secara manual pada kolom pencarian.'
+    case 2:
+      return 'Tidak dapat mendeteksi koordinat GPS perangkat. Silakan ketik nama jalan, gedung, atau area Bapak/Ibu secara manual pada kolom pencarian.'
+    case 3:
+      return 'Waktu pencarian lokasi GPS habis. Silakan ketik alamat pengantaran Bapak/Ibu secara manual pada kolom pencarian.'
     default:
-      return 'Gagal membaca lokasi GPS otomatis. Silakan ketik alamat pengantaran Anda secara manual pada kolom pencarian.'
+      return 'Gagal membaca lokasi GPS otomatis. Silakan ketik alamat pengantaran Bapak/Ibu secara manual pada kolom pencarian.'
   }
 }
 
@@ -284,7 +284,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         const place = await customerApi.reverseGeocode(latitude, longitude)
         if (place?.label) address = place.label
       } catch {
-        setError('Lokasi terdeteksi, tetapi nama alamat belum bisa dimuat. Anda masih dapat melanjutkan.')
+        setError('Lokasi terdeteksi, tetapi nama alamat belum bisa dimuat. Bapak/Ibu masih dapat melanjutkan.')
       }
 
       const resolved: UserLocation = {
@@ -304,7 +304,7 @@ export const LocationProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }
         setError(geolocationMessage(geoErr))
       } else {
-        setError(errorMessage(err, 'Gagal membaca lokasi Anda.'))
+        setError(errorMessage(err, 'Gagal membaca lokasi Bapak/Ibu.'))
       }
       return null
     } finally {

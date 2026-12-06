@@ -10,7 +10,7 @@ export interface SEOProps {
   jsonLd?: object
 }
 
-const DEFAULT_TITLE = 'Mareme Group Solo — Kuliner & Menu Pilihan Favorit'
+const DEFAULT_TITLE = 'Mareme Group Solo | Kuliner & Menu Pilihan Favorit'
 const DEFAULT_DESCRIPTION =
   'Pesan kuliner hangat dan menu best seller favorit khas Solo dari Mareme Group. Pengantaran cepat sampai ke rumah.'
 const DEFAULT_KEYWORDS =
@@ -84,7 +84,7 @@ export const SEO: React.FC<SEOProps> = ({
     const schemaData = jsonLd || {
       '@context': 'https://schema.org',
       '@type': 'Restaurant',
-      name: 'Mareme Group — Kuliner & Makanan Hangat Murah Solo',
+      name: 'Mareme Group | Kuliner & Makanan Hangat Murah Solo',
       description: DEFAULT_DESCRIPTION,
       url: currentUrl,
       address: {

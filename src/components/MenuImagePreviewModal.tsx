@@ -128,7 +128,7 @@ export const MenuImagePreviewModal: React.FC<MenuImagePreviewModalProps> = ({
                 </button>
               ) : (
                 <span className="flex-[2] py-2.5 px-4 rounded-2xl bg-stone-100 text-stone-400 font-semibold text-xs text-center">
-                  {item.is_available ? 'Outlet tutup' : 'Habis'}
+                  {item.is_available ? 'Cabang tutup' : 'Habis'}
                 </span>
               )
             )}

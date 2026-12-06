@@ -135,8 +135,8 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
                 <i className="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
                 <span>
                   {quote.within_solo === false
-                    ? 'Lokasi di luar wilayah Solo Raya. Pesan antar tidak tersedia, namun Anda masih bisa memesan untuk diambil di cabang.'
-                    : `Di luar jangkauan antar outlet ini (maks. ${quote.max_radius_km} km). Anda masih bisa memesan untuk diambil sendiri.`}
+                    ? 'Lokasi di luar wilayah Solo Raya. Pesan antar tidak tersedia, namun Bapak/Ibu masih bisa memesan untuk diambil di cabang.'
+                    : `Di luar jangkauan antar cabang ini (maks. ${quote.max_radius_km} km). Bapak/Ibu masih bisa memesan untuk diambil sendiri.`}
                 </span>
               </div>
             ) : (

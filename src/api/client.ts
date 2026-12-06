@@ -134,10 +134,10 @@ export function errorMessage(err: unknown, fallback = 'Terjadi kesalahan. Silaka
           : 'Data tidak ditemukan atau sudah tidak tersedia.'
       }
       if (lower.includes('unauthorized') || lower.includes('jwt') || lower.includes('token')) {
-        return 'Sesi Anda telah kedaluwarsa. Silakan masuk kembali.'
+        return 'Sesi Bapak/Ibu telah kedaluwarsa. Silakan masuk kembali.'
       }
       if (lower.includes('forbidden')) {
-        return 'Anda tidak memiliki akses ke data ini.'
+        return 'Bapak/Ibu tidak memiliki akses ke data ini.'
       }
       if (lower.includes('internal server error') || lower.includes('database error')) {
         return 'Layanan kami sedang sibuk. Silakan coba beberapa saat lagi.'
@@ -145,8 +145,8 @@ export function errorMessage(err: unknown, fallback = 'Terjadi kesalahan. Silaka
       return apiError
     }
 
-    if (err.code === 'ECONNABORTED') return 'Koneksi timeout. Periksa jaringan Anda dan coba lagi.'
-    if (!err.response) return 'Tidak dapat menghubungi server. Periksa koneksi internet Anda.'
+    if (err.code === 'ECONNABORTED') return 'Koneksi timeout. Periksa jaringan Bapak/Ibu dan coba lagi.'
+    if (!err.response) return 'Tidak dapat menghubungi server. Periksa koneksi internet Bapak/Ibu.'
   }
   return fallback
 }

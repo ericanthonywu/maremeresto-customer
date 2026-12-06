@@ -113,7 +113,7 @@ export const CartPage: React.FC = () => {
                   {unavailableItems.length} menu stoknya habis di {selectedBranch.name}
                 </span>
                 <span className="text-stone-600 block text-[11px] mt-0.5 leading-relaxed">
-                  {unavailableItems.map((u) => u.cartItem.name).join(', ')}. Silakan hapus menu tersebut atau pilih outlet lain untuk melanjutkan.
+                  {unavailableItems.map((u) => u.cartItem.name).join(', ')}. Silakan hapus menu tersebut atau pilih cabang lain untuk melanjutkan.
                 </span>
               </div>
             </div>
@@ -242,7 +242,7 @@ export const CartPage: React.FC = () => {
                         <i className="fa-solid fa-circle-info mt-0.5 shrink-0 text-amber-600" aria-hidden="true"></i>
                         <span>
                           {quote.courier_error ||
-                            'Layanan cek ongkir sedang gangguan. Anda tetap dapat memesan — ongkir tetap ditanggung customer dan dibayarkan langsung ke kurir (COD).'}
+                            'Layanan cek ongkir sedang gangguan. Bapak/Ibu tetap dapat memesan, ongkir tetap ditanggung pelanggan dan dibayarkan langsung ke kurir (COD).'}
                         </span>
                       </div>
                     )}
@@ -255,7 +255,7 @@ export const CartPage: React.FC = () => {
                         <i className="fa-solid fa-triangle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
                         <span>
                           {isOutsideSolo
-                            ? 'Alamat Anda di luar area Solo Raya. Pesan antar tidak tersedia, namun Anda bisa memilih Ambil di Cabang di halaman selanjutnya.'
+                            ? 'Alamat Bapak/Ibu di luar area Solo Raya. Pesan antar tidak tersedia, namun Bapak/Ibu bisa memilih Ambil di Cabang di halaman selanjutnya.'
                             : `Alamat berjarak ${quote.distance_km} km (maks. ${quote.max_radius_km} km). Pilih cabang lebih dekat atau Ambil di Cabang saat checkout.`}
                         </span>
                       </div>

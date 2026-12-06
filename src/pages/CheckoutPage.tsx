@@ -172,9 +172,9 @@ export const CheckoutPage: React.FC = () => {
     }
     if (isDelivery && quote && !quote.within_radius) {
       if (quote.within_solo === false) {
-        return 'Lokasi Anda berada di luar wilayah layanan Kota Surakarta / Solo Raya. Layanan pesan antar hanya tersedia untuk area Solo Raya (maks. 10 km dari cabang). Anda tetap dapat memilih opsi Ambil di Cabang.'
+        return 'Lokasi Bapak/Ibu berada di luar wilayah layanan Kota Surakarta / Solo Raya. Layanan pesan antar hanya tersedia untuk area Solo Raya (maks. 10 km dari cabang). Bapak/Ibu tetap dapat memilih opsi Ambil di Cabang.'
       }
-      return `Alamat Anda (${quote.distance_km} km) berada di luar jangkauan pengiriman cabang ${activeBranch.name} (maksimal ${quote.max_radius_km} km). Anda bisa memilih cabang lain yang lebih dekat atau memilih opsi Ambil di Cabang.`
+      return `Alamat Bapak/Ibu (${quote.distance_km} km) berada di luar jangkauan pengiriman cabang ${activeBranch.name} (maksimal ${quote.max_radius_km} km). Bapak/Ibu bisa memilih cabang lain yang lebih dekat atau memilih opsi Ambil di Cabang.`
     }
     return null
   }, [items, activeBranch, unavailableItems, isDelivery, quote])
@@ -183,7 +183,7 @@ export const CheckoutPage: React.FC = () => {
   const blocker = useMemo<string | null>(() => {
     if (hardBlocker) return hardBlocker
     if (isDelivery && !location) return 'Pilih atau atur alamat pengiriman terlebih dahulu.'
-    if (isDelivery && !quote) return 'Biaya pengiriman belum dapat dihitung. Silakan atur kembali alamat Anda.'
+    if (isDelivery && !quote) return 'Biaya pengiriman belum dapat dihitung. Silakan atur kembali alamat Bapak/Ibu.'
     if (orderType === 'scheduled' && !scheduledTime) return 'Pilih jam pengiriman pesanan.'
     if (isDelivery && !addressDetail.trim()) return 'Detail alamat & patokan rumah wajib diisi.'
     return null
@@ -256,12 +256,12 @@ export const CheckoutPage: React.FC = () => {
       }
 
       if (isDelivery && (quotesLoading || !quote)) {
-        setErrorMsg('Sedang menghitung tarif pengiriman terbaru sesuai alamat Anda, mohon tunggu sebentar...')
+        setErrorMsg('Sedang menghitung tarif pengiriman terbaru sesuai alamat Bapak/Ibu, mohon tunggu sebentar...')
         return
       }
 
       if (isDelivery && !addressDetail.trim()) {
-        const msg = 'Detail alamat & patokan rumah wajib diisi agar kurir mudah menemukan lokasi Anda.'
+        const msg = 'Detail alamat & patokan rumah wajib diisi agar kurir mudah menemukan lokasi Bapak/Ibu.'
         setAddressDetailError(msg)
         setErrorMsg(msg)
         focusField(addressDetailRef.current)
@@ -296,7 +296,7 @@ export const CheckoutPage: React.FC = () => {
       try {
         // 1. Establish a session so the order belongs to this customer and can
         //    be tracked and cancelled later.
-        setSubmitStage('Memverifikasi nomor Anda...')
+        setSubmitStage('Memverifikasi nomor Bapak/Ibu...')
         await customerApi.login(phoneCheck.normalized, name.trim())
 
         // Full delivery address combines the location point with the required detail.
@@ -412,14 +412,14 @@ export const CheckoutPage: React.FC = () => {
           </Link>
           <div>
             <h1 className="font-serif text-2xl font-bold text-stone-900">Penyelesaian Pesanan 💳</h1>
-            <p className="text-xs text-stone-500">Mohon periksa cabang pilihan, alamat pengiriman, dan rincian pesanan Anda 😊</p>
+            <p className="text-xs text-stone-500">Mohon periksa cabang pilihan, alamat pengiriman, dan rincian pesanan Bapak/Ibu 😊</p>
           </div>
         </div>
 
         {items.length === 0 ? (
           <div className="bg-white rounded-3xl p-12 text-center border border-stone-200 shadow-sm space-y-3">
             <i className="fa-solid fa-cart-shopping text-3xl text-stone-300" aria-hidden="true"></i>
-            <h3 className="font-bold text-stone-800 text-sm">Keranjang Anda kosong</h3>
+            <h3 className="font-bold text-stone-800 text-sm">Keranjang Bapak/Ibu kosong</h3>
             <Link
               to="/menu"
               className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xs font-bold shadow-md"
@@ -508,7 +508,7 @@ export const CheckoutPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-serif font-bold text-sm text-stone-900">Lokasi Pengambilan Pesanan 🏪</h3>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                    Ambil di Outlet
+                    Ambil di Cabang
                   </span>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-stone-50 border border-stone-200 flex items-start gap-3">
@@ -524,7 +524,7 @@ export const CheckoutPage: React.FC = () => {
                   </div>
                 </div>
                 <p className="text-[11px] text-stone-500">
-                  Pesanan Anda akan disiapkan di cabang pilihan di bawah ini untuk diambil langsung tanpa biaya pengantaran.
+                  Pesanan Bapak/Ibu akan disiapkan di cabang pilihan di bawah ini untuk diambil langsung tanpa biaya pengantaran.
                 </p>
               </div>
             )}
@@ -585,9 +585,9 @@ export const CheckoutPage: React.FC = () => {
                     >
                       <i className="fa-solid fa-location-crosshairs text-brand-600 text-lg shrink-0" aria-hidden="true"></i>
                       <span className="text-xs">
-                        <span className="block font-bold text-stone-900">Pilih Alamat Pengiriman Anda</span>
-                        <span className="block text-stone-500 text-[11px]">
-                          Biaya pengiriman dihitung berdasarkan jarak cabang ke alamat Anda (khusus Kota Surakarta)
+                        <span className="block font-bold text-stone-900">Pilih Alamat Pengiriman Bapak/Ibu</span>
+                        <span className="text-xs text-stone-500">
+                          Biaya pengiriman dihitung berdasarkan jarak cabang ke alamat Bapak/Ibu (khusus Kota Surakarta)
                         </span>
                       </span>
                     </button>
@@ -616,7 +616,7 @@ export const CheckoutPage: React.FC = () => {
                         <p className="text-[11px] text-red-700 leading-relaxed">
                           {isOutsideSolo
                             ? 'Maaf, layanan pesan antar hanya tersedia untuk wilayah Kota Surakarta / Solo Raya (maksimal 10 km dari cabang). Pemesanan & pembayaran pesan antar tidak dapat dilanjutkan untuk lokasi ini.'
-                            : `Alamat Anda berjarak ${quote.distance_km} km dari ${activeBranch.name}, melebihi batas maksimal pengantaran (${quote.max_radius_km} km). Silakan pilih cabang lain yang lebih dekat, ubah alamat, atau gunakan Ambil di Cabang.`}
+                            : `Alamat Bapak/Ibu berjarak ${quote.distance_km} km dari ${activeBranch.name}, melebihi batas maksimal pengantaran (${quote.max_radius_km} km). Silakan pilih cabang lain yang lebih dekat, ubah alamat, atau gunakan Ambil di Cabang.`}
                         </p>
                       </div>
                     </div>
@@ -673,7 +673,7 @@ export const CheckoutPage: React.FC = () => {
                     </p>
                   )}
                   <p className="text-[10px] text-stone-500 mt-1">
-                    Isi nomor rumah atau patokan penting agar kurir dapat menghantarkan pesanan Anda dengan tepat dan mudah.
+                    Isi nomor rumah atau patokan penting agar kurir dapat menghantarkan pesanan Bapak/Ibu dengan tepat dan mudah.
                   </p>
                 </div>
               </div>
@@ -683,12 +683,12 @@ export const CheckoutPage: React.FC = () => {
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-serif font-bold text-sm text-stone-900">Outlet</h3>
-                  <p className="text-[11px] text-stone-500">
+                  <h3 className="font-serif font-bold text-sm text-stone-900">Cabang</h3>
+                  <p className="text-xs text-stone-500">
                     {orderType === 'pickup'
-                      ? 'Pilih cabang tempat Anda akan mengambil pesanan'
+                      ? 'Pilih cabang tempat Bapak/Ibu akan mengambil pesanan'
                       : location
-                        ? 'Jarak dan ongkir dihitung oleh server dari lokasi Anda'
+                        ? 'Jarak dan ongkir dihitung oleh server dari lokasi Bapak/Ibu'
                         : 'Tentukan lokasi untuk melihat jarak dan ongkir'}
                   </p>
                 </div>
@@ -742,7 +742,7 @@ export const CheckoutPage: React.FC = () => {
                           {info ? `${info.distance_km} km` : orderType === 'pickup' ? 'Ambil' : '—'}
                         </span>
                         {orderType === 'pickup' ? (
-                          <span className="font-bold text-emerald-700">Ambil di Outlet</span>
+                          <span className="font-bold text-emerald-700">Ambil di Cabang</span>
                         ) : branchOutOfRange ? (
                           <span className="font-bold text-red-600 text-[10px]">Di luar jangkauan</span>
                         ) : !info?.biteship_enabled || info?.courier_unavailable || (info?.courier_options !== undefined && info.courier_options.length === 0) || info?.delivery_fee === 0 ? (
@@ -811,7 +811,7 @@ export const CheckoutPage: React.FC = () => {
                               <span className="font-bold text-xs text-stone-900 truncate">{opt.courier_name}</span>
                               {isCheapest && (
                                 <span className="text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
-                                  Ongkir Termurah
+                                  Tarif Terendah
                                 </span>
                               )}
                             </div>
@@ -837,11 +837,11 @@ export const CheckoutPage: React.FC = () => {
                   <div className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-2xl p-3.5 space-y-1">
                     <p className="font-bold flex items-center gap-1.5">
                       <i className="fa-solid fa-circle-info text-amber-600" aria-hidden="true"></i>
-                      <span>Ongkir Otomatis Tidak Tersedia — Bayar Ongkir Langsung (COD)</span>
+                      <span>Ongkir Otomatis Tidak Tersedia, Bayar Ongkir Langsung (COD)</span>
                     </p>
                     <p className="text-[11px] leading-relaxed text-amber-800">
                       {quote.courier_error ||
-                        'Layanan cek ongkir (Biteship) sedang gangguan. Anda tetap bisa melanjutkan pesanan — ongkir tetap ditanggung customer dan dibayarkan langsung ke kurir (COD).'}
+                        'Layanan cek ongkir (Biteship) sedang gangguan. Bapak/Ibu tetap bisa melanjutkan pesanan, ongkir tetap ditanggung pelanggan dan dibayarkan langsung ke kurir (COD).'}
                     </p>
                   </div>
                 )}
@@ -865,7 +865,7 @@ export const CheckoutPage: React.FC = () => {
                   <div>
                     <span className="font-bold block">Ada menu yang habis di {activeBranch.name}</span>
                     <span className="text-[11px] text-stone-600 block mt-0.5">
-                      {unavailableItems.map((u) => u.cartItem.name).join(', ')}. Silakan kembali ke keranjang untuk menghapus menu tersebut atau pilih outlet lain.
+                      {unavailableItems.map((u) => u.cartItem.name).join(', ')}. Silakan kembali ke keranjang untuk menghapus menu tersebut atau pilih cabang lain.
                     </span>
                   </div>
                 </div>
@@ -884,7 +884,7 @@ export const CheckoutPage: React.FC = () => {
                         {isUnavail && (
                           <span className="inline-flex items-center gap-1 text-[10px] font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded-md">
                             <i className="fa-solid fa-triangle-exclamation text-red-600 text-[9px]"></i>
-                            Stok habis di outlet ini
+                            Stok habis di cabang ini
                           </span>
                         )}
                         {it.notes && <p className="text-[11px] text-stone-400 italic">"{it.notes}"</p>}
@@ -1003,7 +1003,7 @@ export const CheckoutPage: React.FC = () => {
                     {isOutOfRange ? (
                       <span className="font-bold text-red-600">Di luar jangkauan</span>
                     ) : !biteshipEnabled || isCourierCOD || (quote && deliveryFee === 0) ? (
-                      <span className="font-bold text-amber-700 text-right">Ditanggung Customer (COD)</span>
+                      <span className="font-bold text-amber-700 text-right">Ditanggung Pelanggan (COD)</span>
                     ) : (
                       <span className="font-bold text-stone-900">
                         {quote ? formatRupiah(deliveryFee) : 'Belum dihitung'}
@@ -1039,7 +1039,7 @@ export const CheckoutPage: React.FC = () => {
                 <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900 flex items-start gap-2">
                   <i className="fa-solid fa-circle-info mt-0.5 shrink-0 text-amber-600" aria-hidden="true"></i>
                   <span>
-                    <strong>Catatan Ongkir (COD):</strong> Total tagihan di atas belum termasuk ongkos kirim. Ongkir ditanggung customer dan dibayarkan langsung ke kurir saat pengantaran (COD).
+                    <strong>Catatan Ongkir (COD):</strong> Total tagihan di atas belum termasuk ongkos kirim. Ongkir ditanggung pelanggan dan dibayarkan langsung ke kurir saat pengantaran (COD).
                   </span>
                 </div>
               )}

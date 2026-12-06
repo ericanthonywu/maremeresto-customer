@@ -102,7 +102,7 @@ export const RatingReminderModal: React.FC<RatingReminderModalProps> = ({ suppre
             Sebelum Lanjut ke Halaman Lain, Jangan Lupa Rating Ya! ⭐
           </h3>
           <p className="text-xs text-stone-600 leading-relaxed">
-            Bagaimana rasa hidangan Maremè kamu tadi? Yuk luangkan 10 detik untuk beri rating singkat. Masukanmu sangat berarti bagi barista &amp; koki kami 😊
+            Bagaimana rasa hidangan Maremè Bapak/Ibu tadi? Yuk luangkan 10 detik untuk beri rating singkat. Masukan Bapak/Ibu sangat berarti bagi barista &amp; koki kami 😊
           </p>
         </div>
 

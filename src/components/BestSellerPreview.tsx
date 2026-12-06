@@ -77,7 +77,7 @@ export const BestSellerPreview: React.FC = () => {
         </h2>
         <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
           Pilihan hidangan istimewa paling laris dan dicintai pelanggan setia Mareme Group Solo.
-          Pilih menu favorit Anda untuk langsung memesan ke cabang terdekat!
+          Pilih menu favorit Bapak/Ibu untuk langsung memesan ke cabang terdekat!
         </p>
       </div>
 

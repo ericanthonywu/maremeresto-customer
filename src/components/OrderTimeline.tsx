@@ -16,12 +16,12 @@ interface Step {
 
 /** The final operational state means the outlet has started the delivery. */
 const DELIVERY_STEPS: Step[] = [
-  { id: 'accepted', title: 'Belum diantar', desc: 'Pesanan sudah diterima outlet dan menunggu diantar.', icon: 'fa-receipt' },
-  { id: 'completed', title: 'Sedang diantar', desc: 'Pesanan sedang diantar. Untuk koordinasi pengantaran, harap hubungi admin outlet melalui WhatsApp.', icon: 'fa-motorcycle' },
+  { id: 'accepted', title: 'Belum diantar', desc: 'Pesanan sudah diterima cabang dan menunggu diantar.', icon: 'fa-receipt' },
+  { id: 'completed', title: 'Sedang diantar', desc: 'Pesanan sedang diantar. Untuk koordinasi pengantaran, harap hubungi admin cabang melalui WhatsApp.', icon: 'fa-motorcycle' },
 ]
 
 const PICKUP_STEPS: Step[] = [
-  { id: 'accepted', title: 'Pesanan diterima', desc: 'Pesanan Anda sudah diterima outlet.', icon: 'fa-receipt' },
+  { id: 'accepted', title: 'Pesanan diterima', desc: 'Pesanan Bapak/Ibu sudah diterima cabang.', icon: 'fa-receipt' },
   { id: 'completed', title: 'Selesai', desc: 'Pesanan sudah diambil. Terima kasih!', icon: 'fa-circle-check' },
 ]
 
@@ -47,12 +47,12 @@ export const OrderTimeline: React.FC<OrderTimelineProps> = ({ status, orderType,
         </div>
         <div>
           <h3 className="font-serif font-bold text-base text-stone-900">
-            {status === 'cancelled' ? 'Pesanan dibatalkan' : 'Pesanan ditolak outlet'}
+            {status === 'cancelled' ? 'Pesanan dibatalkan' : 'Pesanan ditolak cabang'}
           </h3>
           <p className="text-xs text-stone-500 mt-1">
             {status === 'cancelled'
-              ? 'Pesanan ini tidak dilanjutkan. Jika Anda sudah membayar, hubungi outlet untuk pengembalian dana.'
-              : 'Outlet tidak dapat memproses pesanan ini. Silakan hubungi outlet untuk informasi lebih lanjut.'}
+              ? 'Pesanan ini tidak dilanjutkan. Jika Bapak/Ibu sudah membayar, hubungi cabang untuk pengembalian dana.'
+              : 'Cabang tidak dapat memproses pesanan ini. Silakan hubungi cabang untuk informasi lebih lanjut.'}
           </p>
           {status === 'rejected' && rejectionReason && (
             <p className="mt-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800">

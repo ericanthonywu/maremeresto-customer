@@ -187,7 +187,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
       } else {
         // User yang sudah pernah order: Cukup rating menu, proses langsung selesai
         setIsEditing(false)
-        setSuccessMsg('Terima kasih! Penilaian menu Anda telah berhasil disimpan.')
+        setSuccessMsg('Terima kasih! Penilaian menu Bapak/Ibu telah berhasil disimpan.')
         cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       }
     } catch (err) {
@@ -237,7 +237,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
       }
       onSaved(result)
       setIsEditing(false)
-      setSuccessMsg('Terima kasih banyak! Penilaian lengkap Anda telah berhasil disimpan.')
+      setSuccessMsg('Terima kasih banyak! Penilaian lengkap Bapak/Ibu telah berhasil disimpan.')
       cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } catch (err) {
       setError(errorMessage(err, 'Gagal menyimpan penilaian aplikasi.'))
@@ -252,7 +252,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
       localStorage.setItem(`mareme_app_rated_${order.customer_phone}`, '1')
     }
     setIsEditing(false)
-    setSuccessMsg('Terima kasih! Penilaian menu Anda telah berhasil disimpan.')
+    setSuccessMsg('Terima kasih! Penilaian menu Bapak/Ibu telah berhasil disimpan.')
     cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -347,9 +347,9 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
               <i className="fa-solid fa-circle-check" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="font-serif font-bold text-sm text-stone-900">Ulasan Anda Tersimpan</h3>
-              <p className="text-[11px] text-stone-500 mt-0.5">
-                Terima kasih atas penilaian Anda untuk pesanan ini.
+              <h3 className="font-serif font-bold text-sm text-stone-900">Ulasan Bapak/Ibu Tersimpan</h3>
+              <p className="text-xs text-stone-500 mt-0.5">
+                Terima kasih atas penilaian Bapak/Ibu untuk pesanan ini.
               </p>
             </div>
           </div>
@@ -464,7 +464,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
           </div>
           <div>
             <h3 className="font-serif font-bold text-sm text-stone-900">
-              Bagaimana Rasa Menu Pesanan Anda?
+              Bagaimana Rasa Menu Pesanan Bapak/Ibu?
             </h3>
             <p className="text-[11px] text-stone-500 mt-0.5">
               Beri rating bintang untuk menu yang dinikmati, lalu klik tombol di bawah untuk menyimpan.

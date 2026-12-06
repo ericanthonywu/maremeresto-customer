@@ -100,7 +100,7 @@ export const MenuPage: React.FC = () => {
       })
       .catch((err) => {
         if (cancelled) return
-        setError(errorMessage(err, 'Gagal memuat menu outlet ini.'))
+        setError(errorMessage(err, 'Gagal memuat menu cabang ini.'))
         setMenuItems([])
       })
       .finally(() => {
@@ -135,8 +135,8 @@ export const MenuPage: React.FC = () => {
   const isBusy = (loading && Boolean(activeSlug)) || branchesLoading
 
   const pageTitle = selectedBranch
-    ? `Daftar Menu — ${selectedBranch.name} Solo | Mareme Group`
-    : 'Daftar Menu Kuliner Favorit Surakarta Solo — Mareme Group'
+    ? `Daftar Menu ${selectedBranch.name} Solo | Mareme Group`
+    : 'Daftar Menu Kuliner Favorit Surakarta Solo | Mareme Group'
 
   const pageDescription = selectedBranch
     ? `Pesan online menu favorit di ${selectedBranch.name} Surakarta / Solo dari Mareme Group. Nikmati aneka hidangan hangat lezat.`
@@ -192,7 +192,7 @@ export const MenuPage: React.FC = () => {
               {selectedBranch?.name ?? (branchesLoading ? 'Memuat cabang...' : 'Pilih Cabang')}
             </h1>
             <p className="text-xs text-stone-500 max-w-xl">
-              {selectedBranch?.address ? `${selectedBranch.address} — Kuliner hangat & terjangkau di Surakarta` : ''}
+              {selectedBranch?.address ? `${selectedBranch.address}, kuliner hangat & terjangkau di Surakarta` : ''}
             </p>
             {selectedBranch && <HalalCertificateBadge certificateId={selectedBranch.halal_certificate_id} />}
           </div>
@@ -257,7 +257,7 @@ export const MenuPage: React.FC = () => {
                   Sebelum Lanjut ke Halaman Lain, Jangan Lupa Rating Ya! ⭐
                 </h4>
                 <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-                  Bagaimana rasa hidangan Maremè kamu tadi? Sebelum lanjut memilih menu atau ke halaman lain, yuk luangkan 10 detik untuk beri rating singkat. Masukanmu sangat berarti bagi barista &amp; koki kami 😊
+                  Bagaimana rasa hidangan Maremè Bapak/Ibu tadi? Sebelum lanjut memilih menu atau ke halaman lain, yuk luangkan 10 detik untuk beri rating singkat. Masukan Bapak/Ibu sangat berarti bagi barista &amp; koki kami 😊
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 mt-3 pt-1">
                   <Link
@@ -312,30 +312,30 @@ export const MenuPage: React.FC = () => {
                     to="/branches"
                     className="px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-2xl text-xs font-bold transition-colors"
                   >
-                    Pilih Outlet Lain
+                    Pilih Cabang Lain
                   </Link>
                 </div>
               </div>
             ) : !selectedBranch ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-stone-200 shadow-sm space-y-3">
                 <i className="fa-solid fa-store text-4xl text-stone-300" aria-hidden="true"></i>
-                <h3 className="font-bold text-stone-800 text-sm">Pilih outlet terlebih dahulu</h3>
+                <h3 className="font-bold text-stone-800 text-sm">Pilih cabang terlebih dahulu</h3>
                 <Link
                   to="/branches"
                   className="inline-flex px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xs font-bold shadow-md"
                 >
-                  Lihat daftar outlet
+                  Lihat daftar cabang
                 </Link>
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-stone-200 shadow-sm space-y-2">
                 <i className="fa-solid fa-mug-hot text-4xl text-stone-300" aria-hidden="true"></i>
                 <h3 className="font-bold text-stone-800 text-sm">
-                  {menuItems.length === 0 ? 'Outlet ini belum punya menu' : 'Tidak ada menu yang cocok'}
+                  {menuItems.length === 0 ? 'Cabang ini belum punya menu' : 'Tidak ada menu yang cocok'}
                 </h3>
                 <p className="text-xs text-stone-400">
                   {menuItems.length === 0
-                    ? 'Silakan pilih outlet lain.'
+                    ? 'Silakan pilih cabang lain.'
                     : 'Coba kata kunci lain atau pilih kategori berbeda.'}
                 </p>
               </div>

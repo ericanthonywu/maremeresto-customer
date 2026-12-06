@@ -95,7 +95,7 @@ export const AppHeader: React.FC = () => {
           {selectedBranch && (
             <Link
               to="/branches"
-              title="Ganti outlet"
+              title="Ganti cabang"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-all border border-stone-200 ml-2 min-w-0"
             >
               <i className="fa-solid fa-store text-brand-600 text-xs shrink-0" aria-hidden="true"></i>

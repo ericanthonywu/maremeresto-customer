@@ -24,7 +24,7 @@ export const SelectBranchPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-brand-50/40 pb-24 lg:pb-16 transition-colors duration-300">
       <SEO
-        title="Pilih Cabang & Menu Best Seller — Mareme Group Solo"
+        title="Pilih Cabang & Menu Best Seller | Mareme Group Solo"
         description="Nikmati aneka menu best seller pilihan favorit dari Mareme Group di Surakarta / Solo. Pilih cabang terdekat dan pesan online langsung diantar hangat ke rumah."
       />
 
@@ -52,7 +52,7 @@ export const SelectBranchPage: React.FC = () => {
               ></i>
               <span className="truncate max-w-[16rem] sm:max-w-md">
                 {detecting
-                  ? 'Mencari lokasi Anda... ⏳'
+                  ? 'Mencari lokasi Bapak/Ibu... ⏳'
                   : location
                     ? location.address
                     : 'Pilih alamat pengiriman di Kota Surakarta 📍'}
@@ -62,7 +62,7 @@ export const SelectBranchPage: React.FC = () => {
 
             {!location && !detecting && (
               <p className="text-[11px] text-amber-200/80 mt-2">
-                Biaya pengiriman akan muncul setelah Anda memilih alamat (khusus area Kota Surakarta).
+                Biaya pengiriman akan muncul setelah Bapak/Ibu memilih alamat (khusus area Kota Surakarta).
               </p>
             )}
           </div>
@@ -82,7 +82,7 @@ export const SelectBranchPage: React.FC = () => {
         ) : error ? (
           <div className="bg-white rounded-3xl p-10 text-center border border-stone-200 shadow-sm space-y-3">
             <i className="fa-solid fa-triangle-exclamation text-3xl text-amber-500" aria-hidden="true"></i>
-            <h3 className="font-bold text-stone-800 text-sm">Gagal memuat outlet</h3>
+            <h3 className="font-bold text-stone-800 text-sm">Gagal memuat cabang</h3>
             <p className="text-xs text-stone-500">{error}</p>
             <button
               onClick={() => void reload()}
@@ -94,7 +94,7 @@ export const SelectBranchPage: React.FC = () => {
         ) : branches.length === 0 ? (
           <div className="bg-white rounded-3xl p-10 text-center border border-stone-200 shadow-sm">
             <i className="fa-solid fa-store-slash text-3xl text-stone-300 mb-2" aria-hidden="true"></i>
-            <h3 className="font-bold text-stone-800 text-sm">Belum ada outlet tersedia</h3>
+            <h3 className="font-bold text-stone-800 text-sm">Belum ada cabang tersedia</h3>
           </div>
         ) : (
           <>

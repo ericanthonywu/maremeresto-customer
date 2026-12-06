@@ -32,7 +32,7 @@ const HEADLINE: Partial<Record<Order['status'], string>> = {
   delivered: 'Pesanan sedang diantar',
   completed: 'Pesanan sedang diantar',
   cancelled: 'Pesanan dibatalkan',
-  rejected: 'Pesanan ditolak outlet',
+  rejected: 'Pesanan ditolak cabang',
 }
 
 function headlineFor(status: Order['status'], orderType: Order['order_type'], biteshipStatus?: string): string {
@@ -44,7 +44,7 @@ function headlineFor(status: Order['status'], orderType: Order['order_type'], bi
       case 'preparing':
       case 'ready':
       case 'on_the_way':
-        return 'Pesanan disiapkan di outlet'
+        return 'Pesanan disiapkan di cabang'
       case 'picked_up':
       case 'delivered':
       case 'completed':
@@ -52,7 +52,7 @@ function headlineFor(status: Order['status'], orderType: Order['order_type'], bi
       case 'cancelled':
         return 'Pesanan dibatalkan'
       case 'rejected':
-        return 'Pesanan ditolak outlet'
+        return 'Pesanan ditolak cabang'
       default:
         return status
     }
@@ -65,7 +65,7 @@ function headlineFor(status: Order['status'], orderType: Order['order_type'], bi
         return 'Mencari driver kurir'
       case 'allocated':
       case 'picking_up':
-        return 'Driver menuju outlet'
+        return 'Driver menuju cabang'
       case 'picked':
       case 'in_transit':
       case 'dropping_off':
@@ -158,12 +158,12 @@ export const RouteProgressBanner: React.FC<RouteProgressBannerProps> = ({
         <div className="flex justify-between gap-4 text-xs text-stone-400 pt-3">
           <span className="flex items-center gap-1.5 min-w-0">
             <i className="fa-solid fa-store text-stone-500 shrink-0" aria-hidden="true"></i>
-            <span className="truncate">{originName ?? 'Outlet'}</span>
+            <span className="truncate">{originName ?? 'Cabang'}</span>
           </span>
           <span className="flex items-center gap-1.5 font-semibold text-emerald-400 min-w-0 justify-end">
             <i className="fa-solid fa-location-dot shrink-0" aria-hidden="true"></i>
             <span className="truncate">
-              {orderType === 'pickup' ? 'Diambil di outlet' : (destination || 'Alamat Anda')}
+              {orderType === 'pickup' ? 'Diambil di cabang' : (destination || 'Alamat Bapak/Ibu')}
             </span>
           </span>
         </div>
@@ -174,7 +174,7 @@ export const RouteProgressBanner: React.FC<RouteProgressBannerProps> = ({
           <i className="fa-solid fa-route text-amber-400 text-sm shrink-0" aria-hidden="true"></i>
           <span>
             Jarak tempuh <strong className="font-mono text-white">{distanceKm} km</strong> dari{' '}
-            {originName ?? 'outlet'} ke alamat Anda
+            {originName ?? 'cabang'} ke alamat Bapak/Ibu
           </span>
         </div>
       )}

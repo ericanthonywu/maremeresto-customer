@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => {
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-12">
       <SEO
         title="Halaman Tidak Ditemukan (404) | Mareme Group"
-        description="Halaman yang Anda tuju tidak ditemukan atau sudah dipindahkan."
+        description="Halaman yang Bapak/Ibu tuju tidak ditemukan atau sudah dipindahkan."
       />
       <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-stone-200 shadow-sm max-w-md w-full space-y-6">
         <div className="w-20 h-20 rounded-full bg-amber-50 border border-amber-200/80 text-amber-500 flex items-center justify-center text-4xl mx-auto shadow-xs">
@@ -22,7 +22,7 @@ export const NotFoundPage: React.FC = () => {
             Halaman Tidak Ditemukan
           </h1>
           <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-            Maaf, halaman atau tautan yang Anda buka tidak tersedia, mungkin sudah berpindah alamat atau tautan tidak valid.
+            Maaf, halaman atau tautan yang Bapak/Ibu buka tidak tersedia, mungkin sudah berpindah alamat atau tautan tidak valid.
           </p>
         </div>
 

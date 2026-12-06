@@ -59,7 +59,7 @@ export const BranchProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       // Prefer an outlet that can actually take an order right now.
       setSelectedBranchState(restored ?? list.find((b) => b.is_open_now) ?? list[0] ?? null)
     } catch (err) {
-      setError(errorMessage(err, 'Gagal memuat daftar outlet.'))
+      setError(errorMessage(err, 'Gagal memuat daftar cabang.'))
     } finally {
       setLoading(false)
     }

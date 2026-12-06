@@ -109,7 +109,7 @@ export const StickyCartSidebar: React.FC = () => {
                 </div>
                 {!isOutOfRange && (!quote.biteship_enabled || quote.courier_unavailable) && (
                   <p className="text-[10px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 leading-snug">
-                    Ongkir tetap ditanggung customer & dibayar langsung (COD).
+                    Ongkir tetap ditanggung pelanggan & dibayar langsung (COD).
                   </p>
                 )}
                 <div className="flex justify-between text-stone-600">
@@ -123,7 +123,7 @@ export const StickyCartSidebar: React.FC = () => {
               </>
             ) : (
               <p className="text-[11px] text-stone-400 pt-1">
-                Atur alamat Anda di halaman kasir untuk menentukan cabang terdekat.
+                Atur alamat Bapak/Ibu di halaman kasir untuk menentukan cabang terdekat.
               </p>
             )}
 

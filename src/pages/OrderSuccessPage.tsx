@@ -38,7 +38,7 @@ export const OrderSuccessPage: React.FC = () => {
         setPayment(null)
       }
     } catch (err) {
-      setError(errorMessage(err, 'Pesanan tidak ditemukan atau Anda tidak memiliki akses.'))
+      setError(errorMessage(err, 'Pesanan tidak ditemukan atau Bapak/Ibu tidak memiliki akses.'))
     } finally {
       setLoading(false)
     }
@@ -251,7 +251,7 @@ export const OrderSuccessPage: React.FC = () => {
                     Pembayaran Berhasil Diterima! 🎉
                   </h1>
                   <p className="text-xs sm:text-sm text-stone-500">
-                    Terima kasih banyak! Tim cabang {order.branch?.name} sedang siap meracik hidangan lezat pesanan Anda dengan hangat 😊
+                    Terima kasih banyak! Tim cabang {order.branch?.name} sedang siap meracik hidangan lezat pesanan Bapak/Ibu dengan hangat 😊
                   </p>
                 </div>
               </>
@@ -330,7 +330,7 @@ export const OrderSuccessPage: React.FC = () => {
 
               <div className="space-y-2 text-xs text-stone-600 py-1 border-b border-stone-100">
                 <div className="flex justify-between gap-3">
-                  <span>Outlet</span>
+                  <span>Cabang</span>
                   <span className="font-bold text-stone-900 text-right">{order.branch?.name}</span>
                 </div>
                 <div className="flex justify-between gap-3">
@@ -397,7 +397,7 @@ export const OrderSuccessPage: React.FC = () => {
                 <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900 flex items-start gap-2">
                   <i className="fa-solid fa-circle-info mt-0.5 shrink-0 text-amber-600" aria-hidden="true"></i>
                   <span>
-                    <strong>Catatan Ongkir (COD):</strong> Ongkos kirim tetap ditanggung customer dan dibayarkan langsung ke kurir saat pengantaran (COD).
+                    <strong>Catatan Ongkir (COD):</strong> Ongkos kirim tetap ditanggung pelanggan dan dibayarkan langsung ke kurir saat pengantaran (COD).
                   </span>
                 </div>
               )}

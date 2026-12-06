@@ -223,7 +223,7 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
         <div className="flex items-center gap-1.5 text-stone-600">
           <i className="fa-solid fa-hand-pointer text-brand-600" aria-hidden="true"></i>
           <span className="font-medium text-[11px] sm:text-xs">
-            Geser & perbesar peta sampai pin pas di rumah Anda:
+            Geser & perbesar peta sampai pin pas di rumah Bapak/Ibu:
           </span>
         </div>
         <span
@@ -295,7 +295,7 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
 
         {/* Cafe Legend Badge */}
         <div className="absolute top-2.5 left-2.5 z-[400] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-stone-200 text-[10px] text-stone-600 font-medium flex items-center gap-1.5 shadow-xs">
-          <span>☕ = Outlet Mareme Resto</span>
+          <span>☕ = Cabang Mareme Resto</span>
         </div>
       </div>
 
