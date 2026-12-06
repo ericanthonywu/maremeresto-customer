@@ -238,6 +238,11 @@ export interface CreateOrderPayload {
 
 export const customerApi = {
   // ---- Auth -------------------------------------------------------------
+  lookupPhone: async (phone: string): Promise<{ found: boolean; name?: string }> => {
+    const res = await api.get('/auth/customer-lookup', { params: { phone } })
+    return res.data.data
+  },
+
   login: async (phone: string, name: string) => {
     const res = await api.post('/auth/customer-login', { phone, name })
     const data = res.data.data
