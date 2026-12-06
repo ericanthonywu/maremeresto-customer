@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { buildWhatsAppUrl, customerApi, errorMessage, formatRupiah } from '../api/client'
+import { trackPurchaseOnce } from '../lib/analytics'
 import type { Order, PaymentStatus } from '../types'
 import { OrderSuccessSkeleton } from '../components/Skeleton'
 
@@ -47,8 +48,18 @@ export const OrderSuccessPage: React.FC = () => {
     void load()
   }, [load])
 
+  const isRefunded = order?.status === 'refunded' || payment?.payment_status === 'refund'
+  const isRejected = order?.status === 'rejected'
+  const isCancelled = order?.status === 'cancelled'
+  const isTerminatedNegative = isRefunded || isRejected || isCancelled
+  const isPaid = Boolean(
+    order &&
+      !isTerminatedNegative &&
+      (payment?.payment_status === 'settlement' || order.status !== 'pending')
+  )
+
   useEffect(() => {
-    if (order && openedWaRef.current !== order.id) {
+    if (order && !isTerminatedNegative && openedWaRef.current !== order.id) {
       const origin = typeof window !== 'undefined'
         ? (window.location.origin || `${window.location.protocol}//${window.location.host}`)
         : ''
@@ -62,7 +73,14 @@ export const OrderSuccessPage: React.FC = () => {
         window.open(waUrl, '_blank', 'noopener,noreferrer')
       }
     }
-  }, [order])
+  }, [order, isTerminatedNegative])
+
+  // Fire GA4 purchase conversion only after payment is genuinely confirmed.
+  useEffect(() => {
+    if (order && isPaid) {
+      trackPurchaseOnce(order)
+    }
+  }, [order, isPaid])
 
   // Midtrans confirms payment through a server-to-server webhook, so this page
   // polls until the order reflects it rather than assuming success.
@@ -94,12 +112,14 @@ export const OrderSuccessPage: React.FC = () => {
   }
 
   // Reopens the Snap session for an order that has not been paid yet.
+  // Use a fresh idempotency key so retries after a 15-minute expiry replace the
+  // dead Snap session instead of replaying the expired link.
   const retryPayment = async () => {
     if (!order) return
     setRetrying(true)
     setError(null)
     try {
-      const created = await customerApi.createPayment(order.id, 'snap', `pay-${order.id}`)
+      const created = await customerApi.createPayment(order.id, 'snap', `pay-${order.id}-${Date.now()}`)
       if (created.snap_redirect_url) {
         window.location.assign(created.snap_redirect_url)
         return
@@ -111,8 +131,6 @@ export const OrderSuccessPage: React.FC = () => {
       setRetrying(false)
     }
   }
-
-  const isPaid = payment?.payment_status === 'settlement' || (order && order.status !== 'pending')
 
   return (
     <div className="min-h-screen bg-brand-50/40 pb-24 pt-8 px-4 sm:px-6 transition-colors duration-300">
@@ -153,9 +171,74 @@ export const OrderSuccessPage: React.FC = () => {
           </div>
         ) : order ? (
           <>
-            {/* The headline reflects the real payment state. This page used to
-                always claim success, even for an order nobody had paid for. */}
-            {isPaid ? (
+            {/* The headline reflects the real payment & order state. */}
+            {isRefunded ? (
+              <>
+                <div
+                  className="w-20 h-20 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center text-4xl mx-auto shadow-md border-4 border-violet-200"
+                  aria-hidden="true"
+                >
+                  <i className="fa-solid fa-rotate-left"></i>
+                </div>
+                <div className="space-y-1">
+                  <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+                    Pesanan Telah Direfund
+                  </h1>
+                  <p className="text-xs sm:text-sm text-stone-500">
+                    Pengembalian dana untuk pesanan ini telah diproses oleh cabang {order.branch?.name}.
+                  </p>
+                  {order.rejection_reason && (
+                    <p className="text-xs text-violet-800 bg-violet-50 border border-violet-200 rounded-xl px-3 py-2 inline-block mt-1">
+                      Catatan: {order.rejection_reason}
+                    </p>
+                  )}
+                </div>
+              </>
+            ) : isRejected ? (
+              <>
+                <div
+                  className="w-20 h-20 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-4xl mx-auto shadow-md border-4 border-red-200"
+                  aria-hidden="true"
+                >
+                  <i className="fa-solid fa-circle-xmark"></i>
+                </div>
+                <div className="space-y-1">
+                  <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+                    Pesanan Ditolak
+                  </h1>
+                  <p className="text-xs sm:text-sm text-stone-500">
+                    Mohon maaf, cabang {order.branch?.name} belum dapat memproses pesanan ini.
+                  </p>
+                  {order.rejection_reason && (
+                    <p className="text-xs text-red-800 bg-red-50 border border-red-200 rounded-xl px-3 py-2 inline-block mt-1">
+                      Alasan: {order.rejection_reason}
+                    </p>
+                  )}
+                </div>
+              </>
+            ) : isCancelled ? (
+              <>
+                <div
+                  className="w-20 h-20 rounded-full bg-stone-200 text-stone-600 flex items-center justify-center text-4xl mx-auto shadow-md border-4 border-stone-300"
+                  aria-hidden="true"
+                >
+                  <i className="fa-solid fa-ban"></i>
+                </div>
+                <div className="space-y-1">
+                  <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
+                    Pesanan Dibatalkan
+                  </h1>
+                  <p className="text-xs sm:text-sm text-stone-500">
+                    Pesanan ini telah dibatalkan dan tidak perlu dibayar.
+                  </p>
+                  {order.rejection_reason && (
+                    <p className="text-xs text-stone-700 bg-stone-100 border border-stone-200 rounded-xl px-3 py-2 inline-block mt-1">
+                      Catatan: {order.rejection_reason}
+                    </p>
+                  )}
+                </div>
+              </>
+            ) : isPaid ? (
               <>
                 <div
                   className="bounce-in w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto shadow-md border-4 border-emerald-200"

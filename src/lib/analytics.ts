@@ -168,3 +168,29 @@ export function trackEvent(name: string, params?: Record<string, unknown>): void
     window.gtag('event', name, params)
   }
 }
+
+const TRACKED_PURCHASES_KEY = 'mareme_tracked_purchases'
+
+/** Fires the GA4 purchase conversion event at most once per paid order. */
+export function trackPurchaseOnce(order: {
+  id: string
+  order_number: string
+  grand_total: number
+}): void {
+  try {
+    const raw = localStorage.getItem(TRACKED_PURCHASES_KEY)
+    const tracked: string[] = raw ? JSON.parse(raw) : []
+    if (tracked.includes(order.id)) return
+
+    const utm = getStoredUTM()
+    trackEvent('purchase', {
+      transaction_id: order.order_number,
+      value: order.grand_total,
+      currency: 'IDR',
+      utm_source: utm.utm_source || 'direct',
+    })
+    localStorage.setItem(TRACKED_PURCHASES_KEY, JSON.stringify([order.id, ...tracked].slice(0, 50)))
+  } catch {
+    // Storage may be unavailable in private browsing; ignore.
+  }
+}

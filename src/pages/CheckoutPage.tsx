@@ -6,8 +6,8 @@ import { useLocation } from '../context/LocationContext'
 import { customerApi, errorMessage, formatRupiah, normalizePhone, USER_KEY } from '../api/client'
 import { LocationModal } from '../components/LocationModal'
 import { useBranchStock } from '../hooks/useBranchStock'
-import { getStoredUTM, trackEvent } from '../lib/analytics'
-import type { Branch, BranchDeliveryQuote } from '../types'
+import { getStoredUTM } from '../lib/analytics'
+import type { Branch, BranchDeliveryQuote, Order } from '../types'
 
 type OrderType = 'delivery' | 'pickup' | 'scheduled'
 
@@ -82,6 +82,9 @@ export const CheckoutPage: React.FC = () => {
   // State controls the visual disabled state; the ref closes the tiny window
   // before React rerenders if a customer taps the payment CTA repeatedly.
   const submitInFlightRef = useRef(false)
+  // Cache a newly created order so retrying after a Midtrans error reuses the
+  // same order instead of creating a duplicate.
+  const pendingOrderRef = useRef<{ fingerprint: string; order: Order } | null>(null)
 
   const isDelivery = orderType === 'delivery' || orderType === 'scheduled'
 
@@ -301,11 +304,7 @@ export const CheckoutPage: React.FC = () => {
           ? (addressDetail.trim() ? `${location.address} (${addressDetail.trim()})` : location.address)
           : ''
 
-        // 2. Create the order. The server re-prices everything from the
-        //    database, so these figures are confirmed rather than trusted.
-        setSubmitStage('Membuat pesanan...')
-        const utm = getStoredUTM()
-        const createdOrder = await customerApi.createOrder({
+        const orderPayload = {
           branch_id: activeBranch.id,
           order_type: orderType,
           customer_name: name.trim(),
@@ -318,50 +317,72 @@ export const CheckoutPage: React.FC = () => {
           promo_code: appliedPromo,
           scheduled_at: orderType === 'scheduled' ? scheduledTimestamp(scheduledTime) : null,
           courier_company: biteshipEnabled && isDelivery && !isCourierCOD ? activeCourier?.courier_company : undefined,
-          courier_type: biteshipEnabled && isDelivery ? (isCourierCOD ? 'cod' : 'instant') : undefined,
-          utm_source: utm.utm_source,
-          utm_medium: utm.utm_medium,
-          utm_campaign: utm.utm_campaign,
+          courier_type: biteshipEnabled && isDelivery ? (isCourierCOD ? ('cod' as const) : ('instant' as const)) : undefined,
           items: items.map((item) => ({
             menu_item_id: stockMap[item.id]?.targetMenuItemId || item.menu_item_id,
             quantity: item.quantity,
             notes: item.notes ?? '',
           })),
-        })
-        trackEvent('purchase', {
-          transaction_id: createdOrder.order_number,
-          value: createdOrder.grand_total,
-          currency: 'IDR',
-          utm_source: utm.utm_source || 'direct',
-        })
+        }
+        const payloadFingerprint = JSON.stringify(orderPayload)
 
-        // Persist order id in local storage so customer can always track even as guest
-        try {
-          const raw = localStorage.getItem('mareme_recent_orders')
-          const existing = raw ? JSON.parse(raw) : []
-          const updated = [createdOrder.id, ...existing.filter((id: string) => id !== createdOrder.id)].slice(0, 30)
-          localStorage.setItem('mareme_recent_orders', JSON.stringify(updated))
-        } catch {}
+        // 2. Reuse the already-created order if a previous submit succeeded on
+        //    createOrder but failed on createPayment, preventing duplicate orders.
+        let createdOrder: Order
+        const isPaymentRetry = pendingOrderRef.current?.fingerprint === payloadFingerprint
+        if (isPaymentRetry && pendingOrderRef.current) {
+          createdOrder = pendingOrderRef.current.order
+        } else {
+          setSubmitStage('Membuat pesanan...')
+          const utm = getStoredUTM()
+          createdOrder = await customerApi.createOrder({
+            ...orderPayload,
+            utm_source: utm.utm_source,
+            utm_medium: utm.utm_medium,
+            utm_campaign: utm.utm_campaign,
+          })
+          pendingOrderRef.current = { fingerprint: payloadFingerprint, order: createdOrder }
+
+          // Persist order id in local storage so customer can always track even as guest
+          try {
+            const raw = localStorage.getItem('mareme_recent_orders')
+            const existing = raw ? JSON.parse(raw) : []
+            const updated = [createdOrder.id, ...existing.filter((id: string) => id !== createdOrder.id)].slice(0, 30)
+            localStorage.setItem('mareme_recent_orders', JSON.stringify(updated))
+          } catch {}
+        }
 
         // 3. Open a Midtrans Snap session.
         setSubmitStage('Menyiapkan pembayaran...')
-        const idempotencyKey = `pay-${createdOrder.id}`
-        const payment = await customerApi.createPayment(createdOrder.id, 'snap', idempotencyKey)
+        const idempotencyKey = isPaymentRetry
+          ? `pay-${createdOrder.id}-${Date.now()}`
+          : `pay-${createdOrder.id}`
+        let payment
+        try {
+          payment = await customerApi.createPayment(createdOrder.id, 'snap', idempotencyKey)
+        } catch (payErr) {
+          const msg = errorMessage(payErr, 'Gagal membuka halaman pembayaran Midtrans.')
+          if (/sudah dibayar|tidak dapat dibayar|tidak ditemukan/i.test(msg)) {
+            pendingOrderRef.current = null
+          }
+          setErrorMsg(
+            `Pesanan ${createdOrder.order_number} sudah tercatat, namun pembayaran gagal dibuka (${msg}). Klik tombol bayar lagi untuk mencoba ulang tanpa membuat pesanan ganda.`
+          )
+          return
+        }
 
         if (!payment.snap_redirect_url) {
-          // Without a payment page there is nothing for the customer to do.
-          // Send them to the order screen, which offers a retry, instead of
-          // showing a success page for an unpaid order.
+          pendingOrderRef.current = null
+          clearCart()
           navigate(`/order-success/${createdOrder.id}`)
           return
         }
 
         // The basket is only cleared once a real payment page exists.
+        pendingOrderRef.current = null
         clearCart()
 
-        // 4. Hand the customer to Midtrans. This step was missing entirely:
-        //    the old flow created a transaction, discarded the redirect URL
-        //    and declared the order successful without collecting any money.
+        // 4. Hand the customer to Midtrans.
         setSubmitStage('Mengalihkan ke halaman pembayaran...')
         window.location.assign(payment.snap_redirect_url)
       } catch (err) {
@@ -373,8 +394,8 @@ export const CheckoutPage: React.FC = () => {
       }
     },
     [
-      phone, name, isDelivery, quotesLoading, quote, addressDetail, hardBlocker, blocker, activeBranch, orderType,
-      location, appliedPromo, scheduledTime, activeCourier, items, stockMap, clearCart, navigate, focusField,
+      phone, name, isDelivery, biteshipEnabled, isCourierCOD, quotesLoading, quote, addressDetail, hardBlocker, blocker,
+      activeBranch, orderType, location, appliedPromo, scheduledTime, activeCourier, items, stockMap, clearCart, navigate, focusField,
     ]
   )
 

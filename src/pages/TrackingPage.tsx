@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { buildWhatsAppUrl, customerApi, errorMessage, formatRupiah, isLoggedIn } from '../api/client'
+import { trackPurchaseOnce } from '../lib/analytics'
 import { useWebSocket, type OrderUpdate } from '../context/WebSocketContext'
 import { useCustomerAuth } from '../context/CustomerAuthContext'
 import type { Order } from '../types'
@@ -11,7 +12,7 @@ import { OrderTrackingSkeleton, RecentOrdersSkeleton } from '../components/Skele
 const CANCEL_WINDOW_MS = 5 * 60 * 1000
 
 /** Statuses where nothing further will change, so polling can stop. */
-const TERMINAL_STATUSES: Array<Order['status']> = ['completed', 'cancelled', 'rejected', 'delivered']
+const TERMINAL_STATUSES: Array<Order['status']> = ['completed', 'cancelled', 'rejected', 'refunded', 'delivered']
 const BITESHIP_FINAL_STATUSES = ['delivered', 'cancelled', 'rejected', 'courier_not_found', 'returned', 'disposed']
 
 function biteshipStatusInfo(status?: string): { label: string; color: string } {
@@ -305,6 +306,19 @@ export const TrackingPage: React.FC = () => {
 
   const canSelfCancel =
     order?.status === 'pending' && now - new Date(order.created_at).getTime() < CANCEL_WINDOW_MS
+
+  // Fallback GA4 purchase event for customers who land directly on /tracking/:id
+  // after payment settles (deduplicated per order id; ignores historical orders >24h old).
+  useEffect(() => {
+    if (!order) return
+    const isPaidStatus =
+      order.payment?.status === 'settlement' ||
+      !['pending', 'cancelled', 'rejected', 'refunded'].includes(order.status)
+    const isRecent = Date.now() - new Date(order.created_at).getTime() < 24 * 60 * 60 * 1000
+    if (isPaidStatus && isRecent) {
+      trackPurchaseOnce(order)
+    }
+  }, [order])
 
   const isBeingDelivered = order?.order_type !== 'pickup' && order?.status === 'completed'
 

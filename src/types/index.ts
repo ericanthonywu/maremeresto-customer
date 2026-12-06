@@ -66,7 +66,7 @@ export interface Order {
   branch_id: string
   branch?: Branch
   order_type: 'delivery' | 'pickup' | 'scheduled'
-  status: 'pending' | 'accepted' | 'preparing' | 'ready' | 'on_the_way' | 'picked_up' | 'delivered' | 'completed' | 'rejected' | 'cancelled'
+  status: 'pending' | 'accepted' | 'preparing' | 'ready' | 'on_the_way' | 'picked_up' | 'delivered' | 'completed' | 'rejected' | 'cancelled' | 'refunded'
   customer_name: string
   customer_phone: string
   delivery_address?: string
@@ -139,7 +139,7 @@ export interface Payment {
   id: string
   order_id: string
   payment_method: 'qris' | 'gopay' | 'shopeepay'
-  status: 'pending' | 'settlement' | 'expire' | 'cancel'
+  status: 'pending' | 'settlement' | 'expire' | 'cancel' | 'refund'
   amount: number
   snap_token?: string
   snap_redirect_url?: string
