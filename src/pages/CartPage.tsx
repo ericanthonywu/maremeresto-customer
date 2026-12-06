@@ -241,8 +241,10 @@ export const CartPage: React.FC = () => {
                       <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 flex items-start gap-2">
                         <i className="fa-solid fa-circle-info mt-0.5 shrink-0 text-amber-600" aria-hidden="true"></i>
                         <span>
-                          {quote.courier_error ||
-                            'Layanan cek ongkir sedang gangguan. Bapak/Ibu tetap dapat memesan, ongkir tetap ditanggung pelanggan dan dibayarkan langsung ke kurir (COD).'}
+                          {!quote.biteship_enabled
+                            ? 'Ongkir ditanggung pelanggan dan dibayarkan langsung ke kurir saat pengantaran (COD).'
+                            : quote.courier_error ||
+                              'Layanan cek ongkir sedang gangguan. Bapak/Ibu tetap dapat memesan, ongkir tetap ditanggung pelanggan dan dibayarkan langsung ke kurir (COD).'}
                         </span>
                       </div>
                     )}
