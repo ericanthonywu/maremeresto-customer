@@ -94,6 +94,7 @@ export const TrackingPage: React.FC = () => {
   const [actionError, setActionError] = useState<string | null>(null)
   const [navigatingOrderId, setNavigatingOrderId] = useState<string | null>(null)
   const [payingOrderId, setPayingOrderId] = useState<string | null>(null)
+  const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null)
   const [repeatingOrderId, setRepeatingOrderId] = useState<string | null>(null)
   const [orderSearchQuery, setOrderSearchQuery] = useState('')
 
@@ -251,6 +252,29 @@ export const TrackingPage: React.FC = () => {
       setActionError(errorMessage(err, 'Gagal membuka halaman pembayaran Midtrans.'))
     } finally {
       setPayingOrderId(null)
+    }
+  }
+
+  // Cancel unpaid pending order
+  const handleCancelOrder = async (targetOrder: Order) => {
+    if (targetOrder.status !== 'pending' || targetOrder.payment?.status === 'settlement') return
+    if (!window.confirm('Batalkan pesanan ini? Tindakan ini tidak dapat dibatalkan.')) return
+
+    setCancellingOrderId(targetOrder.id)
+    setActionError(null)
+    try {
+      const updated = await customerApi.cancelOrder(targetOrder.id)
+      if (order?.id === targetOrder.id) {
+        setOrder(updated)
+      }
+      setRecentOrders((prev) =>
+        prev ? prev.map((item) => (item.id === targetOrder.id ? updated : item)) : prev
+      )
+      setNotice('Pesanan berhasil dibatalkan.')
+    } catch (err) {
+      setActionError(errorMessage(err, 'Gagal membatalkan pesanan.'))
+    } finally {
+      setCancellingOrderId(null)
     }
   }
 
@@ -554,6 +578,16 @@ export const TrackingPage: React.FC = () => {
                       </>
                     )}
                   </button>
+                  {order.status === 'pending' && order.payment?.status !== 'settlement' && (
+                    <button
+                      type="button"
+                      onClick={() => void handleCancelOrder(order)}
+                      disabled={cancellingOrderId === order.id}
+                      className="w-full sm:w-auto px-4 py-3 bg-white hover:bg-red-50 text-stone-600 hover:text-red-700 disabled:opacity-50 text-xs font-semibold rounded-xl border border-stone-200 transition-colors"
+                    >
+                      {cancellingOrderId === order.id ? 'Membatalkan...' : 'Batalkan'}
+                    </button>
+                  )}
                 </div>
               </div>
             )}
@@ -1073,6 +1107,16 @@ export const TrackingPage: React.FC = () => {
                         {isPending ? (
                           <>
                             <div className="flex items-center gap-2">
+                              {o.payment?.status !== 'settlement' && (
+                                <button
+                                  type="button"
+                                  onClick={() => void handleCancelOrder(o)}
+                                  disabled={cancellingOrderId === o.id}
+                                  className="px-3 py-1.5 bg-stone-100 hover:bg-red-50 hover:text-red-700 disabled:opacity-50 text-stone-600 rounded-xl text-xs font-semibold transition-colors"
+                                >
+                                  {cancellingOrderId === o.id ? 'Membatalkan...' : 'Batalkan'}
+                                </button>
+                              )}
                               <Link
                                 to={`/tracking/${o.id}`}
                                 className="px-3 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl text-xs font-semibold transition-colors"
