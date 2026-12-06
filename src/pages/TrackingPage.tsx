@@ -583,7 +583,7 @@ export const TrackingPage: React.FC = () => {
                       type="button"
                       onClick={() => void handleCancelOrder(order)}
                       disabled={cancellingOrderId === order.id}
-                      className="w-full sm:w-auto px-4 py-3 bg-white hover:bg-red-50 text-stone-600 hover:text-red-700 disabled:opacity-50 text-xs font-semibold rounded-xl border border-stone-200 transition-colors"
+                      className="w-full sm:w-auto px-4 py-3 bg-red-600 hover:bg-red-700 active:scale-[0.98] disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
                     >
                       {cancellingOrderId === order.id ? 'Membatalkan...' : 'Batalkan'}
                     </button>
@@ -1112,7 +1112,7 @@ export const TrackingPage: React.FC = () => {
                                   type="button"
                                   onClick={() => void handleCancelOrder(o)}
                                   disabled={cancellingOrderId === o.id}
-                                  className="px-3 py-1.5 bg-stone-100 hover:bg-red-50 hover:text-red-700 disabled:opacity-50 text-stone-600 rounded-xl text-xs font-semibold transition-colors"
+                                  className="px-3 py-1.5 bg-red-600 hover:bg-red-700 active:scale-[0.98] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
                                 >
                                   {cancellingOrderId === o.id ? 'Membatalkan...' : 'Batalkan'}
                                 </button>
