@@ -6,16 +6,25 @@ import {DevSupport} from "@react-buddy/ide-toolbox";
 import {ComponentPreviews, useInitial} from "./dev";
 import {registerPreloadErrorHandler} from "./utils/lazyWithRetry";
 import {installGlobalErrorHandlers} from "./utils/logger";
-import {registerSW} from "virtual:pwa-register";
 
 installGlobalErrorHandlers();
 registerPreloadErrorHandler();
-registerSW({
-    immediate: true,
-    onRegisterError() {
-        // Crawlers (e.g. Googlebot WRS) and restricted contexts reject SW registration; ignore to avoid unhandledrejection noise.
-    },
-});
+
+// Ensure any legacy Service Worker & Workbox caches are removed automatically on load
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (const registration of registrations) {
+            registration.unregister().catch(() => {});
+        }
+    }).catch(() => {});
+}
+if ('caches' in window) {
+    caches.keys().then((keys) => {
+        for (const key of keys) {
+            caches.delete(key).catch(() => {});
+        }
+    }).catch(() => {});
+}
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>

@@ -12,6 +12,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       VitePWA({
+        selfDestroying: true,
         registerType: 'autoUpdate',
         injectRegister: false,
         includeAssets: ['favicon.svg'],
