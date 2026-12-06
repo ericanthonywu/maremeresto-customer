@@ -200,7 +200,9 @@ export const CustomerAuthModal: React.FC = () => {
                 {lookupStatus === 'found' && (
                   <p className="text-[10px] text-emerald-600 flex items-center gap-1.5 font-medium">
                     <i className="fa-solid fa-circle-check"></i>
-                    <span>Selamat datang kembali! Nama bisa diubah jika perlu.</span>
+                    <span>
+                      Selamat datang kembali{name.trim() ? `, ${name.trim()}` : ''}!
+                    </span>
                   </p>
                 )}
                 {lookupStatus === 'not_found' && (
