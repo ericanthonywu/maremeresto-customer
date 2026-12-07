@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { initGA4, trackPageView } from './lib/analytics'
 import { LocationProvider } from './context/LocationContext'
-import { BranchProvider } from './context/BranchContext'
+import { BranchProvider, useBranch } from './context/BranchContext'
 import { CartProvider } from './context/CartContext'
 import { WebSocketProvider } from './context/WebSocketContext'
 import { CustomerAuthProvider } from './context/CustomerAuthContext'
@@ -40,10 +40,11 @@ const queryClient = new QueryClient({
 
 const RouteTracker: React.FC = () => {
   const location = useLocation()
+  const { selectedBranch } = useBranch()
   useEffect(() => {
     initGA4()
-    trackPageView(location.pathname, location.search)
-  }, [location.pathname, location.search])
+    trackPageView(location.pathname, location.search, selectedBranch?.slug)
+  }, [location.pathname, location.search, selectedBranch?.slug])
   return null
 }
 

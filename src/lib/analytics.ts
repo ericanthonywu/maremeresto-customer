@@ -117,14 +117,23 @@ export function initGA4(): void {
 
 let lastTrackedKey = ''
 
-export function trackPageView(pathname: string, search: string): void {
+export function trackPageView(pathname: string, search: string, selectedBranchSlug?: string): void {
   const utm = captureUTMFromURL(search)
-  const fullPath = `${pathname}${search}`
+  const params = new URLSearchParams(search)
+  const menuMatch = pathname.match(/^\/menu\/([^/]+)/)
+  let storedBranchSlug = ''
+  try {
+    storedBranchSlug = localStorage.getItem('olga_selected_branch_slug') || ''
+  } catch {}
+
+  const branchSlug =
+    (menuMatch ? decodeURIComponent(menuMatch[1]) : '') ||
+    params.get('branch')?.trim() ||
+    (pathname !== '/branches' && pathname !== '/' ? selectedBranchSlug || storedBranchSlug : '')
+
+  const fullPath = `${pathname}${search}|${branchSlug}`
   if (lastTrackedKey === fullPath) return
   lastTrackedKey = fullPath
-
-  const menuMatch = pathname.match(/^\/menu\/([^/]+)/)
-  const branchSlug = menuMatch ? decodeURIComponent(menuMatch[1]) : undefined
 
   // 1. Built-in Mareme Analytics
   try {
