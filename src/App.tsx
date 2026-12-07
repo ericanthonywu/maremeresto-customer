@@ -40,11 +40,16 @@ const queryClient = new QueryClient({
 
 const RouteTracker: React.FC = () => {
   const location = useLocation()
-  const { selectedBranch } = useBranch()
+  const { selectedBranch, loading: branchLoading } = useBranch()
   useEffect(() => {
     initGA4()
+    // Wait for BranchContext to finish hydrating on branch-scoped routes so we
+    // never emit a premature branch_slug=NULL hit followed by a duplicate hit.
+    if (branchLoading && location.pathname !== '/branches' && location.pathname !== '/') {
+      return
+    }
     trackPageView(location.pathname, location.search, selectedBranch?.slug)
-  }, [location.pathname, location.search, selectedBranch?.slug])
+  }, [location.pathname, location.search, selectedBranch?.slug, branchLoading])
   return null
 }
 

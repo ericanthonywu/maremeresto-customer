@@ -126,10 +126,11 @@ export function trackPageView(pathname: string, search: string, selectedBranchSl
     storedBranchSlug = localStorage.getItem('olga_selected_branch_slug') || ''
   } catch {}
 
-  const branchSlug =
+  const rawBranchSlug =
     (menuMatch ? decodeURIComponent(menuMatch[1]) : '') ||
     params.get('branch')?.trim() ||
     (pathname !== '/branches' && pathname !== '/' ? selectedBranchSlug || storedBranchSlug : '')
+  const branchSlug = rawBranchSlug.trim().toLowerCase()
 
   const fullPath = `${pathname}${search}|${branchSlug}`
   if (lastTrackedKey === fullPath) return
