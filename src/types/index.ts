@@ -174,7 +174,6 @@ export interface BranchDeliveryQuote {
   max_radius_km: number
   within_radius: boolean
   within_solo?: boolean
-  free_delivery_from: number
   is_open_now: boolean
   is_nearest: boolean
 }
