@@ -29,8 +29,8 @@ const HEADLINE: Partial<Record<Order['status'], string>> = {
   preparing: 'Belum diantar',
   ready: 'Belum diantar',
   on_the_way: 'Belum diantar',
-  delivered: 'Pesanan sedang diantar',
-  completed: 'Pesanan sedang diantar',
+  delivered: 'Sudah diserahkan ke kurir',
+  completed: 'Sudah diserahkan ke kurir',
   cancelled: 'Pesanan dibatalkan',
   rejected: 'Pesanan ditolak cabang',
 }

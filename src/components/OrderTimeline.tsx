@@ -17,7 +17,7 @@ interface Step {
 /** The final operational state means the outlet has started the delivery. */
 const DELIVERY_STEPS: Step[] = [
   { id: 'accepted', title: 'Belum diantar', desc: 'Pesanan sudah diterima cabang dan menunggu diantar.', icon: 'fa-receipt' },
-  { id: 'completed', title: 'Sedang diantar', desc: 'Pesanan sedang diantar. Untuk koordinasi pengantaran, harap hubungi admin cabang melalui WhatsApp.', icon: 'fa-motorcycle' },
+  { id: 'completed', title: 'Sudah diserahkan ke kurir', desc: 'Pesanan sudah diserahkan ke kurir. Untuk koordinasi pengantaran, harap hubungi admin cabang melalui WhatsApp.', icon: 'fa-motorcycle' },
 ]
 
 const PICKUP_STEPS: Step[] = [

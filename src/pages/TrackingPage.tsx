@@ -417,7 +417,7 @@ export const TrackingPage: React.FC = () => {
     }
   }
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string, orderType?: Order['order_type'], biteshipStatus?: string) => {
     switch (status) {
       case 'pending':
         return {
@@ -451,10 +451,17 @@ export const TrackingPage: React.FC = () => {
         }
       case 'completed':
       case 'delivered':
+        if (orderType === 'pickup' || (biteshipStatus || '').toLowerCase().trim() === 'delivered') {
+          return {
+            label: 'Selesai ✅',
+            color: 'bg-stone-100 text-stone-700 border-stone-200',
+            dot: 'bg-stone-400',
+          }
+        }
         return {
-          label: 'Selesai ✅',
-          color: 'bg-stone-100 text-stone-700 border-stone-200',
-          dot: 'bg-stone-400',
+          label: 'Sudah diserahkan ke kurir',
+          color: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+          dot: 'bg-emerald-500',
         }
       case 'cancelled':
         return {
@@ -1047,7 +1054,7 @@ export const TrackingPage: React.FC = () => {
             {displayedOrders.length > 0 ? (
               <div className="space-y-3.5">
                 {displayedOrders.map((o) => {
-                  const badge = getStatusBadge(o.status)
+                  const badge = getStatusBadge(o.status, o.order_type, o.biteship_status)
                   const isPending = o.status === 'pending'
                   const isActive = ['accepted', 'preparing', 'ready', 'on_the_way', 'picked_up'].includes(o.status)
                   const isCompleted = o.status === 'completed' || o.status === 'delivered'
