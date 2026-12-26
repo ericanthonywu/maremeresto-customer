@@ -41,7 +41,7 @@ export const MobileBottomNav: React.FC = () => {
     {
       label: 'Menu',
       path: '/menu',
-      icon: 'fa-solid fa-mug-hot',
+      icon: 'fa-solid fa-utensils',
     },
     {
       label: 'Keranjang',
@@ -75,7 +75,7 @@ export const MobileBottomNav: React.FC = () => {
               <div className="relative mb-0.5">
                 <i className={`${tab.icon} text-lg`} aria-hidden="true"></i>
                 {tab.badge !== undefined && (
-                  <span className={`absolute -top-1 -right-2 ${tab.badgeColor ?? 'bg-brand-600'} text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow`}>
+                  <span className={`absolute -top-1 -right-2 ${tab.badgeColor ?? 'bg-brand-600'} text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow`}>
                     {tab.badge}
                   </span>
                 )}

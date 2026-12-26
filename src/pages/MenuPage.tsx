@@ -143,7 +143,7 @@ export const MenuPage: React.FC = () => {
     : 'Pilih dan pesan menu kuliner hangat favorit di Surakarta / Solo dari Mareme Group.'
 
   return (
-    <div className="min-h-screen bg-brand-50/40 pb-28 lg:pb-16 transition-colors duration-300">
+    <div className="min-h-dvh bg-brand-50/40 pb-28 lg:pb-16 transition-colors duration-300">
       <SEO
         title={pageTitle}
         description={pageDescription}
@@ -211,16 +211,17 @@ export const MenuPage: React.FC = () => {
                 Cari makanan atau minuman
               </label>
               <i
-                className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"
+                className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 text-xs"
                 aria-hidden="true"
               ></i>
               <input
                 id="menu-search"
                 type="search"
+                autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari menu soto, bakmi, kopi..."
-                className="pl-9 pr-4 py-2 bg-stone-50 border border-stone-300 rounded-2xl text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand-500 focus:bg-white w-full sm:w-56 transition-all"
+                className="pl-9 pr-4 py-2 bg-stone-50 border border-stone-300 rounded-2xl text-base sm:text-sm text-stone-800 placeholder-stone-500 focus:outline-none focus:border-brand-500 focus:bg-white w-full sm:w-56 transition-colors"
               />
             </div>
           </div>
@@ -230,7 +231,7 @@ export const MenuPage: React.FC = () => {
           <div className="max-w-7xl mx-auto mt-3 p-3 bg-amber-50 border border-amber-200 rounded-2xl text-xs text-amber-800 flex items-start gap-2">
             <i className="fa-solid fa-circle-info mt-0.5 shrink-0" aria-hidden="true"></i>
             <span>
-              Cabang ini sedang istirahat / tutup 😴. Bapak/Ibu tetap bisa melihat-lihat menu, atau <Link to="/branches" className="underline font-bold">pilih cabang lain yang buka ➔</Link>
+              Cabang ini sedang istirahat / tutup. Bapak/Ibu tetap bisa melihat-lihat menu, atau <Link to="/branches" className="underline font-bold">pilih cabang lain yang buka</Link>.
             </span>
           </div>
         )}
@@ -249,20 +250,20 @@ export const MenuPage: React.FC = () => {
         {unratedOrder && !ratingAlertDismissed && (
           <div className="mb-6 rounded-3xl bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-amber-500/5 border border-amber-300/80 p-4 sm:p-5 shadow-sm animate-fadeIn">
             <div className="flex items-start gap-3 sm:gap-4">
-              <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+              <div className="w-10 h-10 rounded-2xl bg-amber-700 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
                 <i className="fa-solid fa-star" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1">
                 <h4 className="font-serif font-bold text-sm sm:text-base text-stone-900">
-                  Sebelum Lanjut ke Halaman Lain, Jangan Lupa Rating Ya! ⭐
+                  Sebelum Lanjut ke Halaman Lain, Jangan Lupa Rating Ya!
                 </h4>
                 <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-                  Bagaimana rasa hidangan Maremè Bapak/Ibu tadi? Sebelum lanjut memilih menu atau ke halaman lain, yuk luangkan 10 detik untuk beri rating singkat. Masukan Bapak/Ibu sangat berarti bagi barista &amp; koki kami 😊
+                  Bagaimana rasa hidangan Mareme Bapak/Ibu tadi? Sebelum lanjut memilih menu atau ke halaman lain, yuk luangkan 10 detik untuk beri rating singkat. Masukan Bapak/Ibu sangat berarti bagi barista &amp; koki kami.
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 mt-3 pt-1">
                   <Link
                     to={`/tracking/${unratedOrder.id}#rating-section`}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-xl text-xs font-bold shadow-sm transition-all"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-xl text-xs font-bold shadow-sm transition-colors"
                   >
                     <i className="fa-solid fa-star text-amber-300 text-xs" aria-hidden="true" />
                     <span>Beri Rating Sekarang</span>
@@ -279,7 +280,7 @@ export const MenuPage: React.FC = () => {
               <button
                 type="button"
                 onClick={dismissRatingAlert}
-                className="text-stone-400 hover:text-stone-600 p-1.5 rounded-lg hover:bg-stone-100 shrink-0 transition-colors"
+                className="text-stone-500 hover:text-stone-700 p-1.5 rounded-lg hover:bg-stone-100 shrink-0 transition-colors"
                 aria-label="Tutup pengingat rating"
               >
                 <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
@@ -304,7 +305,7 @@ export const MenuPage: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                   <button
                     onClick={() => window.location.reload()}
-                    className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+                    className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
                   >
                     Muat Ulang
                   </button>
@@ -329,11 +330,11 @@ export const MenuPage: React.FC = () => {
               </div>
             ) : filteredItems.length === 0 ? (
               <div className="bg-white rounded-3xl p-12 text-center border border-stone-200 shadow-sm space-y-2">
-                <i className="fa-solid fa-mug-hot text-4xl text-stone-300" aria-hidden="true"></i>
+                <i className="fa-solid fa-utensils text-4xl text-stone-300" aria-hidden="true"></i>
                 <h3 className="font-bold text-stone-800 text-sm">
                   {menuItems.length === 0 ? 'Cabang ini belum punya menu' : 'Tidak ada menu yang cocok'}
                 </h3>
-                <p className="text-xs text-stone-400">
+                <p className="text-xs text-stone-500">
                   {menuItems.length === 0
                     ? 'Silakan pilih cabang lain.'
                     : 'Coba kata kunci lain atau pilih kategori berbeda.'}
