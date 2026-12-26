@@ -3,6 +3,7 @@ import { reportClientLog } from './logger'
 
 const CHUNK_RELOAD_KEY = 'mareme_chunk_reload_at'
 const RELOAD_COOLDOWN_MS = 15_000
+let reloadInProgress = false
 
 const CHUNK_ERROR_PATTERNS = [
   'failed to fetch dynamically imported module',
@@ -26,6 +27,10 @@ export function isChunkLoadError(error: unknown): boolean {
   return CHUNK_ERROR_PATTERNS.some((pattern) => lower.includes(pattern))
 }
 
+export function isChunkReloadInProgress(): boolean {
+  return reloadInProgress
+}
+
 export function tryReloadOnceForChunkError(): boolean {
   try {
     const now = Date.now()
@@ -33,6 +38,7 @@ export function tryReloadOnceForChunkError(): boolean {
     const lastReload = lastReloadRaw ? Number(lastReloadRaw) : 0
     if (!Number.isFinite(lastReload) || now - lastReload > RELOAD_COOLDOWN_MS) {
       sessionStorage.setItem(CHUNK_RELOAD_KEY, String(now))
+      reloadInProgress = true
       window.location.reload()
       return true
     }
@@ -69,15 +75,34 @@ export function lazyWithRetry<T extends ComponentType<any>>(
 ) {
   return lazy(async () => {
     try {
-      return await importer()
+      const mod = await importer()
+      // On Safari iOS, calling event.preventDefault() inside vite:preloadError can
+      // cause Vite's preload helper to resolve to undefined while reloading.
+      if (!mod || !mod.default) {
+        if (reloadInProgress || tryReloadOnceForChunkError()) {
+          return new Promise<{ default: T }>(() => {})
+        }
+        throw new Error('Failed to load dynamically imported module')
+      }
+      return mod
     } catch (error) {
+      if (reloadInProgress) {
+        return new Promise<{ default: T }>(() => {})
+      }
       if (isChunkLoadError(error)) {
         // Brief retry in case an atomic dist swap just finished
         await new Promise((resolve) => setTimeout(resolve, 250))
         try {
-          return await importer()
+          const retryMod = await importer()
+          if (!retryMod || !retryMod.default) {
+            if (reloadInProgress || tryReloadOnceForChunkError()) {
+              return new Promise<{ default: T }>(() => {})
+            }
+            throw new Error('Failed to load dynamically imported module')
+          }
+          return retryMod
         } catch (retryError) {
-          if (tryReloadOnceForChunkError()) {
+          if (reloadInProgress || tryReloadOnceForChunkError()) {
             // Keep Suspense fallback visible while browser reloads
             return new Promise<{ default: T }>(() => {})
           }
