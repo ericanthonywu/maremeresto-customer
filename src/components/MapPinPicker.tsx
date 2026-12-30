@@ -3,6 +3,9 @@ import L from 'leaflet'
 import { customerApi } from '../api/client'
 import { useBranch } from '../context/BranchContext'
 import type { Branch } from '../types'
+import { MapPinTutorial } from './MapPinTutorial'
+
+const MAP_TUTORIAL_STORAGE_KEY = 'mareme_map_tutorial_seen_v2'
 
 export const SURAKARTA_BOUNDS = {
   minLat: -7.5960,
@@ -60,6 +63,22 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
   const [isMoving, setIsMoving] = useState<boolean>(false)
   const [detectingGps, setDetectingGps] = useState<boolean>(false)
   const [gpsError, setGpsError] = useState<string | null>(null)
+  const [showTutorial, setShowTutorial] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(MAP_TUTORIAL_STORAGE_KEY) !== '1'
+    } catch {
+      return true
+    }
+  })
+
+  const dismissTutorial = useCallback(() => {
+    setShowTutorial(false)
+    try {
+      window.localStorage.setItem(MAP_TUTORIAL_STORAGE_KEY, '1')
+    } catch {
+      // ignore storage quota/privacy errors
+    }
+  }, [])
 
   const inSurakarta = isWithinSurakarta(coords.lat, coords.lon)
 
@@ -120,7 +139,7 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
         className: 'branch-map-marker',
         html: `
           <div style="background-color: #B45309; color: white; width: 28px; height: 28px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.35);">
-            ☕
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i>
           </div>
         `,
         iconSize: [28, 28],
@@ -233,19 +252,34 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
               : 'bg-amber-50 text-amber-700 border-amber-200'
           }`}
         >
-          {inSurakarta ? '✓ Wilayah Surakarta' : '⚠️ Luar Surakarta'}
+          {inSurakarta ? (
+            <span className="inline-flex items-center gap-1">
+              <i className="fa-solid fa-check text-[9px]" aria-hidden="true" />
+              Wilayah Surakarta
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1">
+              <i className="fa-solid fa-triangle-exclamation text-[9px]" aria-hidden="true" />
+              Luar Surakarta
+            </span>
+          )}
         </span>
       </div>
 
       {/* Map Container with Center Pin Overlay */}
-      <div className="relative w-full h-[290px] sm:h-[330px] rounded-2xl overflow-hidden border border-stone-200 shadow-inner bg-stone-100">
+      <div
+        className="relative w-full h-[290px] sm:h-[330px] rounded-2xl overflow-hidden border border-stone-200 shadow-inner bg-stone-100"
+        onPointerDown={() => {
+          if (showTutorial) dismissTutorial()
+        }}
+      >
         <div ref={mapContainerRef} className="w-full h-full z-0 outline-none" />
 
         {/* Center Pin Fixed Marker */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full pointer-events-none z-[400] flex flex-col items-center">
           {/* Tooltip badge */}
           <div
-            className={`px-2.5 py-0.5 bg-stone-900/90 text-white text-[10px] font-bold rounded-full shadow-lg mb-1 whitespace-nowrap flex items-center gap-1 transition-all duration-200 ${
+            className={`px-2.5 py-0.5 bg-stone-900/90 text-white text-[10px] font-bold rounded-full shadow-lg mb-1 whitespace-nowrap flex items-center gap-1 transition-transform duration-200 ${
               isMoving ? 'opacity-0 scale-75' : 'opacity-100 scale-100'
             }`}
           >
@@ -270,7 +304,7 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
 
           {/* Pin Shadow */}
           <div
-            className={`w-3.5 h-1.5 bg-black/40 rounded-full blur-[1px] -mt-0.5 transition-all duration-200 ${
+            className={`w-3.5 h-1.5 bg-black/40 rounded-full blur-[1px] -mt-0.5 transition-transform duration-200 ${
               isMoving ? 'scale-75 opacity-30' : 'scale-100 opacity-70'
             }`}
           />
@@ -281,7 +315,7 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
           type="button"
           onClick={handleLocateMe}
           disabled={detectingGps}
-          className="absolute bottom-4 left-4 z-[400] bg-white hover:bg-stone-50 active:scale-95 text-stone-800 px-3 py-2 rounded-xl shadow-md border border-stone-200 flex items-center gap-1.5 text-xs font-bold transition-all disabled:opacity-60"
+          className="absolute bottom-4 left-4 z-[400] bg-white hover:bg-stone-50 active:scale-95 text-stone-800 px-3 py-2 rounded-xl shadow-md border border-stone-200 flex items-center gap-1.5 text-xs font-bold transition-colors disabled:opacity-60"
           title="Arahkan peta ke posisi GPS saya saat ini"
         >
           <i
@@ -295,8 +329,26 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
 
         {/* Cafe Legend Badge */}
         <div className="absolute top-2.5 left-2.5 z-[400] bg-white/90 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-stone-200 text-[10px] text-stone-600 font-medium flex items-center gap-1.5 shadow-xs">
-          <span>☕ = Cabang Mareme Resto</span>
+          <i className="fa-solid fa-mug-hot text-amber-700" aria-hidden="true" />
+          <span>= Cabang Mareme Resto</span>
         </div>
+
+        {/* Replay Tutorial Button */}
+        {!showTutorial && (
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={() => setShowTutorial(true)}
+            className="absolute top-2.5 right-2.5 z-[420] bg-white/90 hover:bg-white active:scale-95 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-stone-200 text-[10px] text-stone-700 font-bold flex items-center gap-1 shadow-xs transition-colors"
+            title="Lihat panduan cara pakai peta"
+          >
+            <i className="fa-solid fa-circle-question text-brand-600" aria-hidden="true" />
+            <span>Panduan</span>
+          </button>
+        )}
+
+        {/* Gesture Tutorial Overlay directly on map (Pinch & Drag) */}
+        <MapPinTutorial visible={showTutorial} />
       </div>
 
       {/* GPS Error Notice */}
@@ -314,7 +366,7 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
             <i className="fa-solid fa-location-dot text-brand-600 text-xs" />
             <span>Alamat Titik Terpilih:</span>
           </div>
-          <span className="text-[10px] font-mono text-stone-400 shrink-0">
+          <span className="text-[10px] font-mono text-stone-500 shrink-0 tabular-nums">
             {coords.lat.toFixed(5)}, {coords.lon.toFixed(5)}
           </span>
         </div>
@@ -358,10 +410,10 @@ export const MapPinPicker: React.FC<MapPinPickerProps> = ({
           type="button"
           onClick={handleConfirm}
           disabled={!inSurakarta || isMoving || addressPending || addressLoading || !address.trim() || address === 'Memuat alamat titik...'}
-          className="flex-1 py-3.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+          className="flex-1 py-3.5 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-colors active:scale-[0.98]"
         >
           <i className="fa-solid fa-check text-sm" aria-hidden="true" />
-          <span>Gunakan Titik Peta Ini 📍</span>
+          <span>Gunakan Titik Peta Ini</span>
         </button>
       </div>
     </div>

@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Maremè Group — Pesan Kopi &amp; Makanan Hangat</title>
-    <meta name="description" content="Pesan kopi dan makanan hangat langsung dari Maremè Group (Maremè Kerten, Maremè Makamhaji, dan Mak Djan). Tersedia layanan Dine-In, Takeaway, dan Delivery." />
-    <meta name="theme-color" content="#c87028" />
+    <title>Mareme Group — Pesan Kopi &amp; Makanan Hangat</title>
+    <meta name="description" content="Pesan kopi dan makanan hangat langsung dari Mareme Group (Mareme Kerten, Mareme Makamhaji, dan Mak Djan). Tersedia layanan Dine-In, Takeaway, dan Delivery." />
+    <meta name="theme-color" content="#ac571a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="apple-touch-icon" href="/pwa-192x192.png" />
@@ -35,9 +35,10 @@
         position: relative;
         width: 88px;
         height: 88px;
+        padding: 0;
         background: #ffffff;
         border-radius: 24px;
-        box-shadow: 0 10px 25px -5px rgba(200, 112, 40, 0.12), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 10px 25px -5px rgba(172, 87, 26, 0.14), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         border: 1px solid #fef3c7;
         display: flex;
         align-items: center;
@@ -47,6 +48,10 @@
         user-select: none;
         -webkit-tap-highlight-color: transparent;
         transition: transform 0.15s ease;
+      }
+      .splash-cup:focus-visible {
+        outline: 2px solid #ac571a;
+        outline-offset: 3px;
       }
       .splash-cup:active {
         transform: scale(0.92);
@@ -86,8 +91,8 @@
         min-height: 38px;
       }
       .splash-hint {
-        font-size: 11px;
-        color: #d97706;
+        font-size: 12px;
+        color: #ac571a;
         font-weight: 600;
         margin: 0;
       }
@@ -95,7 +100,7 @@
         position: absolute;
         top: -8px;
         right: -8px;
-        background: #c87028;
+        background: #ac571a;
         color: #fff;
         font-size: 11px;
         font-weight: 700;
@@ -105,7 +110,7 @@
       }
       .splash-reload {
         margin-top: 20px;
-        padding: 8px 16px;
+        padding: 10px 16px;
         background: #fff;
         border: 1px solid #e7e5e4;
         border-radius: 12px;
@@ -118,22 +123,31 @@
       .splash-reload.visible {
         display: inline-block;
       }
+      @media (prefers-reduced-motion: reduce) {
+        #pwa-splash-loader,
+        .splash-cup {
+          transition: none;
+        }
+        .splash-steam span {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
     <div id="root"></div>
     <!-- Instant HTML Splash Screen rendered while JS bundle downloads -->
     <div id="pwa-splash-loader" role="status" aria-label="Memuat aplikasi">
-      <div class="splash-cup" id="splash-cup-btn" title="Tap untuk aduk!">
-        <div class="splash-steam"><span></span><span></span><span></span></div>
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#c87028" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="splash-cup" id="splash-cup-btn" title="Tap untuk aduk!" aria-label="Tap cangkir kopi untuk mengaduk">
+        <div class="splash-steam" aria-hidden="true"><span></span><span></span><span></span></div>
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#ac571a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
         </svg>
         <span class="splash-badge" id="splash-badge">0</span>
-      </div>
-      <h1 class="splash-title">Maremè Group</h1>
-      <p class="splash-tip" id="splash-tip">Menyiapkan menu kopi &amp; makanan hangat untukmu...</p>
-      <p class="splash-hint">💡 Tap cangkir kopi di atas sambil menunggu</p>
+      </button>
+      <h1 class="splash-title">Mareme Group</h1>
+      <p class="splash-tip" id="splash-tip">Menyiapkan menu kopi &amp; makanan hangat untuk Bapak/Ibu...</p>
+      <p class="splash-hint">Tap cangkir kopi di atas sambil menunggu</p>
       <button type="button" class="splash-reload" id="splash-reload-btn" onclick="window.location.reload()">
         Loading agak lama? Tap di sini untuk muat ulang
       </button>
@@ -142,10 +156,10 @@
     <script>
       (function() {
         var tips = [
-          'Menyiapkan menu kopi & makanan hangat untukmu...',
+          'Menyiapkan menu kopi & makanan hangat untuk Bapak/Ibu...',
           'Soto & hidangan Mareme diracik dengan bumbu rempah autentik khas Solo.',
           'Kopi susu Mareme diseduh fresh saat pesanan diterima.',
-          'Menghubungkan ke dapur cabang Maremè terdekat...',
+          'Menghubungkan ke dapur cabang Mareme terdekat...',
         ];
         var idx = 0;
         var stirCount = 0;

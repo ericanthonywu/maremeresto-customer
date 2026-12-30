@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from 'react'
 import type { MenuItem } from '../types'
 import { formatRupiah } from '../api/client'
 import { MenuImagePreviewModal } from './MenuImagePreviewModal'
+import { useModalA11y } from '../hooks/useModalA11y'
 
 interface AddToCartModalProps {
   item: MenuItem | null
@@ -31,15 +32,13 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
     }
   }, [isOpen, item])
 
-  // Handle escape key
-  useEffect(() => {
-    if (!isOpen || showImagePreview) return
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isOpen, showImagePreview, onClose])
+  useModalA11y({
+    isOpen: isOpen && Boolean(item) && !showImagePreview,
+    onClose,
+    containerRef: modalRef,
+    closeOnEscape: true,
+    lockScroll: true,
+  })
 
   if (!isOpen || !item) return null
 
@@ -73,10 +72,11 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
     >
       <div
         ref={modalRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-to-cart-title"
-        className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto outline-none"
+        className="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92dvh] overflow-y-auto outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile drag handle */}
@@ -85,7 +85,7 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
         {/* Header with Title & Close Button */}
         <div className="flex items-start justify-between gap-3 pb-2 border-b border-stone-100">
           <div>
-            <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-600">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-brand-600">
               Konfirmasi Pesanan
             </span>
             <h3 id="add-to-cart-title" className="font-serif font-bold text-lg text-stone-900 leading-snug">
@@ -93,9 +93,10 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 hover:text-stone-800 flex items-center justify-center transition-colors shrink-0"
+            className="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 hover:text-stone-900 flex items-center justify-center transition-colors shrink-0"
           >
             <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
           </button>
@@ -109,18 +110,20 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
               onClick={() => setShowImagePreview(true)}
               aria-label={`Lihat foto ${item.name}`}
               title="Lihat preview gambar"
-              className={`relative w-16 h-16 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden shadow-xs cursor-zoom-in group/thumb focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+              className={`relative w-16 h-16 rounded-xl flex items-center justify-center text-2xl shrink-0 overflow-hidden shadow-xs cursor-zoom-in group/thumb focus:outline-none focus:ring-2 focus:ring-brand-600 ${
                 item.icon_bg_class || 'bg-amber-50'
               }`}
             >
               <img
                 src={item.image_url}
                 alt={item.name}
+                width={64}
+                height={64}
                 onError={() => setFailedImageUrl(item.image_url ?? null)}
                 className="w-full h-full object-cover rounded-xl group-hover/thumb:scale-105 transition-transform duration-200"
               />
               <span
-                className="absolute bottom-1 right-1 w-4 h-4 rounded-md bg-stone-900/65 text-white flex items-center justify-center text-[8px] shadow-xs"
+                className="absolute bottom-1 right-1 w-4 h-4 rounded-md bg-stone-900/65 text-white flex items-center justify-center text-[10px] shadow-xs"
                 aria-hidden="true"
               >
                 <i className="fa-solid fa-magnifying-glass-plus" />
@@ -139,17 +142,17 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
             <div className="flex items-center gap-1.5 flex-wrap">
               <h4 className="font-bold text-stone-900 text-sm leading-tight">{item.name}</h4>
               {item.tag && (
-                <span className="bg-amber-100 text-amber-800 text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md">
+                <span className="bg-amber-100 text-amber-800 text-xs font-extrabold uppercase px-1.5 py-0.5 rounded-md">
                   {item.tag}
                 </span>
               )}
             </div>
-            <p className="text-stone-500 text-xs line-clamp-2 mt-1 leading-relaxed">
+            <p className="text-stone-600 text-xs line-clamp-2 mt-1 leading-relaxed">
               {item.description || 'Pilihan hidangan lezat dan hangat khas Mareme.'}
             </p>
-            <p className="text-brand-700 font-extrabold text-sm mt-1.5">
+            <p className="text-brand-700 font-extrabold text-sm mt-1.5 tabular-nums">
               {formatRupiah(item.price)}{' '}
-              <span className="text-stone-400 text-xs font-normal">/ porsi</span>
+              <span className="text-stone-500 text-xs font-normal">/ porsi</span>
             </p>
           </div>
         </div>
@@ -160,7 +163,7 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
             <label htmlFor="item-quantity-stepper" className="block text-xs font-bold text-stone-800">
               Jumlah Porsi
             </label>
-            <span className="text-[11px] text-stone-400">Tentukan banyak pesanan</span>
+            <span className="text-xs text-stone-500">Tentukan banyak pesanan</span>
           </div>
 
           <div
@@ -172,15 +175,15 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
               onClick={handleDecrease}
               disabled={quantity <= 1}
               aria-label="Kurangi porsi"
-              className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shadow-xs transition-all active:scale-95 ${
+              className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm shadow-xs transition-colors active:scale-95 ${
                 quantity <= 1
-                  ? 'bg-stone-100 text-stone-300 cursor-not-allowed'
+                  ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
                   : 'bg-white text-stone-800 hover:bg-stone-200'
               }`}
             >
-              <i className="fa-solid fa-minus text-xs" />
+              <i className="fa-solid fa-minus text-xs" aria-hidden="true" />
             </button>
-            <span className="font-extrabold text-stone-900 w-8 text-center text-sm font-mono">
+            <span className="font-extrabold text-stone-900 w-8 text-center text-sm font-mono tabular-nums">
               {quantity}
             </span>
             <button
@@ -188,13 +191,13 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
               onClick={handleIncrease}
               disabled={quantity >= 99}
               aria-label="Tambah porsi"
-              className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shadow-xs transition-all active:scale-95 ${
+              className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm shadow-xs transition-colors active:scale-95 ${
                 quantity >= 99
-                  ? 'bg-stone-100 text-stone-300 cursor-not-allowed'
+                  ? 'bg-stone-100 text-stone-400 cursor-not-allowed'
                   : 'bg-white text-stone-800 hover:bg-stone-200'
               }`}
             >
-              <i className="fa-solid fa-plus text-xs" />
+              <i className="fa-solid fa-plus text-xs" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -203,10 +206,10 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label htmlFor="item-notes" className="text-xs font-bold text-stone-800 flex items-center gap-1.5">
-              <i className="fa-solid fa-note-sticky text-brand-600" />
+              <i className="fa-solid fa-note-sticky text-brand-600" aria-hidden="true" />
               <span>Catatan Tambahan untuk Dapur (Opsional)</span>
             </label>
-            <span className="text-[10px] text-stone-400 font-mono">
+            <span className="text-xs text-stone-500 font-mono tabular-nums">
               {notes.length}/200
             </span>
           </div>
@@ -222,16 +225,16 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
                 ? 'Tulis catatan untuk minuman (mis. es dipisah, kurang manis, dsb)...'
                 : 'Tulis catatan untuk pesanan (mis. kuah dipisah, tidak pedas, banyakin bawang goreng, dsb)...'
             }
-            className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-2xl text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand-500 focus:bg-white focus:ring-1 focus:ring-brand-500/20 resize-none transition-all leading-relaxed"
+            className="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-2xl text-base sm:text-sm text-stone-800 placeholder-stone-500 focus:outline-none focus:border-brand-600 focus:bg-white focus:ring-1 focus:ring-brand-600/20 resize-none transition-colors leading-relaxed"
           />
         </div>
 
         {/* Footer: Subtotal & Action Buttons */}
         <div className="pt-2 border-t border-stone-100 flex flex-col gap-3">
           <div className="flex items-baseline justify-between">
-            <span className="text-xs text-stone-500 font-medium">Subtotal Porsi Ini:</span>
-            <div className="flex items-baseline gap-1.5">
-              <span className="text-[11px] text-stone-400">
+            <span className="text-xs text-stone-600 font-medium">Subtotal Porsi Ini:</span>
+            <div className="flex items-baseline gap-1.5 tabular-nums">
+              <span className="text-xs text-stone-500">
                 ({quantity} x {formatRupiah(item.price)})
               </span>
               <span className="font-serif font-extrabold text-lg text-brand-700">
@@ -251,7 +254,7 @@ export const AddToCartModal: React.FC<AddToCartModalProps> = ({
             <button
               type="button"
               onClick={handleConfirm}
-              className="flex-[2] py-3 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold text-xs shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+              className="flex-[2] py-3 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white font-bold text-xs shadow-md hover:shadow-lg transition flex items-center justify-center gap-2"
             >
               <i className="fa-solid fa-cart-plus text-sm" />
               <span>Tambah ke Keranjang</span>

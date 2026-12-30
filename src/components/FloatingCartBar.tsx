@@ -12,7 +12,7 @@ export const FloatingCartBar: React.FC = () => {
     <div className="lg:hidden fixed bottom-16 inset-x-0 px-4 z-30 max-w-md mx-auto pointer-events-none">
       <Link
         to="/cart"
-        className="pointer-events-auto w-full bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/20 flex items-center justify-between transition-all active:scale-[0.98]"
+        className="pointer-events-auto w-full bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/20 flex items-center justify-between transition-colors active:scale-[0.98]"
       >
         <div className="flex items-center gap-3">
           <div className="relative">

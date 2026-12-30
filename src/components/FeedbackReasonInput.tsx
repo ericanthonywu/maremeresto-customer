@@ -118,7 +118,7 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
       <div className="relative">
         <div className="relative flex items-center">
           <i
-            className="fa-solid fa-pen text-[11px] text-stone-400 absolute left-3 pointer-events-none"
+            className="fa-solid fa-pen text-[11px] text-stone-500 absolute left-3 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -126,6 +126,7 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
             type="text"
             value={value}
             maxLength={maxLength}
+            autoComplete="off"
             onChange={(e) => {
               onChange(e.target.value)
               setIsOpen(true)
@@ -134,7 +135,7 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
             onFocus={() => setIsOpen(true)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className="w-full pl-8 pr-8 py-2 text-xs bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white text-stone-800 placeholder:text-stone-400 transition-colors"
+            className="w-full pl-8 pr-8 py-2 text-base sm:text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white text-stone-800 placeholder:text-stone-500 transition-colors"
           />
           {value && (
             <button
@@ -145,7 +146,7 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
                 setIsOpen(false)
                 inputRef.current?.focus()
               }}
-              className="absolute right-2.5 w-5 h-5 flex items-center justify-center text-stone-400 hover:text-stone-600 text-[11px] rounded-full hover:bg-stone-200/60"
+              className="absolute right-2.5 w-7 h-7 flex items-center justify-center text-stone-500 hover:text-stone-600 text-[11px] rounded-full hover:bg-stone-200/60"
             >
               <i className="fa-solid fa-xmark" aria-hidden="true" />
             </button>
@@ -160,7 +161,7 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
                 <i className="fa-solid fa-wand-magic-sparkles text-[9px] text-brand-600" aria-hidden="true" />
                 Saran Alasan (Autocomplete)
               </span>
-              <span className="text-[9px] text-stone-400 font-normal">Klik untuk memilih</span>
+              <span className="text-[11px] text-stone-500 font-normal">Klik untuk memilih</span>
             </div>
             {filteredSuggestions.map((item, i) => {
               const isSelected = i === highlightedIndex
@@ -181,7 +182,7 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
                     <i className="fa-regular fa-comment-dots text-[11px] text-amber-500 shrink-0" aria-hidden="true" />
                     <span className="truncate">{renderHighlighted(item)}</span>
                   </span>
-                  <i className="fa-solid fa-plus text-[10px] text-stone-400 shrink-0" aria-hidden="true" />
+                  <i className="fa-solid fa-plus text-[10px] text-stone-500 shrink-0" aria-hidden="true" />
                 </button>
               )
             })}
@@ -204,14 +205,14 @@ export const FeedbackReasonInput: React.FC<FeedbackReasonInputProps> = ({
                   key={chip}
                   type="button"
                   onClick={() => handleChipClick(chip)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all flex items-center gap-1 border ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-colors flex items-center gap-1 border ${
                     isActive
                       ? 'bg-amber-100 border-amber-300 text-amber-900 font-bold shadow-xs'
                       : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100 hover:text-stone-900'
                   }`}
                 >
                   <i
-                    className={`fa-solid ${isActive ? 'fa-check text-brand-600' : 'fa-plus text-stone-400'} text-[9px]`}
+                    className={`fa-solid ${isActive ? 'fa-check text-brand-600' : 'fa-plus text-stone-500'} text-[9px]`}
                     aria-hidden="true"
                   />
                   <span>{chip}</span>

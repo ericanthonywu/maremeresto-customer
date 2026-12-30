@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
           name: 'Mareme Group — Online Ordering',
           short_name: 'Mareme Group',
           description: 'Pesan kopi & makanan hangat langsung dari Mareme Group',
-          theme_color: '#c87028',
+          theme_color: '#ac571a',
           background_color: '#fbf9f6',
           display: 'standalone',
           orientation: 'portrait',
@@ -55,6 +55,17 @@ export default defineConfig(({ mode }) => {
         },
       }),
     ],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules/leaflet')) {
+              return 'leaflet'
+            }
+          },
+        },
+      },
+    },
     server: {
       port: 5173,
       proxy: {

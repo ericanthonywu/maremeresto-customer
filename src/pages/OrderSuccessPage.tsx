@@ -133,7 +133,7 @@ export const OrderSuccessPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-brand-50/40 pb-24 pt-8 px-4 sm:px-6 transition-colors duration-300">
+    <div className="min-h-dvh bg-brand-50/40 pb-24 pt-8 px-4 sm:px-6 transition-colors duration-300">
       <div className="max-w-xl mx-auto space-y-6 text-center">
         {loading ? (
           <OrderSuccessSkeleton />
@@ -155,7 +155,7 @@ export const OrderSuccessPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
               <Link
                 to="/menu"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
               >
                 <i className="fa-solid fa-utensils text-xs" aria-hidden="true" />
                 <span>Pesan Menu Lezat</span>
@@ -248,10 +248,10 @@ export const OrderSuccessPage: React.FC = () => {
                 </div>
                 <div className="space-y-1">
                   <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
-                    Pembayaran Berhasil Diterima! 🎉
+                    Pembayaran Berhasil Diterima!
                   </h1>
                   <p className="text-xs sm:text-sm text-stone-500">
-                    Terima kasih banyak! Tim cabang {order.branch?.name} sedang siap meracik hidangan lezat pesanan Bapak/Ibu dengan hangat 😊
+                    Terima kasih banyak! Tim cabang {order.branch?.name} sedang siap meracik hidangan lezat pesanan Bapak/Ibu dengan hangat.
                   </p>
                 </div>
               </>
@@ -265,10 +265,10 @@ export const OrderSuccessPage: React.FC = () => {
                 </div>
                 <div className="space-y-1">
                   <h1 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
-                    Menunggu Pembayaran ⏳
+                    Menunggu Pembayaran
                   </h1>
                   <p className="text-xs sm:text-sm text-stone-500">
-                    Pesanan Bapak/Ibu sudah kami catat. Silakan selesaikan pembayaran agar dapur cabang kami bisa langsung mulai memasak 🍳
+                    Pesanan Bapak/Ibu sudah kami catat. Silakan selesaikan pembayaran agar dapur cabang kami bisa langsung mulai memasak.
                   </p>
                 </div>
 
@@ -286,7 +286,7 @@ export const OrderSuccessPage: React.FC = () => {
                   </button>
 
                   {isAwaitingPayment && !pollingExpired && (
-                    <p className="text-[11px] text-stone-400 flex items-center justify-center gap-1.5">
+                    <p className="text-[11px] text-stone-500 flex items-center justify-center gap-1.5">
                       <i className="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
                       Memeriksa status pembayaran secara otomatis...
                     </p>
@@ -312,7 +312,7 @@ export const OrderSuccessPage: React.FC = () => {
             <div className="bg-white rounded-3xl p-6 border border-stone-200 shadow-lg text-left space-y-4">
               <div className="bg-stone-50 rounded-2xl p-4 border border-stone-200 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="text-[10px] text-stone-400 font-bold uppercase tracking-wider block">
+                  <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider block">
                     Nomor pesanan
                   </span>
                   <span className="font-mono text-base sm:text-lg font-extrabold text-stone-900 break-all">
@@ -321,7 +321,7 @@ export const OrderSuccessPage: React.FC = () => {
                 </div>
                 <button
                   onClick={copyOrderNumber}
-                  className="px-3 py-1.5 bg-white hover:bg-stone-100 border border-stone-300 rounded-xl text-xs font-bold text-stone-700 flex items-center gap-1.5 shadow-sm transition-all shrink-0"
+                  className="px-3 py-1.5 bg-white hover:bg-stone-100 border border-stone-300 rounded-xl text-xs font-bold text-stone-700 flex items-center gap-1.5 shadow-sm transition-colors shrink-0"
                 >
                   <i className="fa-regular fa-copy text-xs" aria-hidden="true"></i>
                   <span>{copied ? 'Tersalin' : 'Salin'}</span>
@@ -374,14 +374,14 @@ export const OrderSuccessPage: React.FC = () => {
               </div>
 
               <div className="space-y-2 text-xs py-1">
-                <span className="text-[11px] font-bold text-stone-400 uppercase tracking-wider block">
+                <span className="text-[11px] font-bold text-stone-500 uppercase tracking-wider block">
                   Item pesanan
                 </span>
                 {order.items?.map((item) => (
                   <div key={item.id} className="flex justify-between items-start gap-3 text-stone-800">
                     <span className="min-w-0">
                       {item.quantity}× {item.item_name}
-                      {item.notes && <span className="block text-[10px] text-stone-400 italic">{item.notes}</span>}
+                      {item.notes && <span className="block text-[10px] text-stone-500 italic">{item.notes}</span>}
                     </span>
                     <span className="font-mono font-semibold shrink-0">{formatRupiah(item.line_total)}</span>
                   </div>
@@ -405,10 +405,10 @@ export const OrderSuccessPage: React.FC = () => {
               <div className="pt-3 space-y-2">
                 <Link
                   to={`/tracking/${order.id}`}
-                  className="w-full py-3.5 bg-stone-900 hover:bg-black text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                  className="w-full py-3.5 bg-stone-900 hover:bg-black text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-colors active:scale-[0.98]"
                 >
                   <i className="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
-                  <span>Lacak Status Pesanan Saya 🛵</span>
+                  <span>Lacak Status Pesanan Saya</span>
                 </Link>
 
                 {/* The outlet's real WhatsApp number, from branch settings. */}
@@ -427,7 +427,7 @@ export const OrderSuccessPage: React.FC = () => {
                       href={branchWaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-2xl text-xs border border-emerald-200 flex items-center justify-center gap-2 transition-all"
+                      className="w-full py-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold rounded-2xl text-xs border border-emerald-200 flex items-center justify-center gap-2 transition-colors"
                     >
                       <i className="fa-brands fa-whatsapp text-sm" aria-hidden="true"></i>
                       <span>Hubungi {order.branch.name}</span>

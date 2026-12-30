@@ -18,7 +18,7 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
         <div className="flex gap-2 overflow-x-auto scrollbar-none pb-1">
           <button
             onClick={() => onSelectCategory('all')}
-            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-sm ${
+            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors shadow-sm ${
               activeCategory === 'all'
                 ? 'bg-brand-600 text-white shadow-md'
                 : 'bg-white text-stone-700 hover:bg-stone-100 border border-stone-200'
@@ -33,7 +33,7 @@ export const CategoryTabs: React.FC<CategoryTabsProps> = ({
               <button
                 key={cat.id}
                 onClick={() => onSelectCategory(cat.slug)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shadow-sm flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors shadow-sm flex items-center gap-1.5 ${
                   isActive
                     ? 'bg-brand-600 text-white shadow-md'
                     : 'bg-white text-stone-700 hover:bg-stone-100 border border-stone-200'

@@ -65,7 +65,7 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
 
   return (
     <div
-      className={`bg-white rounded-3xl overflow-hidden border shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${
+      className={`bg-white rounded-3xl overflow-hidden border shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between ${
         quote?.is_nearest ? 'ring-2 ring-emerald-500 border-emerald-200' : 'border-stone-200'
       }`}
     >
@@ -81,18 +81,19 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
             {branch.is_open_now ? (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
-                Buka Sekarang 🟢
+                Buka Sekarang
               </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-200 border border-red-400/30 text-[11px] font-bold">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-400" aria-hidden="true"></span>
-                Sedang Tutup 🔴
+                Sedang Tutup
               </span>
             )}
 
             {quote?.is_nearest && (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400 text-stone-950 text-[10px] font-extrabold uppercase tracking-wide shadow">
-                📍 Paling Dekat
+                <i className="fa-solid fa-location-dot text-[10px]" aria-hidden="true"></i>
+                Paling Dekat
               </span>
             )}
           </div>
@@ -109,20 +110,20 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
 
           <div className="grid grid-cols-3 gap-2 py-2 border-y border-stone-100 text-center text-xs">
             <div>
-              <span className="text-stone-400 block text-[10px]">Jarak</span>
-              <span className="font-bold text-stone-900 font-mono">
+              <span className="text-stone-500 block text-[10px]">Jarak</span>
+              <span className="font-bold text-stone-900 font-mono tabular-nums">
                 {quotesLoading ? '…' : quote ? `${quote.distance_km} km` : '—'}
               </span>
             </div>
             <div>
-              <span className="text-stone-400 block text-[10px]">Rating</span>
-              <span className="font-bold text-amber-600 flex items-center justify-center gap-1">
+              <span className="text-stone-500 block text-[10px]">Rating</span>
+              <span className="font-bold text-amber-600 flex items-center justify-center gap-1 tabular-nums">
                 <i className="fa-solid fa-star text-[10px]" aria-hidden="true"></i> {branch.rating}
               </span>
             </div>
             <div>
-              <span className="text-stone-400 block text-[10px]">Estimasi</span>
-              <span className="font-bold text-stone-900">
+              <span className="text-stone-500 block text-[10px]">Estimasi</span>
+              <span className="font-bold text-stone-900 tabular-nums">
                 {quotesLoading ? '…' : quote ? `~${quote.eta_minutes} mnt` : '—'}
               </span>
             </div>
@@ -135,8 +136,8 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
                 <i className="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
                 <span>
                   {quote.within_solo === false
-                    ? 'Lokasi di luar wilayah Solo Raya. Pesan antar tidak tersedia, namun Bapak/Ibu masih bisa memesan untuk diambil di cabang.'
-                    : `Di luar jangkauan antar cabang ini (maks. ${quote.max_radius_km} km). Bapak/Ibu masih bisa memesan untuk diambil sendiri.`}
+                    ? 'Lokasi di luar wilayah Solo Raya. Layanan pesan antar tidak tersedia untuk lokasi ini.'
+                    : `Di luar jangkauan antar cabang ini (maks. ${quote.max_radius_km} km).`}
                 </span>
               </div>
             ) : (
@@ -160,7 +161,7 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
               className="w-full rounded-2xl p-3 border border-dashed border-stone-300 bg-stone-50 hover:bg-stone-100 text-xs text-stone-600 flex items-center justify-center gap-2 transition-colors"
             >
               <i className="fa-solid fa-location-crosshairs text-brand-600" aria-hidden="true"></i>
-              <span className="font-semibold">Atur alamat untuk cek jangkauan cabang 📍</span>
+              <span className="font-semibold">Atur alamat untuk cek jangkauan cabang</span>
             </button>
           )}
         </div>
@@ -170,9 +171,10 @@ export const BranchCard: React.FC<BranchCardProps> = ({ branch, onNeedLocation }
         <button
           onClick={handleSelect}
           disabled={!branch.is_open_now}
-          className={`w-full py-3 ${theme.btn} disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2`}
+          className={`w-full py-3 ${theme.btn} disabled:bg-stone-300 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md transition-colors transition-transform active:scale-[0.98] flex items-center justify-center gap-2`}
         >
-          <span>{branch.is_open_now ? 'Pilih Cabang Ini & Lihat Menu ➔' : 'Cabang Sedang Tutup 😴'}</span>
+          <span>{branch.is_open_now ? 'Pilih Cabang Ini & Lihat Menu' : 'Cabang Sedang Tutup'}</span>
+          {branch.is_open_now && <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>}
         </button>
       </div>
     </div>

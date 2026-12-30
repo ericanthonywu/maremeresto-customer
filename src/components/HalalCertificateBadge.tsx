@@ -19,6 +19,10 @@ export const HalalCertificateBadge: React.FC<HalalCertificateBadgeProps> = ({ ce
       <img
         src="/mui-halal.jpeg"
         alt=""
+        width={36}
+        height={36}
+        loading="lazy"
+        decoding="async"
         className="h-9 w-9 shrink-0 rounded-lg border border-emerald-100 bg-white object-contain p-0.5"
       />
       <span className="min-w-0 leading-tight">

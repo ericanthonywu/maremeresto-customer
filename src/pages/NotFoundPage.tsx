@@ -29,7 +29,7 @@ export const NotFoundPage: React.FC = () => {
         <div className="space-y-2.5 pt-2">
           <Link
             to="/menu"
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs sm:text-sm font-bold shadow-md transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs sm:text-sm font-bold shadow-md transition-colors"
           >
             <i className="fa-solid fa-utensils text-xs" aria-hidden="true" />
             <span>Lihat Menu &amp; Pesan Makanan</span>

@@ -22,7 +22,7 @@ export const SelectBranchPage: React.FC = () => {
   }, [location, hasBeenPrompted, permission, requestGps])
 
   return (
-    <div className="min-h-screen bg-brand-50/40 pb-24 lg:pb-16 transition-colors duration-300">
+    <div className="min-h-dvh bg-brand-50/40 pb-24 lg:pb-16 transition-colors duration-300">
       <SEO
         title="Pilih Cabang & Menu Best Seller | Mareme Group Solo"
         description="Nikmati aneka menu best seller pilihan favorit dari Mareme Group di Surakarta / Solo. Pilih cabang terdekat dan pesan online langsung diantar hangat ke rumah."
@@ -32,19 +32,19 @@ export const SelectBranchPage: React.FC = () => {
         <div className="max-w-3xl mx-auto space-y-4 relative z-10">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-amber-200 border border-white/15 text-xs font-semibold">
             <i className="fa-solid fa-mug-hot" aria-hidden="true"></i>
-            <span>Pesan Online & Diantar Sampai Rumah 🛵</span>
+            <span>Pesan Online & Diantar Sampai Rumah</span>
           </span>
 
-          <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">Pilih Cabang Terdekat 🏪</h1>
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">Pilih Cabang Terdekat</h1>
 
           <p className="text-stone-300 text-xs sm:text-sm max-w-xl mx-auto leading-relaxed">
-            Yuk atur lokasi tempat tinggal Bapak/Ibu agar kami bisa menunjukkan cabang terdekat, ongkir hemat, dan estimasi waktu antar ☕✨
+            Yuk atur lokasi tempat tinggal Bapak/Ibu agar kami bisa menunjukkan cabang terdekat, ongkir hemat, dan estimasi waktu antar.
           </p>
 
           <div className="pt-2">
             <button
               onClick={() => setIsLocationModalOpen(true)}
-              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/20 border border-white/25 text-white text-xs font-medium shadow-md transition-all active:scale-95 max-w-full"
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/15 hover:bg-white/20 border border-white/25 text-white text-xs font-medium shadow-md transition-colors active:scale-95 max-w-full"
             >
               <i
                 className={`fa-solid ${detecting ? 'fa-circle-notch fa-spin' : 'fa-location-dot'} text-amber-300 shrink-0`}
@@ -52,12 +52,12 @@ export const SelectBranchPage: React.FC = () => {
               ></i>
               <span className="truncate max-w-[16rem] sm:max-w-md">
                 {detecting
-                  ? 'Mencari lokasi Bapak/Ibu... ⏳'
+                  ? 'Mencari lokasi Bapak/Ibu...'
                   : location
                     ? location.address
-                    : 'Pilih alamat pengiriman di Kota Surakarta 📍'}
+                    : 'Pilih alamat pengiriman di Kota Surakarta'}
               </span>
-              <i className="fa-solid fa-chevron-down text-[10px] text-stone-400 shrink-0" aria-hidden="true"></i>
+              <i className="fa-solid fa-chevron-down text-[10px] text-stone-500 shrink-0" aria-hidden="true"></i>
             </button>
 
             {!location && !detecting && (
@@ -99,7 +99,7 @@ export const SelectBranchPage: React.FC = () => {
         ) : (
           <>
             {quotesLoading && (
-              <p className="text-[11px] text-stone-400 mb-3 flex items-center gap-2">
+              <p className="text-[11px] text-stone-500 mb-3 flex items-center gap-2">
                 <i className="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i>
                 Menghitung ongkos kirim...
               </p>

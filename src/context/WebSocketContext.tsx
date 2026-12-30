@@ -248,7 +248,7 @@ export const WebSocketProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             </span>
             <button
               onClick={() => window.location.reload()}
-              className="px-3 py-1 bg-stone-950 text-white font-bold rounded-lg hover:bg-stone-800 active:scale-95 transition-all text-xs shrink-0"
+              className="px-3 py-1 bg-stone-950 text-white font-bold rounded-lg hover:bg-stone-800 active:scale-95 transition-colors text-xs shrink-0"
             >
               Refresh
             </button>

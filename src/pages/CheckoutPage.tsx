@@ -47,7 +47,7 @@ export const CheckoutPage: React.FC = () => {
 
   const profile = useMemo(() => storedProfile(), [])
 
-  const [orderType, setOrderType] = useState<OrderType>('delivery')
+  const [orderType] = useState<OrderType>('delivery')
   const [name, setName] = useState(profile.name)
   const [nameError, setNameError] = useState<string | null>(null)
   const [phone, setPhone] = useState(profile.phone)
@@ -55,8 +55,8 @@ export const CheckoutPage: React.FC = () => {
   // Required house/landmark detail; the main address comes from the selected map location.
   const [addressDetail, setAddressDetail] = useState('')
   const [addressDetailError, setAddressDetailError] = useState<string | null>(null)
-  const [scheduledTime, setScheduledTime] = useState('')
-  const [scheduledTimeError, setScheduledTimeError] = useState<string | null>(null)
+  const [scheduledTime] = useState('')
+  const [, setScheduledTimeError] = useState<string | null>(null)
   const [locationError, setLocationError] = useState<string | null>(null)
   const [selectedCourier, setSelectedCourier] = useState<'gojek' | 'grab' | null>(null)
 
@@ -172,9 +172,9 @@ export const CheckoutPage: React.FC = () => {
     }
     if (isDelivery && quote && !quote.within_radius) {
       if (quote.within_solo === false) {
-        return 'Lokasi Bapak/Ibu berada di luar wilayah layanan Kota Surakarta / Solo Raya. Layanan pesan antar hanya tersedia untuk area Solo Raya (maks. 10 km dari cabang). Bapak/Ibu tetap dapat memilih opsi Ambil di Cabang.'
+        return 'Lokasi Bapak/Ibu berada di luar wilayah layanan Kota Surakarta / Solo Raya. Layanan pesan antar hanya tersedia untuk area Solo Raya (maks. 10 km dari cabang).'
       }
-      return `Alamat Bapak/Ibu (${quote.distance_km} km) berada di luar jangkauan pengiriman cabang ${activeBranch.name} (maksimal ${quote.max_radius_km} km). Bapak/Ibu bisa memilih cabang lain yang lebih dekat atau memilih opsi Ambil di Cabang.`
+      return `Alamat Bapak/Ibu (${quote.distance_km} km) berada di luar jangkauan pengiriman cabang ${activeBranch.name} (maksimal ${quote.max_radius_km} km). Silakan pilih cabang lain yang lebih dekat atau ubah alamat pengiriman.`
     }
     return null
   }, [items, activeBranch, unavailableItems, isDelivery, quote])
@@ -400,7 +400,7 @@ export const CheckoutPage: React.FC = () => {
   )
 
   return (
-    <div className="min-h-screen bg-brand-50/40 pb-24 lg:pb-16 pt-6 transition-colors duration-300">
+    <div className="min-h-dvh bg-brand-50/40 pb-24 lg:pb-16 pt-6 transition-colors duration-300">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-center gap-3">
           <Link
@@ -411,8 +411,8 @@ export const CheckoutPage: React.FC = () => {
             <i className="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
           </Link>
           <div>
-            <h1 className="font-serif text-2xl font-bold text-stone-900">Penyelesaian Pesanan 💳</h1>
-            <p className="text-xs text-stone-500">Mohon periksa cabang pilihan, alamat pengiriman, dan rincian pesanan Bapak/Ibu 😊</p>
+            <h1 className="font-serif text-2xl font-bold text-stone-900">Penyelesaian Pesanan</h1>
+            <p className="text-xs text-stone-500">Mohon periksa cabang pilihan, alamat pengiriman, dan rincian pesanan Bapak/Ibu.</p>
           </div>
         </div>
 
@@ -429,84 +429,13 @@ export const CheckoutPage: React.FC = () => {
           </div>
         ) : (
           <form noValidate onSubmit={handleSubmitOrder} className="space-y-5">
-            {/* ---- Order type ---- */}
-            <fieldset className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
-              <legend className="font-serif font-bold text-sm text-stone-900">Cara Penerimaan Pesanan 🛵</legend>
-              <div className="grid grid-cols-3 gap-2">
-                {([
-                  { id: 'delivery', label: 'Diantar ke Rumah 🛵', icon: 'fa-motorcycle' },
-                  { id: 'pickup', label: 'Ambil di Cabang 🚶', icon: 'fa-person-walking' },
-                  { id: 'scheduled', label: 'Jadwalkan Jam ⏰', icon: 'fa-clock' },
-                ] as const).map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    aria-pressed={orderType === opt.id}
-                    onClick={() => setOrderType(opt.id)}
-                    className={`py-3 px-2 rounded-2xl border text-center transition-all ${
-                      orderType === opt.id
-                        ? 'bg-brand-50 border-brand-500 text-brand-800 font-bold shadow-sm'
-                        : 'bg-stone-50 border-stone-200 text-stone-600 hover:bg-stone-100'
-                    }`}
-                  >
-                    <i className={`fa-solid ${opt.icon} text-base block mb-1`} aria-hidden="true"></i>
-                    <span className="text-xs">{opt.label}</span>
-                  </button>
-                ))}
-              </div>
+            {/* Order type (pickup & scheduled/preorder hidden sementara) */}
 
-              {orderType === 'scheduled' && (
-                <div className="pt-2 space-y-1.5">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <label htmlFor="scheduled-time" className="text-xs text-stone-600 font-medium">
-                      Jam pengantaran <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      ref={scheduledTimeRef}
-                      id="scheduled-time"
-                      type="time"
-                      required
-                      value={scheduledTime}
-                      onChange={(e) => {
-                        setScheduledTime(e.target.value)
-                        if (e.target.value) {
-                          setScheduledTimeError(null)
-                          setErrorMsg(null)
-                        }
-                      }}
-                      aria-invalid={Boolean(scheduledTimeError)}
-                      aria-describedby={scheduledTimeError ? 'scheduled-time-error' : undefined}
-                      className={`px-3 py-1.5 text-xs rounded-xl font-bold transition-all focus:outline-none ${
-                        scheduledTimeError
-                          ? 'bg-red-50/40 border-2 border-red-500 text-red-800 ring-2 ring-red-500/20'
-                          : 'bg-stone-50 border border-stone-300 focus:border-brand-500'
-                      }`}
-                    />
-                    {scheduledTime && (
-                      <span className="text-[11px] text-stone-500">
-                        {new Date(scheduledTimestamp(scheduledTime) ?? '').toLocaleString('id-ID', {
-                          weekday: 'long',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                      </span>
-                    )}
-                  </div>
-                  {scheduledTimeError && (
-                    <p id="scheduled-time-error" className="text-[11px] text-red-600 font-semibold flex items-center gap-1">
-                      <i className="fa-solid fa-circle-exclamation text-[10px]" aria-hidden="true"></i>
-                      {scheduledTimeError}
-                    </p>
-                  )}
-                </div>
-              )}
-            </fieldset>
-
-            {/* ---- Pickup branch info ---- */}
+            {/* Pickup branch info */}
             {orderType === 'pickup' && activeBranch && (
               <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="font-serif font-bold text-sm text-stone-900">Lokasi Pengambilan Pesanan 🏪</h3>
+                  <h3 className="font-serif font-bold text-sm text-stone-900">Lokasi Pengambilan Pesanan</h3>
                   <span className="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                     Ambil di Cabang
                   </span>
@@ -529,17 +458,17 @@ export const CheckoutPage: React.FC = () => {
               </div>
             )}
 
-            {/* ---- Delivery address ---- */}
+            {/* Delivery address */}
             {isDelivery && (
               <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-serif font-bold text-sm text-stone-900">Alamat Pengiriman Rumah 🏠</h3>
+                  <h3 className="font-serif font-bold text-sm text-stone-900">Alamat Pengiriman Rumah</h3>
                   <button
                     type="button"
                     onClick={() => setLocationOpen(true)}
                     className="text-xs text-brand-600 hover:underline font-bold shrink-0"
                   >
-                    {location ? 'Ubah Alamat 📍' : 'Pilih Alamat 📍'}
+                    {location ? 'Ubah Alamat' : 'Pilih Alamat'}
                   </button>
                 </div>
 
@@ -559,7 +488,7 @@ export const CheckoutPage: React.FC = () => {
                   >
                     <i className="fa-solid fa-location-dot text-brand-600 mt-0.5 shrink-0 group-hover:scale-110 transition-transform" aria-hidden="true"></i>
                     <div className="min-w-0 flex-1 text-xs">
-                      <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-400 group-hover:text-brand-600 transition-colors">
+                      <span className="block text-[10px] font-bold uppercase tracking-wider text-stone-500 group-hover:text-brand-600 transition-colors">
                         Lokasi Pengiriman
                         {location.source === 'gps'
                           ? ' · Lokasi Otomatis'
@@ -569,7 +498,7 @@ export const CheckoutPage: React.FC = () => {
                       </span>
                       <span className="block text-stone-800 font-medium break-words">{location.address}</span>
                     </div>
-                    <i className="fa-solid fa-chevron-right text-stone-400 self-center text-[10px] shrink-0 group-hover:text-brand-600 transition-colors" aria-hidden="true"></i>
+                    <i className="fa-solid fa-chevron-right text-stone-500 self-center text-[10px] shrink-0 group-hover:text-brand-600 transition-colors" aria-hidden="true"></i>
                   </div>
                 ) : (
                   <div className="space-y-1.5">
@@ -616,7 +545,7 @@ export const CheckoutPage: React.FC = () => {
                         <p className="text-[11px] text-red-700 leading-relaxed">
                           {isOutsideSolo
                             ? 'Maaf, layanan pesan antar hanya tersedia untuk wilayah Kota Surakarta / Solo Raya (maksimal 10 km dari cabang). Pemesanan & pembayaran pesan antar tidak dapat dilanjutkan untuk lokasi ini.'
-                            : `Alamat Bapak/Ibu berjarak ${quote.distance_km} km dari ${activeBranch.name}, melebihi batas maksimal pengantaran (${quote.max_radius_km} km). Silakan pilih cabang lain yang lebih dekat, ubah alamat, atau gunakan Ambil di Cabang.`}
+                            : `Alamat Bapak/Ibu berjarak ${quote.distance_km} km dari ${activeBranch.name}, melebihi batas maksimal pengantaran (${quote.max_radius_km} km). Silakan pilih cabang lain yang lebih dekat atau ubah alamat.`}
                         </p>
                       </div>
                     </div>
@@ -626,14 +555,7 @@ export const CheckoutPage: React.FC = () => {
                         onClick={() => setLocationOpen(true)}
                         className="px-3 py-1.5 rounded-xl bg-white hover:bg-red-100 text-red-700 border border-red-200 font-bold text-[11px] transition-colors"
                       >
-                        Ubah Alamat 📍
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setOrderType('pickup')}
-                        className="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-[11px] transition-colors"
-                      >
-                        Beralih ke Ambil di Cabang 🚶
+                        Ubah Alamat
                       </button>
                     </div>
                   </div>
@@ -659,8 +581,9 @@ export const CheckoutPage: React.FC = () => {
                     }}
                     aria-invalid={Boolean(addressDetailError)}
                     aria-describedby={addressDetailError ? 'address-detail-error' : undefined}
+                    autoComplete="street-address"
                     placeholder="Contoh: Rumah pagar hitam, no. 14A, depan masjid"
-                    className={`w-full px-4 py-2.5 text-xs border rounded-xl focus:outline-none focus:bg-white transition-all ${
+                    className={`w-full px-4 py-2.5 text-base sm:text-sm border rounded-xl focus:outline-none focus:bg-white placeholder:text-stone-500 transition-colors ${
                       addressDetailError
                         ? 'bg-red-50/40 border-red-500 text-red-900 ring-2 ring-red-500/20 focus:border-red-500'
                         : 'bg-stone-50 border-stone-300 focus:border-brand-500 text-stone-900'
@@ -679,7 +602,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
             )}
 
-            {/* ---- Outlet selection, priced per outlet ---- */}
+            {/* Outlet selection, priced per outlet */}
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -711,7 +634,7 @@ export const CheckoutPage: React.FC = () => {
                       aria-pressed={isSelected}
                       disabled={unavailable}
                       onClick={() => setSelectedBranch(b)}
-                      className={`p-3.5 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2 ${
+                      className={`p-3.5 rounded-2xl border text-left transition-colors flex flex-col justify-between gap-2 ${
                         unavailable
                           ? 'bg-stone-100 border-stone-200 opacity-60 cursor-not-allowed'
                           : isSelected
@@ -725,7 +648,7 @@ export const CheckoutPage: React.FC = () => {
                         <div className="flex items-center justify-between gap-1 mb-1">
                           <span className="font-bold text-xs text-stone-900 truncate">{b.name}</span>
                           {info?.is_nearest && info.within_radius && (
-                            <span className="text-[9px] font-extrabold uppercase text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded shrink-0">
+                            <span className="text-[10px] font-extrabold uppercase text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded shrink-0">
                               Terdekat
                             </span>
                           )}
@@ -765,12 +688,12 @@ export const CheckoutPage: React.FC = () => {
               )}
             </div>
 
-            {/* ---- Instant courier selection (GoSend / Grab) ---- */}
+            {/* Instant courier selection (GoSend / Grab) */}
             {biteshipEnabled && isDelivery && quote && quote.within_radius && (
               <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="font-serif font-bold text-sm text-stone-900">Pilih Kurir Pengiriman Instan 🛵</h3>
+                    <h3 className="font-serif font-bold text-sm text-stone-900">Pilih Kurir Pengiriman Instan</h3>
                     <p className="text-[11px] text-stone-500">
                       Pickup dari <strong className="text-stone-700">{activeBranch?.name}</strong> ({quote.branch_address || activeBranch?.address})
                     </p>
@@ -792,7 +715,7 @@ export const CheckoutPage: React.FC = () => {
                           type="button"
                           aria-pressed={isPicked}
                           onClick={() => setSelectedCourier(opt.courier_company)}
-                          className={`p-3.5 rounded-2xl border text-left transition-all flex items-center justify-between gap-3 ${
+                          className={`p-3.5 rounded-2xl border text-left transition-colors flex items-center justify-between gap-3 ${
                             isPicked
                               ? 'bg-emerald-50/70 border-emerald-500 shadow-sm ring-2 ring-emerald-500/25'
                               : 'bg-stone-50 border-stone-200 hover:bg-stone-100'
@@ -810,7 +733,7 @@ export const CheckoutPage: React.FC = () => {
                               </span>
                               <span className="font-bold text-xs text-stone-900 truncate">{opt.courier_name}</span>
                               {isCheapest && (
-                                <span className="text-[9px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
+                                <span className="text-[10px] font-extrabold uppercase tracking-wide px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
                                   Tarif Terendah
                                 </span>
                               )}
@@ -848,7 +771,7 @@ export const CheckoutPage: React.FC = () => {
               </div>
             )}
 
-            {/* ---- Order items preview & stock status ---- */}
+            {/* Order items preview & stock status */}
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="font-serif font-bold text-sm text-stone-900">
@@ -887,7 +810,7 @@ export const CheckoutPage: React.FC = () => {
                             Stok habis di cabang ini
                           </span>
                         )}
-                        {it.notes && <p className="text-[11px] text-stone-400 italic">"{it.notes}"</p>}
+                        {it.notes && <p className="text-[11px] text-stone-500 italic">"{it.notes}"</p>}
                       </div>
                       <span className="font-bold text-stone-900 shrink-0">{formatRupiah(it.price * it.quantity)}</span>
                     </div>
@@ -896,9 +819,9 @@ export const CheckoutPage: React.FC = () => {
               </div>
             </div>
 
-            {/* ---- Customer details ---- */}
+            {/* Customer details */}
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-4">
-              <h3 className="font-serif font-bold text-sm text-stone-900">Data Pemesan 👤</h3>
+              <h3 className="font-serif font-bold text-sm text-stone-900">Data Pemesan</h3>
 
               <div>
                 <label htmlFor="cust-name" className="block text-xs font-semibold text-stone-700 mb-1">
@@ -920,8 +843,9 @@ export const CheckoutPage: React.FC = () => {
                   }}
                   aria-invalid={Boolean(nameError)}
                   aria-describedby={nameError ? 'name-error' : undefined}
+                  autoComplete="name"
                   placeholder="Contoh: Pak Budi / Bu Siti"
-                  className={`w-full px-4 py-2.5 text-xs border rounded-xl focus:outline-none focus:bg-white transition-all ${
+                  className={`w-full px-4 py-2.5 text-base sm:text-sm border rounded-xl focus:outline-none focus:bg-white placeholder:text-stone-500 transition-colors ${
                     nameError
                       ? 'bg-red-50/40 border-red-500 text-red-900 ring-2 ring-red-500/20 focus:border-red-500'
                       : 'bg-stone-50 border-stone-300 focus:border-brand-500 text-stone-900'
@@ -940,7 +864,7 @@ export const CheckoutPage: React.FC = () => {
                   <label htmlFor="cust-phone" className="block text-xs font-semibold text-stone-700">
                     Nomor WhatsApp Active *
                   </label>
-                  <span className="text-[10px] text-stone-400 font-mono">08... atau +628...</span>
+                  <span className="text-[10px] text-stone-500 font-mono">08... atau +628...</span>
                 </div>
                 <div className="relative">
                   <i
@@ -964,7 +888,7 @@ export const CheckoutPage: React.FC = () => {
                     aria-invalid={Boolean(phoneError)}
                     aria-describedby={phoneError ? 'phone-error' : undefined}
                     placeholder="081234567890"
-                    className={`w-full pl-9 pr-4 py-2.5 text-xs border rounded-xl font-mono focus:outline-none focus:bg-white transition-all ${
+                    className={`w-full pl-9 pr-4 py-2.5 text-base sm:text-sm border rounded-xl font-mono focus:outline-none focus:bg-white placeholder:text-stone-500 transition-colors ${
                       phoneError
                         ? 'bg-red-50/40 border-red-500 text-red-700 ring-2 ring-red-500/20 focus:border-red-500'
                         : 'bg-stone-50 border-stone-300 focus:border-brand-500 text-stone-900'
@@ -977,13 +901,13 @@ export const CheckoutPage: React.FC = () => {
                     {phoneError}
                   </p>
                 )}
-                <p className="text-[10px] text-stone-400 mt-1">
+                <p className="text-[10px] text-stone-500 mt-1">
                   Nomor ini dipakai untuk melacak pesanan dan dihubungi kurir.
                 </p>
               </div>
             </div>
 
-            {/* ---- Summary & submit ---- */}
+            {/* Summary & submit */}
             <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3 text-xs">
               <h4 className="font-serif font-bold text-sm text-stone-900">Rincian pembayaran</h4>
 
@@ -1102,7 +1026,7 @@ export const CheckoutPage: React.FC = () => {
                 type="submit"
                 disabled={isSubmitting || isStoreClosed || isOutOfRange || Boolean(hardBlocker) || (isDelivery && Boolean(location) && (quotesLoading || !quote))}
                 aria-disabled={isSubmitting || isStoreClosed || isOutOfRange || Boolean(hardBlocker) || (isDelivery && Boolean(location) && (quotesLoading || !quote))}
-                className={`w-full py-4 font-bold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 text-sm tracking-wide ${
+                className={`w-full py-4 font-bold rounded-2xl shadow-lg transition-colors flex items-center justify-center gap-2 text-sm tracking-wide ${
                   isStoreClosed || isOutOfRange || Boolean(hardBlocker)
                     ? 'bg-stone-300 text-stone-500 cursor-not-allowed shadow-none border border-stone-300'
                     : 'bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed text-white'
@@ -1121,17 +1045,17 @@ export const CheckoutPage: React.FC = () => {
                 ) : isStoreClosed ? (
                   <>
                     <i className="fa-solid fa-door-closed text-sm" aria-hidden="true"></i>
-                    <span>Toko Sedang Tutup ({activeBranch?.name ?? 'Cabang'}) 😴</span>
+                    <span>Toko Sedang Tutup ({activeBranch?.name ?? 'Cabang'})</span>
                   </>
                 ) : isOutOfRange ? (
                   <>
                     <i className="fa-solid fa-ban text-sm" aria-hidden="true"></i>
-                    <span>Lokasi Di Luar Jangkauan Pengiriman 🚫</span>
+                    <span>Lokasi Di Luar Jangkauan Pengiriman</span>
                   </>
                 ) : (
                   <>
                     <i className="fa-solid fa-lock text-xs" aria-hidden="true"></i>
-                    <span>Lanjut Bayar {formatRupiah(grandTotal)} 💳</span>
+                    <span className="tabular-nums">Lanjut Bayar {formatRupiah(grandTotal)}</span>
                   </>
                 )}
               </button>

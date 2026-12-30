@@ -237,7 +237,7 @@ export interface CreateOrderPayload {
 }
 
 export const customerApi = {
-  // ---- Auth -------------------------------------------------------------
+  // Auth
   lookupPhone: async (phone: string): Promise<{ found: boolean; name?: string }> => {
     const res = await api.get('/auth/customer-lookup', { params: { phone } })
     return res.data.data
@@ -263,7 +263,7 @@ export const customerApi = {
     return data
   },
 
-  // ---- Branches & menu --------------------------------------------------
+  // Branches & menu
   getBranches: async (): Promise<Branch[]> => {
     const res = await api.get('/branches')
     return res.data.data ?? []
@@ -291,7 +291,7 @@ export const customerApi = {
     return res.data.data ?? []
   },
 
-  // ---- Location & delivery pricing -------------------------------------
+  // Location & delivery pricing
   /**
    * Prices delivery from every outlet to a coordinate. The backend is the only
    * place the fee is computed, so the figure shown here is the figure charged.
@@ -321,7 +321,7 @@ export const customerApi = {
     return res.data.data
   },
 
-  // ---- Promo ------------------------------------------------------------
+  // Promo
   validatePromo: async (code: string, subtotal: number, deliveryFee: number) => {
     const res = await api.post('/promos/validate', {
       code,
@@ -336,7 +336,7 @@ export const customerApi = {
     }
   },
 
-  // ---- Orders -----------------------------------------------------------
+  // Orders
   createOrder: async (orderData: CreateOrderPayload): Promise<Order> => {
     const res = await api.post('/orders', orderData)
     return res.data.data
@@ -380,7 +380,7 @@ export const customerApi = {
     return res.data.data as OrderFeedback
   },
 
-  // ---- Payments ---------------------------------------------------------
+  // Payments
   /**
    * Opens a Midtrans Snap session. The caller MUST send the customer to
    * snap_redirect_url; returning without doing so leaves the order unpaid.

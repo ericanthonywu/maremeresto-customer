@@ -148,14 +148,14 @@ export const RouteProgressBanner: React.FC<RouteProgressBannerProps> = ({
           aria-label="Progres pesanan"
         >
           <div
-            className={`h-full rounded-full transition-all duration-700 ${
+            className={`h-full rounded-full transition-colors duration-700 ${
               isStopped ? 'bg-red-500' : 'bg-gradient-to-r from-emerald-500 via-amber-400 to-brand-500'
             }`}
             style={{ width: `${Math.round(progress * 100)}%` }}
           ></div>
         </div>
 
-        <div className="flex justify-between gap-4 text-xs text-stone-400 pt-3">
+        <div className="flex justify-between gap-4 text-xs text-stone-500 pt-3">
           <span className="flex items-center gap-1.5 min-w-0">
             <i className="fa-solid fa-store text-stone-500 shrink-0" aria-hidden="true"></i>
             <span className="truncate">{originName ?? 'Cabang'}</span>

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { useCustomerAuth } from '../context/CustomerAuthContext'
 import { customerApi, normalizePhone } from '../api/client'
+import { useModalA11y } from '../hooks/useModalA11y'
 
 type LookupStatus = 'idle' | 'checking' | 'found' | 'not_found' | 'error'
 
@@ -15,6 +16,14 @@ export const CustomerAuthModal: React.FC = () => {
   const [normalizedResult, setNormalizedResult] = useState<{ normalized: string } | null>(null)
   const [lookupStatus, setLookupStatus] = useState<LookupStatus>('idle')
   const lastCheckedPhoneRef = useRef<string | null>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
+
+  useModalA11y({
+    isOpen: showAuthModal,
+    containerRef: dialogRef,
+    closeOnEscape: false,
+    lockScroll: true,
+  })
 
   // Whenever modal opens (e.g. on initial load or after clicking logout),
   // always reset to initial form step and clear state.
@@ -117,34 +126,39 @@ export const CustomerAuthModal: React.FC = () => {
       aria-modal="true"
       aria-labelledby="auth-modal-title"
     >
-      <div className="bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
+      <div
+        ref={dialogRef}
+        tabIndex={-1}
+        className="bg-white w-full max-w-md rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 outline-none"
+      >
         {step === 'form' ? (
           <>
             <div className="text-center space-y-2">
               <div className="w-14 h-14 mx-auto rounded-2xl bg-brand-50 border border-brand-200 text-brand-600 flex items-center justify-center text-2xl shadow-sm">
-                <i className="fa-solid fa-mug-hot"></i>
+                <i className="fa-solid fa-mug-hot" aria-hidden="true"></i>
               </div>
               <h2 id="auth-modal-title" className="font-serif font-bold text-xl text-stone-900">
-                Halo & Selamat Datang! 👋
+                Masuk dengan WhatsApp
               </h2>
-              <p className="text-xs text-stone-500 leading-relaxed max-w-xs mx-auto">
-                Yuk masukkan nomor WhatsApp Bapak/Ibu untuk mulai memesan santapan lezat favorit keluarga 😊
+              <p className="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto">
+                Masukkan nomor WhatsApp Bapak/Ibu untuk info status pesanan dan koordinasi pengantaran.
               </p>
             </div>
 
             <form onSubmit={handleProceedToConfirm} className="space-y-4">
               <div className="space-y-1.5 text-left">
                 <label htmlFor="auth-phone" className="block text-xs font-bold text-stone-800">
-                  Nomor WhatsApp 👋 <span className="text-red-500">*</span>
+                  Nomor WhatsApp <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-500 text-xs font-bold">
-                    <span>🇮🇩 +62</span>
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-stone-600 text-sm font-bold">
+                    <span>+62</span>
                   </div>
                   <input
                     id="auth-phone"
                     type="tel"
                     inputMode="tel"
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => {
                       const nextPhone = e.target.value
@@ -162,21 +176,22 @@ export const CustomerAuthModal: React.FC = () => {
                     placeholder="812-3456-7890"
                     autoFocus
                     required
-                    className="w-full pl-16 pr-3.5 py-3 text-xs bg-stone-50 border border-stone-300 rounded-2xl focus:outline-none focus:border-brand-500 focus:bg-white font-mono transition-all text-stone-900"
+                    className="w-full pl-12 pr-3.5 py-3 text-base sm:text-sm bg-stone-50 border border-stone-300 rounded-2xl focus:outline-none focus:border-brand-600 focus:bg-white font-mono tabular-nums transition-colors text-stone-900"
                   />
                 </div>
-                <p className="text-[10px] text-stone-500">
-                  Tenang, nomor ini hanya dipakai untuk mengabari status pesanan dan agar kurir bisa menghubungi Bapak/Ibu 📲
+                <p className="text-xs text-stone-500">
+                  Hanya digunakan untuk notifikasi status pesanan dan kontak kurir.
                 </p>
               </div>
 
               <div className="space-y-1.5 text-left">
                 <label htmlFor="auth-name" className="block text-xs font-bold text-stone-800">
-                  Nama Lengkap / Panggilan 😊 <span className="text-red-500">*</span>
+                  Nama Pemesan <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="auth-name"
                   type="text"
+                  autoComplete="name"
                   required
                   minLength={2}
                   disabled={isNameDisabled}
@@ -189,37 +204,37 @@ export const CustomerAuthModal: React.FC = () => {
                         ? 'Masukkan nomor WhatsApp terlebih dahulu'
                         : 'Contoh: Pak Budi / Bu Siti'
                   }
-                  className="w-full px-3.5 py-3 text-xs bg-stone-50 border border-stone-300 rounded-2xl focus:outline-none focus:border-brand-500 focus:bg-white transition-all text-stone-900 disabled:bg-stone-100 disabled:text-stone-400 disabled:border-stone-200 disabled:cursor-not-allowed"
+                  className="w-full px-3.5 py-3 text-base sm:text-sm bg-stone-50 border border-stone-300 rounded-2xl focus:outline-none focus:border-brand-600 focus:bg-white transition-colors text-stone-900 disabled:bg-stone-100 disabled:text-stone-500 disabled:border-stone-200 disabled:cursor-not-allowed"
                 />
                 {lookupStatus === 'checking' && (
-                  <p className="text-[10px] text-stone-500 flex items-center gap-1.5">
-                    <i className="fa-solid fa-circle-notch fa-spin text-brand-500"></i>
+                  <p className="text-xs text-stone-500 flex items-center gap-1.5" role="status" aria-live="polite">
+                    <i className="fa-solid fa-circle-notch fa-spin text-brand-600" aria-hidden="true"></i>
                     <span>Memeriksa nomor WhatsApp...</span>
                   </p>
                 )}
                 {lookupStatus === 'found' && (
-                  <p className="text-[10px] text-emerald-600 flex items-center gap-1.5 font-medium">
-                    <i className="fa-solid fa-circle-check"></i>
+                  <p className="text-xs text-emerald-700 flex items-center gap-1.5 font-medium" role="status" aria-live="polite">
+                    <i className="fa-solid fa-circle-check" aria-hidden="true"></i>
                     <span>
-                      Selamat datang kembali{name.trim() ? `, ${name.trim()}` : ''}!
+                      Selamat datang kembali{name.trim() ? `, ${name.trim()}` : ''}.
                     </span>
                   </p>
                 )}
                 {lookupStatus === 'not_found' && (
-                  <p className="text-[10px] text-stone-500">
+                  <p className="text-xs text-stone-500">
                     Nomor baru, silakan isi nama Bapak/Ibu.
                   </p>
                 )}
                 {lookupStatus === 'idle' && (
-                  <p className="text-[10px] text-stone-400">
+                  <p className="text-xs text-stone-500">
                     Masukkan nomor WhatsApp dulu untuk mengisi nama.
                   </p>
                 )}
               </div>
 
               {error && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-start gap-2">
-                  <i className="fa-solid fa-circle-exclamation mt-0.5 shrink-0"></i>
+                <div role="alert" className="p-3 bg-red-50 border border-red-200 rounded-xl text-red-700 text-xs flex items-start gap-2">
+                  <i className="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
                   <span>{error}</span>
                 </div>
               )}
@@ -227,9 +242,10 @@ export const CustomerAuthModal: React.FC = () => {
               <button
                 type="submit"
                 disabled={lookupStatus === 'checking'}
-                className="w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-sm shadow-md transition-colors flex items-center justify-center gap-2"
               >
-                <span>{lookupStatus === 'checking' ? 'Memeriksa Nomor...' : 'Lanjut Pilih Menu ➔'}</span>
+                <span>{lookupStatus === 'checking' ? 'Memeriksa Nomor...' : 'Lanjut Pilih Menu'}</span>
+                {lookupStatus !== 'checking' && <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>}
               </button>
             </form>
           </>
@@ -275,7 +291,7 @@ export const CustomerAuthModal: React.FC = () => {
                 type="button"
                 onClick={handleConfirmLogin}
                 disabled={submitting}
-                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50 text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-50 text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md transition-colors flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <>

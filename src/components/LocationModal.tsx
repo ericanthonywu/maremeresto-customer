@@ -3,6 +3,7 @@ import { useLocation } from '../context/LocationContext'
 import { customerApi, errorMessage } from '../api/client'
 import type { GeocodeResult } from '../types'
 import { MapPinPicker } from './MapPinPicker'
+import { useModalA11y } from '../hooks/useModalA11y'
 
 interface LocationModalProps {
   isOpen: boolean
@@ -89,24 +90,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
     }
   }, [isOpen, clearError])
 
-  // Close on Escape, and keep focus inside the sheet.
-  useEffect(() => {
-    if (!isOpen) return
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
-    dialogRef.current?.focus()
-
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = previousOverflow
-    }
-  }, [isOpen, onClose])
+  useModalA11y({ isOpen, onClose, containerRef: dialogRef })
 
   const handleGps = useCallback(async () => {
     const resolved = await requestGps()
@@ -161,7 +145,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
         role="dialog"
         aria-modal="true"
         aria-labelledby="location-modal-title"
-        className="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto outline-none"
+        className="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90dvh] overflow-y-auto outline-none"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-12 h-1.5 bg-stone-300 rounded-full mx-auto sm:hidden" aria-hidden="true" />
@@ -171,20 +155,21 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 id="location-modal-title" className="font-serif font-bold text-lg text-stone-900">
-                Pilih Alamat Pengiriman Rumah 📍
+                Pilih Alamat Pengiriman Rumah
               </h3>
               <span className="text-[10px] font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2 py-0.5 rounded-full shrink-0">
                 Kota Surakarta
               </span>
             </div>
             <p className="text-[11px] text-stone-500 mt-0.5">
-              {reason ?? 'Biaya pengiriman dihitung otomatis berdasarkan jarak rumah Bapak/Ibu ke cabang terdekat di Kota Surakarta 😊'}
+              {reason ?? 'Biaya pengiriman dihitung otomatis berdasarkan jarak rumah Bapak/Ibu ke cabang terdekat di Kota Surakarta.'}
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="Tutup"
-            className="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center shrink-0 transition-colors"
+            className="w-11 h-11 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center shrink-0 transition-colors"
           >
             <i className="fa-solid fa-xmark" aria-hidden="true" />
           </button>
@@ -211,14 +196,14 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
           <button
             type="button"
             onClick={() => setActiveTab('map')}
-            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+            className={`py-2 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${
               activeTab === 'map'
                 ? 'bg-white text-brand-700 shadow-sm border border-stone-200/50'
                 : 'text-stone-500 hover:text-stone-800'
             }`}
           >
             <i className="fa-solid fa-map-location-dot" aria-hidden="true" />
-            <span>Geser Pin Peta 📍</span>
+            <span>Geser Pin Peta</span>
           </button>
           <button
             type="button"
@@ -226,14 +211,14 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
               setActiveTab('search')
               window.setTimeout(() => inputRef.current?.focus(), 120)
             }}
-            className={`py-2 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+            className={`py-2 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-1.5 ${
               activeTab === 'search'
                 ? 'bg-white text-brand-700 shadow-sm border border-stone-200/50'
                 : 'text-stone-500 hover:text-stone-800'
             }`}
           >
             <i className="fa-solid fa-magnifying-glass" aria-hidden="true" />
-            <span>Ketik Alamat 🔍</span>
+            <span>Ketik Alamat</span>
           </button>
         </div>
 
@@ -256,7 +241,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
                 <button
                   onClick={handleGps}
                   disabled={detecting || gpsBlocked}
-                  className="w-full py-3 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2.5 transition-all active:scale-[0.98]"
+                  className="w-full py-3 bg-brand-600 hover:bg-brand-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold rounded-2xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2.5 transition-colors active:scale-[0.98]"
                 >
                   <i
                     className={`fa-solid ${detecting ? 'fa-circle-notch fa-spin' : 'fa-location-crosshairs'} text-base`}
@@ -264,10 +249,10 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
                   />
                   <span>
                     {detecting
-                      ? 'Mencari lokasi Bapak/Ibu otomatis... ⏳'
+                      ? 'Mencari lokasi Bapak/Ibu otomatis...'
                       : permission === 'granted'
-                        ? 'Perbarui Lokasi Otomatis (GPS) 📍'
-                        : 'Gunakan Lokasi Otomatis (GPS) 📍'}
+                        ? 'Perbarui Lokasi Otomatis (GPS)'
+                        : 'Gunakan Lokasi Otomatis (GPS)'}
                   </span>
                 </button>
               ) : (
@@ -297,7 +282,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
 
             <div className="relative flex items-center justify-center">
               <div className="border-t border-stone-200 w-full" />
-              <span className="bg-white px-3 text-stone-400 text-[10px] uppercase tracking-wider font-semibold absolute">
+              <span className="bg-white px-3 text-stone-500 text-[10px] uppercase tracking-wider font-semibold absolute">
                 atau ketik nama jalan
               </span>
             </div>
@@ -311,18 +296,18 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
 
               <div className="relative">
                 <i
-                  className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"
+                  className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 text-xs"
                   aria-hidden="true"
                 />
                 <input
                   ref={inputRef}
                   id="address-search"
-                  type="text"
+                  type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="mis. Jl. Slamet Riyadi, Dr. Radjiman, Manahan"
-                  autoComplete="off"
-                  className="w-full pl-9 pr-9 py-2.5 text-xs bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white transition-all"
+                  autoComplete="street-address"
+                  className="w-full pl-9 pr-9 py-2.5 text-base sm:text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white placeholder:text-stone-500 transition-colors"
                 />
                 {searching && (
                   <i
@@ -334,7 +319,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
 
               {/* Quick suggestions */}
               <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                <span className="text-[10px] text-stone-400 font-medium">Saran area (Kota Solo):</span>
+                <span className="text-[10px] text-stone-500 font-medium">Saran area (Kota Solo):</span>
                 {popularAreas.map((area) => (
                   <button
                     key={area}
@@ -348,7 +333,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
               </div>
 
               {query.trim().length > 0 && query.trim().length < MIN_QUERY_LENGTH && (
-                <p className="text-[11px] text-stone-400 px-1">
+                <p className="text-[11px] text-stone-500 px-1">
                   Ketik minimal {MIN_QUERY_LENGTH} karakter.
                 </p>
               )}
@@ -372,7 +357,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
                         <i className="fa-solid fa-map-pin text-brand-600 text-xs mt-0.5 shrink-0" aria-hidden="true" />
                         <span className="min-w-0">
                           <span className="block font-semibold text-xs text-stone-800">{result.label}</span>
-                          <span className="block text-[10px] text-stone-400 truncate">{result.full_address}</span>
+                          <span className="block text-[10px] text-stone-500 truncate">{result.full_address}</span>
                         </span>
                       </button>
                       <button
@@ -385,7 +370,7 @@ export const LocationModal: React.FC<LocationModalProps> = ({ isOpen, onClose, r
                           })
                           setActiveTab('map')
                         }}
-                        className="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-brand-400 text-stone-600 hover:text-brand-700 rounded-lg text-[10px] font-bold shrink-0 flex items-center gap-1 transition-all active:scale-95 shadow-2xs"
+                        className="px-2.5 py-1.5 bg-white border border-stone-200 hover:border-brand-400 text-stone-600 hover:text-brand-700 rounded-lg text-[10px] font-bold shrink-0 flex items-center gap-1 transition-colors active:scale-95 shadow-2xs"
                         title="Buka titik ini di peta untuk disesuaikan"
                       >
                         <i className="fa-solid fa-map-location-dot text-brand-600" aria-hidden="true" />

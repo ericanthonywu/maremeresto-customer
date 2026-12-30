@@ -142,7 +142,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
   // Check if user has selected any rating for menu items
   const hasAnyItemRating = Object.values(itemFeedbacks).some((it) => it.rating > 0)
 
-  // --- TAHAP 1: SIMPAN RATING MENU ---
+  // Tahap 1: Simpan rating menu
   const handleSaveMenuStep = async () => {
     if (!hasAnyItemRating) {
       setError('Silakan beri bintang minimal untuk salah satu menu yang dipesan.')
@@ -197,7 +197,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
     }
   }
 
-  // --- TAHAP 2: SIMPAN RATING APLIKASI ---
+  // Tahap 2: Simpan rating aplikasi
   const handleSaveAppStep = async () => {
     if (appRating <= 0) {
       setError('Silakan pilih rating bintang aplikasi (1-5), atau klik "Lewati" jika tidak ingin menilai aplikasi.')
@@ -262,28 +262,28 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
     if (type === 'app') {
       switch (val) {
         case 5:
-          return 'Sangat Cepat & Praktis 🚀'
+          return 'Sangat Cepat & Praktis'
         case 4:
-          return 'Bagus & Lancar 👍'
+          return 'Bagus & Lancar'
         case 3:
-          return 'Cukup Baik 🙂'
+          return 'Cukup Baik'
         case 2:
-          return 'Agak Kurang Nyaman 😐'
+          return 'Agak Kurang Nyaman'
         case 1:
-          return 'Sering Kendala / Lambat 😞'
+          return 'Sering Kendala / Lambat'
       }
     }
     switch (val) {
       case 5:
-        return 'Sangat Enak! ⭐'
+        return 'Sangat Enak!'
       case 4:
-        return 'Enak & Puas 👍'
+        return 'Enak & Puas'
       case 3:
-        return 'Cukup Enak 🙂'
+        return 'Cukup Enak'
       case 2:
-        return 'Biasa Saja 😐'
+        return 'Biasa Saja'
       case 1:
-        return 'Kurang Cocok 😞'
+        return 'Kurang Cocok'
     }
   }
 
@@ -307,7 +307,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
               onClick={() => onSelect(val)}
               className={`${
                 isSmall ? 'w-8 h-8 text-sm' : 'w-9 h-9 text-base'
-              } rounded-xl transition-all flex items-center justify-center ${
+              } rounded-xl transition-colors flex items-center justify-center ${
                 val <= currentRating
                   ? 'bg-amber-100 text-amber-500 scale-105 shadow-xs'
                   : 'bg-stone-100 text-stone-300 hover:text-amber-400 hover:bg-stone-200/70'
@@ -330,7 +330,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
     )
   }
 
-  // --- READ-ONLY SUMMARY VIEW (SETELAH REVIEW TERSIMPAN) ---
+  // Read-only summary view setelah review tersimpan
   if (!isEditing && existingFeedback) {
     const ratedItems = existingFeedback.items_feedback ?? []
     return (
@@ -448,7 +448,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
     )
   }
 
-  // --- TAMPILAN 1: RATING MENU (Muncul Pertama & Setiap Order) ---
+  // Tampilan 1: Rating menu
   if (step === 'menu') {
     return (
       <section
@@ -547,7 +547,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
               maxLength={500}
               rows={2}
               placeholder="Tuliskan pesan, kritik rasa, atau saran lainnya..."
-              className="w-full px-3 py-2.5 text-xs bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white text-stone-800 placeholder:text-stone-400 transition-colors"
+              className="w-full px-3 py-2.5 text-base sm:text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:border-brand-500 focus:bg-white text-stone-800 placeholder:text-stone-500 transition-colors"
             />
           </div>
 
@@ -559,7 +559,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
               type="button"
               onClick={() => void handleSaveMenuStep()}
               disabled={saving || !hasAnyItemRating}
-              className="w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-2xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2.5 shadow-md"
+              className="w-full py-3.5 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-2xl text-xs sm:text-sm font-extrabold transition-colors flex items-center justify-center gap-2.5 shadow-md"
             >
               {saving ? (
                 <>
@@ -598,7 +598,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
     )
   }
 
-  // --- TAMPILAN 2: RATING APLIKASI (Hanya Setelah Rating Menu Diisi & Khusus User yang Belum Pernah Order) ---
+  // Tampilan 2: Rating aplikasi
   return (
     <section
       ref={cardRef}
@@ -671,7 +671,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
             maxLength={500}
             rows={2}
             placeholder="Tuliskan kritik, masukan fitur, atau pesan tambahan untuk kami..."
-            className="w-full px-3 py-2.5 text-xs bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white text-stone-800 placeholder:text-stone-400 transition-colors"
+            className="w-full px-3 py-2.5 text-base sm:text-sm bg-stone-50 border border-stone-300 rounded-xl focus:outline-none focus:border-indigo-500 focus:bg-white text-stone-800 placeholder:text-stone-500 transition-colors"
           />
         </div>
 
@@ -693,7 +693,7 @@ export const OrderFeedbackCard: React.FC<OrderFeedbackCardProps> = ({ order, onS
             type="button"
             onClick={() => void handleSaveAppStep()}
             disabled={saving || appRating === 0}
-            className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-2xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2.5 shadow-md"
+            className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-2xl text-xs sm:text-sm font-extrabold transition-colors flex items-center justify-center gap-2.5 shadow-md"
           >
             {saving ? (
               <>

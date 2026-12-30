@@ -84,6 +84,9 @@ export const AppHeader: React.FC = () => {
             <img
               src="/logo.png"
               alt="Mareme Group logo"
+              width={1040}
+              height={708}
+              decoding="async"
               className="h-11 sm:h-12 w-auto object-contain shrink-0"
             />
             <div className="hidden sm:block">
@@ -96,11 +99,11 @@ export const AppHeader: React.FC = () => {
             <Link
               to="/branches"
               title="Ganti cabang"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-all border border-stone-200 ml-2 min-w-0"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors border border-stone-200 ml-2 min-w-0"
             >
               <i className="fa-solid fa-store text-brand-600 text-xs shrink-0" aria-hidden="true"></i>
               <span className="truncate max-w-[10rem]">{selectedBranch.name}</span>
-              <i className="fa-solid fa-chevron-down text-[10px] text-stone-400 shrink-0" aria-hidden="true"></i>
+              <i className="fa-solid fa-chevron-down text-[10px] text-stone-500 shrink-0" aria-hidden="true"></i>
             </Link>
           )}
         </div>
@@ -110,23 +113,23 @@ export const AppHeader: React.FC = () => {
           {pendingCount > 0 ? (
             <Link
               to="/tracking?tab=pending"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition-all animate-pulse"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-sm transition-colors animate-pulse"
               title="Ada pesanan menunggu pembayaran"
             >
               <i className="fa-solid fa-credit-card text-xs" aria-hidden="true" />
-              <span>{pendingCount} Perlu Dibayar 💳</span>
+              <span className="tabular-nums">{pendingCount} Perlu Dibayar</span>
             </Link>
           ) : activeCount > 0 ? (
             <Link
               to={`/tracking/${ordersSummary.active[0].id}`}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold shadow-sm transition-all"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold shadow-sm transition-colors"
               title="Pesanan aktif sedang diproses"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span className="hidden sm:inline">Pesanan Aktif 🛵</span>
+              <span className="hidden sm:inline">Pesanan Aktif</span>
               <span className="font-mono text-emerald-700">
                 {ordersSummary.active[0].order_number.split('-').pop()}
               </span>
@@ -138,7 +141,7 @@ export const AppHeader: React.FC = () => {
             to="/tracking"
             title="Riwayat & Lacak Pesanan"
             aria-label="Pesanan Saya"
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all border ${
+            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-colors border ${
               routerLocation.pathname.startsWith('/tracking')
                 ? 'bg-brand-50 border-brand-300 text-brand-700'
                 : 'bg-stone-100 hover:bg-stone-200 border-stone-200 text-stone-700'
@@ -147,7 +150,7 @@ export const AppHeader: React.FC = () => {
             <i className="fa-solid fa-receipt text-xs text-brand-600" aria-hidden="true"></i>
             <span className="hidden md:inline">Pesanan Saya</span>
             {pendingCount > 0 && (
-              <span className="inline-flex items-center justify-center min-w-[1.2rem] h-[1.2rem] px-1 text-[10px] font-black text-white bg-amber-500 rounded-full">
+              <span className="inline-flex items-center justify-center min-w-[1.2rem] h-[1.2rem] px-1 text-[10px] font-black text-white bg-amber-700 rounded-full tabular-nums">
                 {pendingCount}
               </span>
             )}
@@ -159,7 +162,7 @@ export const AppHeader: React.FC = () => {
           <Link
             to="/cart"
             aria-label={`Keranjang, ${totalCount} item`}
-            className={`relative p-2.5 rounded-xl border transition-all ${
+            className={`relative p-2.5 rounded-xl border transition-colors ${
               routerLocation.pathname === '/cart'
                 ? 'bg-brand-50 border-brand-300 text-brand-700'
                 : 'bg-stone-100 hover:bg-brand-50 border-transparent text-stone-700 hover:text-brand-600'
@@ -181,11 +184,11 @@ export const AppHeader: React.FC = () => {
                 aria-expanded={accountOpen}
                 aria-haspopup="menu"
                 title={`Akun: ${user.name}`}
-                className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-all border border-stone-200 shadow-sm"
+                className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold transition-colors border border-stone-200 shadow-sm"
               >
                 <i className="fa-solid fa-circle-user text-brand-600 text-sm"></i>
                 <span className="hidden sm:inline max-w-[6rem] truncate">{user.name}</span>
-                <i className="fa-solid fa-chevron-down text-[9px] text-stone-400" aria-hidden="true"></i>
+                <i className="fa-solid fa-chevron-down text-[9px] text-stone-500" aria-hidden="true"></i>
               </button>
 
               {accountOpen && (
@@ -205,7 +208,7 @@ export const AppHeader: React.FC = () => {
                       <span>Pesanan Saya</span>
                     </div>
                     {pendingCount > 0 ? (
-                      <span className="px-1.5 py-0.5 text-[10px] font-bold bg-amber-500 text-white rounded-full">
+                      <span className="px-1.5 py-0.5 text-[10px] font-bold bg-amber-700 text-white rounded-full tabular-nums">
                         {pendingCount} belum bayar
                       </span>
                     ) : activeCount > 0 ? (
@@ -239,7 +242,7 @@ export const AppHeader: React.FC = () => {
             <button
               type="button"
               onClick={openAuthModal}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm transition-colors"
             >
               <i className="fa-solid fa-right-to-bracket text-xs"></i>
               <span>Masuk</span>

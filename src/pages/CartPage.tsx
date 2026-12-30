@@ -77,7 +77,7 @@ export const CartPage: React.FC = () => {
   const belowMinimum = false
 
   return (
-    <div className="min-h-screen bg-brand-50/40 pb-24 lg:pb-16 pt-6 transition-colors duration-300">
+    <div className="min-h-dvh bg-brand-50/40 pb-24 lg:pb-16 pt-6 transition-colors duration-300">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
@@ -89,7 +89,7 @@ export const CartPage: React.FC = () => {
               <i className="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
             </Link>
             <div className="min-w-0">
-              <h1 className="font-serif text-2xl font-bold text-stone-900">Keranjang Pesanan 🛒</h1>
+              <h1 className="font-serif text-2xl font-bold text-stone-900">Keranjang Pesanan</h1>
               {selectedBranch && (
                 <p className="text-xs text-stone-500 truncate">
                   Cabang Pilihan: <span className="font-bold text-stone-800">{selectedBranch.name}</span>
@@ -120,7 +120,7 @@ export const CartPage: React.FC = () => {
             <button
               type="button"
               onClick={handleRemoveUnavailable}
-              className="px-3.5 py-2 bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold rounded-xl text-xs shrink-0 shadow-sm transition-all whitespace-nowrap"
+              className="px-3.5 py-2 bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold rounded-xl text-xs shrink-0 shadow-sm transition-colors whitespace-nowrap"
             >
               Hapus Menu Habis ({unavailableItems.length})
             </button>
@@ -135,13 +135,13 @@ export const CartPage: React.FC = () => {
             >
               <i className="fa-solid fa-cart-shopping"></i>
             </div>
-            <h3 className="font-serif font-bold text-lg text-stone-900">Keranjang Masih Kosong 😊</h3>
+            <h3 className="font-serif font-bold text-lg text-stone-900">Keranjang Masih Kosong</h3>
             <p className="text-xs text-stone-500 max-w-sm mx-auto">
               Yuk lihat-lihat menu hidangan lezat dan minuman segar kami!
             </p>
             <Link
               to="/menu"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
             >
               <span>Lihat daftar menu</span>
               <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
@@ -167,7 +167,7 @@ export const CartPage: React.FC = () => {
               <div className="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
                 <div className="flex items-center gap-2 text-stone-900 font-bold text-xs">
                   <i className="fa-solid fa-ticket text-brand-600" aria-hidden="true"></i>
-                  <span>Voucher Diskon / Promo 🎟️</span>
+                  <span>Voucher Diskon / Promo</span>
                 </div>
 
                 <div className="flex gap-2">
@@ -187,8 +187,9 @@ export const CartPage: React.FC = () => {
                     }}
                     disabled={Boolean(appliedPromo)}
                     maxLength={50}
+                    autoComplete="off"
                     placeholder="Masukkan kode"
-                    className="flex-1 min-w-0 px-3 py-2 text-xs bg-stone-50 border border-stone-300 rounded-xl uppercase font-bold text-stone-900 focus:outline-none focus:border-brand-500 disabled:opacity-60"
+                    className="flex-1 min-w-0 px-3 py-2 text-base sm:text-sm bg-stone-50 border border-stone-300 rounded-xl uppercase font-bold text-stone-900 placeholder:text-stone-500 focus:outline-none focus:border-brand-500 disabled:opacity-60"
                   />
                   {appliedPromo ? (
                     <button
@@ -257,8 +258,8 @@ export const CartPage: React.FC = () => {
                         <i className="fa-solid fa-triangle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
                         <span>
                           {isOutsideSolo
-                            ? 'Alamat Bapak/Ibu di luar area Solo Raya. Pesan antar tidak tersedia, namun Bapak/Ibu bisa memilih Ambil di Cabang di halaman selanjutnya.'
-                            : `Alamat berjarak ${quote.distance_km} km (maks. ${quote.max_radius_km} km). Pilih cabang lebih dekat atau Ambil di Cabang saat checkout.`}
+                            ? 'Alamat Bapak/Ibu di luar area Solo Raya. Layanan pesan antar saat ini belum tersedia untuk lokasi ini.'
+                            : `Alamat berjarak ${quote.distance_km} km (maks. ${quote.max_radius_km} km). Silakan pilih cabang yang lebih dekat.`}
                         </span>
                       </div>
                     )}
@@ -290,7 +291,7 @@ export const CartPage: React.FC = () => {
 
                 <div className="pt-3 border-t border-stone-200 flex justify-between items-center text-sm font-extrabold text-stone-900">
                   <span>{location && quote ? 'Total' : 'Total sementara'}</span>
-                  <span className="text-brand-700 text-base">{formatRupiah(grandTotal)}</span>
+                  <span className="text-brand-700 text-base tabular-nums">{formatRupiah(grandTotal)}</span>
                 </div>
 
                 {selectedBranch && !selectedBranch.is_open_now && (
@@ -308,7 +309,7 @@ export const CartPage: React.FC = () => {
                 <button
                   onClick={() => navigate('/checkout')}
                   disabled={belowMinimum || !isAllAvailable || Boolean(selectedBranch && !selectedBranch.is_open_now)}
-                  className={`w-full py-3.5 mt-3 font-bold rounded-2xl shadow-md transition-all flex items-center justify-center gap-2 text-xs ${
+                  className={`w-full py-3.5 mt-3 font-bold rounded-2xl shadow-md transition-colors flex items-center justify-center gap-2 text-xs ${
                     selectedBranch && !selectedBranch.is_open_now
                       ? 'bg-stone-300 text-stone-500 cursor-not-allowed shadow-none'
                       : 'bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed text-white'
@@ -316,11 +317,14 @@ export const CartPage: React.FC = () => {
                 >
                   <span>
                     {selectedBranch && !selectedBranch.is_open_now
-                      ? 'Cabang Sedang Tutup 😴'
+                      ? 'Cabang Sedang Tutup'
                       : !isAllAvailable
-                        ? 'Ada menu yang stoknya habis ⚠️'
-                        : 'Lanjut Bayar Pesanan ➔'}
+                        ? 'Ada menu yang stoknya habis'
+                        : 'Lanjut Bayar Pesanan'}
                   </span>
+                  {selectedBranch?.is_open_now && isAllAvailable && (
+                    <i className="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+                  )}
                 </button>
               </div>
             </div>

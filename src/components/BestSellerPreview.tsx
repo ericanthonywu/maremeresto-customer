@@ -73,7 +73,7 @@ export const BestSellerPreview: React.FC = () => {
           <span>Pilihan Terfavorit</span>
         </span>
         <h2 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900">
-          Menu Best Seller 🌟
+          Menu Best Seller
         </h2>
         <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
           Pilihan hidangan istimewa paling laris dan dicintai pelanggan setia Mareme Group Solo.
@@ -87,7 +87,7 @@ export const BestSellerPreview: React.FC = () => {
           <button
             type="button"
             onClick={() => setSelectedBranchFilter('all')}
-            className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all ${
+            className={`px-4 py-2 rounded-2xl text-xs font-bold transition-colors ${
               selectedBranchFilter === 'all'
                 ? 'bg-brand-600 text-white shadow-md'
                 : 'bg-stone-100 hover:bg-stone-200 text-stone-600'
@@ -100,7 +100,7 @@ export const BestSellerPreview: React.FC = () => {
               key={b.id}
               type="button"
               onClick={() => setSelectedBranchFilter(b.slug)}
-              className={`px-4 py-2 rounded-2xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2 rounded-2xl text-xs font-bold transition-colors flex items-center gap-1.5 ${
                 selectedBranchFilter === b.slug
                   ? 'bg-brand-600 text-white shadow-md'
                   : 'bg-stone-100 hover:bg-stone-200 text-stone-600'
@@ -152,7 +152,7 @@ export const BestSellerPreview: React.FC = () => {
           {displayedItems.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group hover:border-brand-300"
+              className="bg-white rounded-3xl p-5 border border-stone-200/80 shadow-sm hover:shadow-lg transition duration-300 flex flex-col justify-between group hover:border-brand-300"
             >
               <div>
                 {/* Media banner / icon container */}
@@ -163,7 +163,10 @@ export const BestSellerPreview: React.FC = () => {
                     <img
                       src={item.image_url}
                       alt={item.name}
+                      width={320}
+                      height={240}
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : (
@@ -177,7 +180,7 @@ export const BestSellerPreview: React.FC = () => {
 
                   {/* Badges on top of image */}
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
-                    <span className="inline-flex items-center gap-1 bg-amber-500 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-1 bg-amber-700 text-white text-[10px] font-black px-2.5 py-1 rounded-full shadow-md uppercase tracking-wider">
                       <i className="fa-solid fa-star text-[8px]" aria-hidden="true"></i>
                       <span>Best Seller</span>
                     </span>
@@ -217,8 +220,8 @@ export const BestSellerPreview: React.FC = () => {
               {/* Price & Action */}
               <div className="pt-4 mt-4 border-t border-stone-100 flex items-center justify-between gap-3">
                 <div>
-                  <span className="block text-[10px] text-stone-400 font-medium">Harga</span>
-                  <span className="font-extrabold text-sm sm:text-base text-brand-700">
+                  <span className="block text-[10px] text-stone-500 font-medium">Harga</span>
+                  <span className="font-extrabold text-sm sm:text-base text-brand-700 tabular-nums">
                     {formatRupiah(item.price)}
                   </span>
                 </div>
@@ -226,7 +229,7 @@ export const BestSellerPreview: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleOrderMenuItem(item)}
-                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white rounded-2xl text-xs font-bold shadow-md transition-all flex items-center gap-1.5 shrink-0"
+                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white rounded-2xl text-xs font-bold shadow-md transition-colors flex items-center gap-1.5 shrink-0"
                 >
                   <span>Pesan Menu Ini</span>
                   <i className="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>

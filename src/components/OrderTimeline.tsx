@@ -84,12 +84,12 @@ export const OrderTimeline: React.FC<OrderTimelineProps> = ({ status, orderType,
               )}
 
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 z-10 font-bold transition-all ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs shrink-0 z-10 font-bold transition-colors ${
                   isDone
                     ? 'bg-emerald-500 text-white shadow'
                     : isCurrent
                       ? 'bg-brand-600 text-white shadow-lg ring-4 ring-brand-100'
-                      : 'bg-stone-100 text-stone-400 border border-stone-200'
+                      : 'bg-stone-100 text-stone-500 border border-stone-200'
                 }`}
                 aria-hidden="true"
               >
@@ -100,7 +100,7 @@ export const OrderTimeline: React.FC<OrderTimelineProps> = ({ status, orderType,
                 <div className="flex items-center justify-between gap-2">
                   <h4
                     className={`text-xs sm:text-sm font-bold ${
-                      isCurrent ? 'text-brand-700' : isDone ? 'text-stone-900' : 'text-stone-400'
+                      isCurrent ? 'text-brand-700' : isDone ? 'text-stone-900' : 'text-stone-500'
                     }`}
                   >
                     {step.title}

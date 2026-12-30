@@ -433,19 +433,19 @@ export const TrackingPage: React.FC = () => {
         }
       case 'preparing':
         return {
-          label: 'Sedang Disiapkan 🍳',
+          label: 'Sedang Disiapkan',
           color: 'bg-orange-100 text-orange-900 border-orange-300',
           dot: 'bg-orange-500 animate-pulse',
         }
       case 'ready':
         return {
-          label: 'Siap Diambil / Diantar 📦',
+          label: 'Siap Diambil / Diantar',
           color: 'bg-emerald-100 text-emerald-900 border-emerald-300',
           dot: 'bg-emerald-500',
         }
       case 'on_the_way':
         return {
-          label: 'Kurir Mengantar 🛵',
+          label: 'Kurir Mengantar',
           color: 'bg-emerald-100 text-emerald-900 border-emerald-300',
           dot: 'bg-emerald-500 animate-ping',
         }
@@ -453,7 +453,7 @@ export const TrackingPage: React.FC = () => {
       case 'delivered':
         if (orderType === 'pickup' || (biteshipStatus || '').toLowerCase().trim() === 'delivered') {
           return {
-            label: 'Selesai ✅',
+            label: 'Selesai',
             color: 'bg-stone-100 text-stone-700 border-stone-200',
             dot: 'bg-stone-400',
           }
@@ -491,7 +491,7 @@ export const TrackingPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-brand-50/40 pb-24 lg:pb-16 pt-6 transition-colors duration-300">
+    <div className="min-h-dvh bg-brand-50/40 pb-24 lg:pb-16 pt-6 transition-colors duration-300">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Header bar: Back button navigates to /tracking when viewing order detail, or to /menu when on orders list */}
         <div className="flex items-center justify-between gap-3">
@@ -507,7 +507,7 @@ export const TrackingPage: React.FC = () => {
             </button>
             <div className="min-w-0">
               <h1 className="font-serif text-2xl font-bold text-stone-900">
-                {orderId ? 'Lacak Status Pesanan 🛵' : 'Pesanan Saya 📋'}
+                {orderId ? 'Lacak Status Pesanan' : 'Pesanan Saya'}
               </h1>
               {order ? (
                 <p className="text-xs text-stone-500 truncate">
@@ -556,11 +556,11 @@ export const TrackingPage: React.FC = () => {
             {order.status === 'pending' && (
               <div className="bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 shadow-sm space-y-3 animate-fadeIn">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                  <div className="w-10 h-10 rounded-2xl bg-amber-700 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
                     <i className="fa-solid fa-credit-card" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-bold text-sm text-amber-950">Menunggu Pembayaran ⏳</h3>
+                    <h3 className="font-bold text-sm text-amber-950">Menunggu Pembayaran</h3>
                     <p className="text-xs text-amber-900/80 mt-0.5 leading-relaxed">
                       Pesanan Bapak/Ibu belum dibayar. Mohon segera selesaikan pembayaran agar restoran dapat segera memproses dan menyiapkan pesanan Bapak/Ibu.
                     </p>
@@ -571,7 +571,7 @@ export const TrackingPage: React.FC = () => {
                     type="button"
                     onClick={() => void handlePayOrder(order.id)}
                     disabled={payingOrderId === order.id}
-                    className="w-full sm:w-auto flex-1 py-3 px-5 bg-amber-600 hover:bg-amber-700 active:scale-[0.98] disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                    className="w-full sm:w-auto flex-1 py-3 px-5 bg-amber-600 hover:bg-amber-700 active:scale-[0.98] disabled:opacity-50 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2"
                   >
                     {payingOrderId === order.id ? (
                       <>
@@ -590,7 +590,7 @@ export const TrackingPage: React.FC = () => {
                       type="button"
                       onClick={() => void handleCancelOrder(order)}
                       disabled={cancellingOrderId === order.id}
-                      className="w-full sm:w-auto px-4 py-3 bg-red-600 hover:bg-red-700 active:scale-[0.98] disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+                      className="w-full sm:w-auto px-4 py-3 bg-red-600 hover:bg-red-700 active:scale-[0.98] disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-sm transition-colors"
                     >
                       {cancellingOrderId === order.id ? 'Membatalkan...' : 'Batalkan'}
                     </button>
@@ -642,6 +642,10 @@ export const TrackingPage: React.FC = () => {
                         <img
                           src={order.driver_photo_url}
                           alt={order.driver_name || 'Foto driver'}
+                          width={44}
+                          height={44}
+                          loading="lazy"
+                          decoding="async"
                           className="w-11 h-11 rounded-full object-cover border border-stone-200 shrink-0"
                         />
                       ) : (
@@ -687,7 +691,7 @@ export const TrackingPage: React.FC = () => {
                     href={order.biteship_tracking_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-3 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-all"
+                    className="w-full py-3 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-sm transition-colors"
                   >
                     <i className="fa-solid fa-map-location-dot" aria-hidden="true"></i>
                     <span>Lacak Posisi Kurir Live</span>
@@ -705,11 +709,11 @@ export const TrackingPage: React.FC = () => {
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-sm font-extrabold text-emerald-950">
-                      {isBeingDelivered ? 'Pesanan Sedang Dalam Perjalanan 🛵' : 'Ada Pertanyaan / Butuh Bantuan? 🤗'}
+                      {isBeingDelivered ? 'Pesanan Sedang Dalam Perjalanan' : 'Ada Pertanyaan / Butuh Bantuan?'}
                     </h2>
                     <p className="mt-0.5 text-xs leading-relaxed text-emerald-900">
                       {isBeingDelivered
-                        ? `Bapak/Ibu bisa menanyakan posisi kurir langsung ke staf cabang ${order.branch.name} lewat WhatsApp ya 😊`
+                        ? `Bapak/Ibu bisa menanyakan posisi kurir langsung ke staf cabang ${order.branch.name} lewat WhatsApp.`
                         : `Jangan ragu untuk menyapa staf cabang ${order.branch.name} jika ada permintaan khusus atau pertanyaan!`}
                     </p>
                   </div>
@@ -721,7 +725,7 @@ export const TrackingPage: React.FC = () => {
                   )!}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md transition-all hover:bg-emerald-700 active:scale-[0.98]"
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 px-4 py-3.5 text-sm font-extrabold text-white shadow-md transition-colors hover:bg-emerald-700 active:scale-[0.98]"
                 >
                   <i className="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
                   <span>Chat WhatsApp Staf Cabang {order.branch.name}</span>
@@ -760,7 +764,7 @@ export const TrackingPage: React.FC = () => {
                     <span className="min-w-0">
                       <span className="font-semibold">{item.quantity}×</span> {item.item_name}
                       {item.notes && (
-                        <span className="block text-[10px] text-stone-400 italic">{item.notes}</span>
+                        <span className="block text-[10px] text-stone-500 italic">{item.notes}</span>
                       )}
                     </span>
                     <span className="font-mono shrink-0">{formatRupiah(item.line_total)}</span>
@@ -847,7 +851,7 @@ export const TrackingPage: React.FC = () => {
                     type="button"
                     onClick={() => void handleRepeatOrder(order)}
                     disabled={repeatingOrderId === order.id}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] disabled:opacity-50 text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
                   >
                     <i className={`fa-solid ${repeatingOrderId === order.id ? 'fa-circle-notch fa-spin' : 'fa-rotate-right'} text-xs`} aria-hidden="true" />
                     <span>{repeatingOrderId === order.id ? 'Menyiapkan...' : 'Pesan Lagi'}</span>
@@ -855,7 +859,7 @@ export const TrackingPage: React.FC = () => {
                 )}
                 <Link
                   to="/menu"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 rounded-2xl text-xs font-bold transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-white hover:bg-stone-100 text-stone-800 border border-stone-200 rounded-2xl text-xs font-bold transition-colors"
                 >
                   <i className="fa-solid fa-utensils text-xs" aria-hidden="true" />
                   <span>Pesan Menu Baru</span>
@@ -871,7 +875,7 @@ export const TrackingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => orderId && void loadOrder(orderId)}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-3 text-stone-400 hover:text-stone-700 text-xs font-semibold transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-3 text-stone-500 hover:text-stone-700 text-xs font-semibold transition-colors"
               >
                 <i className="fa-solid fa-rotate-right text-[11px]" aria-hidden="true" />
                 <span>Muat Ulang</span>
@@ -897,7 +901,7 @@ export const TrackingPage: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-2">
               <Link
                 to="/menu"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
               >
                 Kembali ke Menu
               </Link>
@@ -931,7 +935,7 @@ export const TrackingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={openAuthModal}
-                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs transition-all shrink-0"
+                  className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0"
                 >
                   Masuk Akun
                 </button>
@@ -942,12 +946,12 @@ export const TrackingPage: React.FC = () => {
             {pendingOrders.length > 0 && currentTab !== 'pending' && (
               <div className="p-4 rounded-3xl bg-amber-500/15 border-2 border-amber-400 text-amber-950 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs animate-fadeIn">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <i className="fa-solid fa-credit-card text-sm" />
+                  <div className="w-9 h-9 rounded-xl bg-amber-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <i className="fa-solid fa-credit-card text-sm" aria-hidden="true" />
                   </div>
                   <div>
-                    <span className="font-bold text-xs block">
-                      Ada {pendingOrders.length} pesanan belum dibayar! 💳
+                    <span className="font-bold text-xs block tabular-nums">
+                      Ada {pendingOrders.length} pesanan belum dibayar!
                     </span>
                     <span className="text-[11px] text-stone-700">
                       Segera selesaikan pembayaran agar resto dapat menyiapkan hidangan Bapak/Ibu.
@@ -957,7 +961,7 @@ export const TrackingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTab('pending')}
-                  className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-xs transition-all shrink-0"
+                  className="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl shadow-xs transition-colors shrink-0"
                 >
                   Lihat &amp; Bayar ({pendingOrders.length})
                 </button>
@@ -971,7 +975,7 @@ export const TrackingPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTab('all')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                       currentTab === 'all'
                         ? 'bg-white text-stone-900 shadow-sm'
                         : 'text-stone-500 hover:text-stone-800'
@@ -983,7 +987,7 @@ export const TrackingPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTab('pending')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 ${
                       currentTab === 'pending'
                         ? 'bg-white text-amber-900 shadow-sm'
                         : 'text-stone-500 hover:text-stone-800'
@@ -991,7 +995,7 @@ export const TrackingPage: React.FC = () => {
                   >
                     <span>Perlu Dibayar</span>
                     {pendingOrders.length > 0 && (
-                      <span className="px-1.5 py-0.2 text-[10px] font-black bg-amber-500 text-white rounded-full">
+                      <span className="px-1.5 py-0.2 text-[10px] font-black bg-amber-700 text-white rounded-full tabular-nums">
                         {pendingOrders.length}
                       </span>
                     )}
@@ -1000,7 +1004,7 @@ export const TrackingPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTab('active')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors flex items-center gap-1.5 ${
                       currentTab === 'active'
                         ? 'bg-white text-emerald-900 shadow-sm'
                         : 'text-stone-500 hover:text-stone-800'
@@ -1017,7 +1021,7 @@ export const TrackingPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setTab('history')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                       currentTab === 'history'
                         ? 'bg-white text-stone-900 shadow-sm'
                         : 'text-stone-500 hover:text-stone-800'
@@ -1030,19 +1034,20 @@ export const TrackingPage: React.FC = () => {
 
               {/* Order number search input */}
               <div className="relative">
-                <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs" />
+                <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-500 text-xs" />
                 <input
                   type="text"
                   value={orderSearchQuery}
                   onChange={(e) => setOrderSearchQuery(e.target.value)}
+                  autoComplete="off"
                   placeholder="Cari nomor pesanan atau nama cabang..."
-                  className="w-full pl-9 pr-4 py-2 bg-white border border-stone-200 rounded-2xl text-xs text-stone-800 placeholder-stone-400 focus:outline-none focus:border-brand-500 transition-all shadow-xs"
+                  className="w-full pl-9 pr-4 py-2 bg-white border border-stone-200 rounded-2xl text-base sm:text-sm text-stone-800 placeholder-stone-500 focus:outline-none focus:border-brand-500 transition-colors shadow-xs"
                 />
                 {orderSearchQuery && (
                   <button
                     type="button"
                     onClick={() => setOrderSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-600 text-xs"
                   >
                     <i className="fa-solid fa-xmark" />
                   </button>
@@ -1062,7 +1067,7 @@ export const TrackingPage: React.FC = () => {
                   return (
                     <div
                       key={o.id}
-                      className={`bg-white rounded-3xl p-5 border transition-all shadow-sm hover:shadow-md ${
+                      className={`bg-white rounded-3xl p-5 border transition-shadow shadow-sm hover:shadow-md ${
                         isPending
                           ? 'border-amber-300 ring-2 ring-amber-400/20'
                           : isActive
@@ -1090,7 +1095,7 @@ export const TrackingPage: React.FC = () => {
                           <span className="font-mono font-bold text-sm text-brand-700 block">
                             {formatRupiah(o.grand_total)}
                           </span>
-                          <span className="text-[10px] text-stone-400 font-medium">
+                          <span className="text-[10px] text-stone-500 font-medium">
                             {o.order_type === 'pickup'
                               ? 'Ambil di cabang'
                               : o.order_type === 'scheduled' && o.scheduled_at
@@ -1119,7 +1124,7 @@ export const TrackingPage: React.FC = () => {
                                   type="button"
                                   onClick={() => void handleCancelOrder(o)}
                                   disabled={cancellingOrderId === o.id}
-                                  className="px-3 py-1.5 bg-red-600 hover:bg-red-700 active:scale-[0.98] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-sm transition-all"
+                                  className="px-3 py-1.5 bg-red-600 hover:bg-red-700 active:scale-[0.98] disabled:opacity-50 text-white rounded-xl text-xs font-semibold shadow-sm transition-colors"
                                 >
                                   {cancellingOrderId === o.id ? 'Membatalkan...' : 'Batalkan'}
                                 </button>
@@ -1135,17 +1140,17 @@ export const TrackingPage: React.FC = () => {
                               type="button"
                               onClick={() => void handlePayOrder(o.id)}
                               disabled={payingOrderId === o.id}
-                              className="px-4 py-2 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5 ml-auto"
+                              className="px-4 py-2 bg-amber-700 hover:bg-amber-800 active:scale-[0.98] text-white rounded-xl text-xs font-bold shadow-sm transition-colors flex items-center gap-1.5 ml-auto"
                             >
                               {payingOrderId === o.id ? (
                                 <>
-                                  <i className="fa-solid fa-circle-notch fa-spin text-xs" />
+                                  <i className="fa-solid fa-circle-notch fa-spin text-xs" aria-hidden="true" />
                                   <span>Membuka Snap...</span>
                                 </>
                               ) : (
                                 <>
-                                  <i className="fa-solid fa-credit-card text-xs" />
-                                  <span>Bayar Sekarang 💳</span>
+                                  <i className="fa-solid fa-credit-card text-xs" aria-hidden="true" />
+                                  <span>Bayar Sekarang</span>
                                 </>
                               )}
                             </button>
@@ -1174,7 +1179,7 @@ export const TrackingPage: React.FC = () => {
                               <Link
                                 to={`/tracking/${o.id}`}
                                 onClick={() => setNavigatingOrderId(o.id)}
-                                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+                                className="px-4 py-2 bg-brand-600 hover:bg-brand-700 active:scale-[0.98] text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm transition-colors"
                               >
                                 {navigatingOrderId === o.id ? (
                                   <>
@@ -1182,7 +1187,7 @@ export const TrackingPage: React.FC = () => {
                                     <span>Membuka...</span>
                                   </>
                                 ) : (
-                                  <span>Lacak Pesanan 🛵</span>
+                                  <span>Lacak Pesanan</span>
                                 )}
                               </Link>
                             </div>
@@ -1196,7 +1201,7 @@ export const TrackingPage: React.FC = () => {
                                   className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-xl text-xs font-bold flex items-center gap-1 transition-colors"
                                 >
                                   <i className="fa-solid fa-star text-amber-500 text-[10px]" />
-                                  <span>Beri Rating ⭐</span>
+                                  <span>Beri Rating</span>
                                 </Link>
                               )}
                               <button
@@ -1241,14 +1246,14 @@ export const TrackingPage: React.FC = () => {
                     ? 'Semua pesanan Bapak/Ibu sudah dibayar atau diselesaikan.'
                     : currentTab === 'active'
                       ? 'Pesanan yang sedang dimasak atau diantar akan muncul di sini.'
-                      : 'Pilih makanan lezat dari menu Maremè sekarang.'}
+                      : 'Pilih makanan lezat dari menu Mareme sekarang.'}
                 </p>
                 <div className="pt-2">
                   <Link
                     to="/menu"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xs font-bold shadow-md transition-all"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
                   >
-                    <span>Lihat Menu Maremè</span>
+                    <span>Lihat Menu Mareme</span>
                     <i className="fa-solid fa-arrow-right text-xs"></i>
                   </Link>
                 </div>
@@ -1267,10 +1272,10 @@ export const TrackingPage: React.FC = () => {
             </div>
             <div className="space-y-1.5">
               <h3 className="font-serif font-bold text-lg text-stone-900">
-                Sebelum Kembali, Jangan Lupa Rating Ya! ⭐
+                Sebelum Kembali, Jangan Lupa Rating Ya!
               </h3>
               <p className="text-xs text-stone-600 leading-relaxed">
-                Bagaimana rasa makanan dan pelayanan Maremè hari ini? Berikan ulasan singkat 10 detik agar rasa hidangan dan layanan kami terus membaik 😊
+                Bagaimana rasa makanan dan pelayanan Mareme hari ini? Berikan ulasan singkat 10 detik agar rasa hidangan dan layanan kami terus membaik.
               </p>
             </div>
             <div className="flex flex-col gap-2 pt-2">
@@ -1280,10 +1285,10 @@ export const TrackingPage: React.FC = () => {
                   setShowRatingReminder(false)
                   focusRatingSection()
                 }}
-                className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2"
               >
-                <i className="fa-solid fa-star text-amber-300 text-xs" />
-                <span>Beri Rating Sekarang ⭐</span>
+                <i className="fa-solid fa-star text-amber-300 text-xs" aria-hidden="true" />
+                <span>Beri Rating Sekarang</span>
               </button>
               <button
                 type="button"
